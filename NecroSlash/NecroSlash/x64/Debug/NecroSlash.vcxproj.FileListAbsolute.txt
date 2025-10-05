@@ -1,3 +1,0 @@
-D:\REPOS\NecroSlash\NecroSlash\x64\Debug\raylib.dll
-D:\REPOS\NecroSlash\NecroSlash\x64\Debug\glfw3.dll
-D:\REPOS\NecroSlash\NecroSlash\NecroSlash\x64\Debug\NecroSla.57A81669.Up2Date

@@ -1,1 +1,0 @@
-Place `menu_background.png` (1152x768) and `menu_music_loop.wav` in this folder so the main menu can load them at runtime.
