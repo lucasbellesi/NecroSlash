@@ -25,7 +25,8 @@ public:
     void RequestClose();
 
 private:
-    void ChangeScreen(std::unique_ptr<Screen> nextScreen);
+    void 
+        ChangeScreen(std::unique_ptr<Screen> nextScreen);
     void ProcessFrame();
 
     int screenWidth;
