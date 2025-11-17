@@ -1,0 +1,31 @@
+#pragma once
+#include <raylib.h>
+#include <raymath.h>
+
+class Enemigo 
+{
+private:
+	Rectangle hitbox, frameRec;
+	int salud;
+	float velocidad;
+	int danio;
+	Texture2D zombie;
+
+public:
+	Vector2 posicion;
+
+	Enemigo(Vector2, Texture2D);
+	~Enemigo() = default;
+
+	void Draw();
+	void Actualizar(Vector2 jugadorPosicion);
+
+	void texturaMovimiento(Vector2);
+
+	int getSalud();
+	int getDanio();
+	Rectangle getHitbox();
+
+	void RecibirDanio(float danio);
+	bool EstaVivo();
+};

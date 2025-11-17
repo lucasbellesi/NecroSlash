@@ -1,0 +1,30 @@
+#pragma once
+#include <raylib.h>
+#include <raymath.h>
+#include <vector>
+#include "Estado.h"
+#include "Jugador.h"
+#include "Enemigo.h"
+#include "HUD.h"
+#include "Boton.h"
+
+class Partida {
+public:
+	Partida();
+	~Partida();
+
+	void Inicializar();
+	void Draw();
+	void Actualizar(Estado &estadoVolver);
+
+
+	void SpawnearEnemigo();
+
+private:
+	Texture2D fondo, Carlos, Zombie, Espada;
+	Camera2D camara;
+	Jugador jugador;
+	HUD hud;
+
+	std::vector<Enemigo> enemigos;
+};
