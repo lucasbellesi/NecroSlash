@@ -3,7 +3,8 @@
 
 void Menu::Inicializar()
 {
-	Fondo = LoadTexture("Resources/Texturas/Fondos/menu_background.png");
+	// Cargar el fondo desde la carpeta de assets incluida en el proyecto
+	Fondo = LoadTexture("assets/menu_background.png");
 
 	tamanoLetra = MeasureTextEx(GetFontDefault(), titulo.c_str(), 54.0f, 2.0f);
 	posicionTitulo = {
