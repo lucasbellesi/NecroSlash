@@ -43,7 +43,7 @@ public:
 	Vector2 getDireccionAtaque();
 
 	bool PuedeRecibirDanio();
-    void RecibirDanio(int danio);
+    bool RecibirDanio(int danio);
 
 	Rectangle getFrameRecJug();
 	Rectangle getHitbox();

@@ -42,13 +42,14 @@ bool Jugador::PuedeRecibirDanio()
 	return tiempoInvencibleTimer <= 0.0f;
 }
 
-void Jugador::RecibirDanio(int danio)
+bool Jugador::RecibirDanio(int danio)
 {
-	if (PuedeRecibirDanio())
-	{
-		vida -= danio;
-		tiempoInvencibleTimer = TIEMPO_INVENCIBLE;
-	}
+	if (!PuedeRecibirDanio())
+		return false;
+
+	vida -= danio;
+	tiempoInvencibleTimer = TIEMPO_INVENCIBLE;
+	return true;
 }
 
 void Jugador::Actualizar()

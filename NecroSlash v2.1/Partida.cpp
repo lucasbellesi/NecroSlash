@@ -1,4 +1,4 @@
-#include "Partida.h"
+﻿#include "Partida.h"
 
 Partida::Partida()
 	: jugador(), hud(jugador)
@@ -13,12 +13,13 @@ void Partida::Inicializar()
 
 	zombieMuerto = LoadSound("Resources/Audios/Zombie/Zombie_Muerto.wav");
 	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
+	sonidoDanoJugador = LoadSound("Resources/Audios/Personajes/auch.wav");
 	
 	enemigos.clear();
 	
 	jugador.load(Carlos, Espada);
 
-	camara.target = jugador.posicion;     // A d�nde mira
+	camara.target = jugador.posicion;     // A dónde mira
 	camara.offset = { GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f };  // Centro de pantalla
 	camara.rotation = 0.0f;
 	camara.zoom = 1.0f;
@@ -36,6 +37,7 @@ Partida::~Partida()
 
 	UnloadSound(zombieMuerto);
 	UnloadSound(sonidoEspada);
+	UnloadSound(sonidoDanoJugador);
 }
 
 
@@ -101,7 +103,10 @@ void Partida::Actualizar(Estado &estadoVolver)
 		Rectangle hitboxEnemigo = enemigo.getHitbox();
 
 		if (CheckCollisionRecs(hitboxJugador, hitboxEnemigo))
-			jugador.RecibirDanio(enemigo.getDanio());
+		{
+			if (jugador.RecibirDanio(enemigo.getDanio()))
+				PlaySound(sonidoDanoJugador);
+		}
 	}
 
 	for (int i = enemigos.size() - 1; i >= 0; i--)

@@ -22,7 +22,7 @@ public:
 
 private:
 	Texture2D fondo, Carlos, Zombie, Espada;
-	Sound zombieMuerto, sonidoEspada;
+	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador;
 	Camera2D camara;
 	Jugador jugador;
 	HUD hud;
