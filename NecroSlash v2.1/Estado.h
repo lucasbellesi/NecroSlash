@@ -5,5 +5,6 @@ enum class Estado{
 		JUGAR,
 		CONFIGURACION,
 		INFO,
+		REINICIAR,
 		SALIR
 	};

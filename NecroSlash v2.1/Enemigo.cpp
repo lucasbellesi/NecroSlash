@@ -11,20 +11,13 @@ Enemigo::Enemigo(Vector2 pos, Texture2D sheet)
     frameRec = { 0.0f, 0.0f, 128.0f, 128.0f };
 }
 
-void Enemigo::Draw()
-{
-	DrawTextureRec(zombie, frameRec, posicion, WHITE);
-}
-
 void Enemigo::Actualizar(Vector2 posicionJugador)
 {
-    int tolerancia = 20;
-
     hitbox = {
-        posicion.x + tolerancia * 1.75f,
-        posicion.y + tolerancia,
-        frameRec.width - tolerancia * 3.5f,
-        frameRec.height - tolerancia * 1.5f
+        posicion.x + 40.0f,
+        posicion.y + 35.0f,
+        frameRec.width - 83.0f,
+        frameRec.height - 50.0f
     };
 
     Vector2 direccion;
@@ -38,6 +31,11 @@ void Enemigo::Actualizar(Vector2 posicionJugador)
     posicion.y += direccion.y * velocidad;;
 
 	texturaMovimiento(posicionJugador);
+}
+
+void Enemigo::Draw()
+{
+	DrawTextureRec(zombie, frameRec, posicion, WHITE);
 }
 
 void Enemigo::texturaMovimiento(Vector2 posicionJugador)

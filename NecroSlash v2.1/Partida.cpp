@@ -11,12 +11,19 @@ void Partida::Inicializar()
 	Zombie = LoadTexture("Resources/Texturas/Zombie/Zombie.png");
 	Espada = LoadTexture("Resources/Texturas/Armas/Ataque_faka.png");
 
+	zombieMuerto = LoadSound("Resources/Audios/Zombie/Zombie_Muerto.wav");
+	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
+	
+	enemigos.clear();
+	
 	jugador.load(Carlos, Espada);
 
 	camara.target = jugador.posicion;     // A dónde mira
 	camara.offset = { GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f };  // Centro de pantalla
 	camara.rotation = 0.0f;
 	camara.zoom = 1.0f;
+
+	puntosActual = 0;
 }
 
 
@@ -26,6 +33,9 @@ Partida::~Partida()
 	UnloadTexture(Carlos);
 	UnloadTexture(Zombie);
 	UnloadTexture(Espada);
+
+	UnloadSound(zombieMuerto);
+	UnloadSound(sonidoEspada);
 }
 
 
@@ -52,6 +62,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	if (jugador.EstaAtacando())
 	{
+		PlaySound(sonidoEspada);
 		Arma& arma = jugador.getArma();
 		Vector2 dirAtaque = jugador.getDireccionAtaque();
 
@@ -90,10 +101,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 		Rectangle hitboxEnemigo = enemigo.getHitbox();
 
 		if (CheckCollisionRecs(hitboxJugador, hitboxEnemigo))
-		{
-			TraceLog(LOG_INFO, "!!! COLISION DETECTADA ENTRE JUGADOR Y ENEMIGO !!!");
 			jugador.RecibirDanio(enemigo.getDanio());
-		}
 	}
 
 	for (int i = enemigos.size() - 1; i >= 0; i--)
@@ -101,6 +109,11 @@ void Partida::Actualizar(Estado &estadoVolver)
 		if (!enemigos[i].EstaVivo())
 		{
 			enemigos.erase(enemigos.begin() + i);
+			PlaySound(zombieMuerto);
+
+			puntosActual = jugador.getPuntos();
+			puntosActual++;
+			jugador.setPuntos(puntosActual);
 		}
 	}
 

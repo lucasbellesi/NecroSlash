@@ -4,6 +4,12 @@
 
 void Juego::Actualizar()
 {
+	if (estadoActual == Estado::MENU || estadoActual == Estado::CONFIGURACION || estadoActual == Estado::INFO)
+	{
+		UpdateMusicStream(menu.getMusicaMenu());
+		noMenu = true;
+	}
+
 	switch (estadoActual)
 	{
 	case Estado::MENU:
@@ -14,7 +20,7 @@ void Juego::Actualizar()
 		break;
 
 	case Estado::CONFIGURACION:
-		configuracion.volver(estadoActual);
+		configuracion.Actualizar(estadoActual);
 		break;
 
 	case Estado::INFO:
@@ -24,6 +30,12 @@ void Juego::Actualizar()
 	case Estado::SALIR:
 		exitFlag = true;
 		break;
+
+	case Estado::REINICIAR:
+		partida.Inicializar();
+		estadoActual = Estado::JUGAR;
+		break;
+
 	}
 }
 
@@ -42,7 +54,7 @@ void Juego::Draw()
 		case Estado::JUGAR:
 			partida.Draw();
 			break;
-		
+
 		case Estado::CONFIGURACION:
 			configuracion.Draw();
 			break;
@@ -50,7 +62,6 @@ void Juego::Draw()
 		case Estado::INFO:
 			info.Draw();
 			break;
-
 	}
 	EndDrawing();
 }

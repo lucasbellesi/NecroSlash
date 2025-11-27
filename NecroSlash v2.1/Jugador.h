@@ -36,9 +36,9 @@ public:
 	void Actualizar();
 
 	int getVida();
-	void setPuntos(const int*);
+	void setPuntos(const int);
 	int getPuntos();
-	void setAlias(const std::string*);
+	void setAlias(const std::string);
 	std::string getAlias();
 	Vector2 getDireccionAtaque();
 

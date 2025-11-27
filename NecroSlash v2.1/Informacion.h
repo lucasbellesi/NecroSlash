@@ -1,12 +1,16 @@
 #pragma once
-#include "Estado.h"
 #include <raylib.h>
+#include <string>
+#include "Estado.h"
+#include "Boton.h"
 
 class Informacion
 {
 private:
-	Rectangle btnRec;
-	int btnW, btnH, btnX, btnY;
+	Boton botonVolver;
+	std::string texto[5];
+	int tamanioLetra;
+	int espaciado;
 
 public:
 	Informacion() = default;

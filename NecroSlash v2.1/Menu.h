@@ -12,6 +12,8 @@ public:
 	void Draw();
 	void Inicializar();
 
+	Music getMusicaMenu();
+
 private:
 	Boton botonJugar, botonConfig, botonInfo, botonSalir;
 
@@ -21,7 +23,7 @@ private:
 	Vector2 tamanoLetra;
 	Vector2 posicionTitulo;
 
-	
+	Music musicaMenu;
 
 	Texture2D Fondo;
 };

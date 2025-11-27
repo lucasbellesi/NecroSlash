@@ -48,10 +48,7 @@ void Jugador::RecibirDanio(int danio)
 	{
 		vida -= danio;
 		tiempoInvencibleTimer = TIEMPO_INVENCIBLE;
-		TraceLog(LOG_INFO, "¡Jugador golpeado! Vida restante: %d | Timer invencible reiniciado a %.2f", vida, tiempoInvencibleTimer);
 	}
-	else
-	TraceLog(LOG_INFO, "Jugador es invencible (%.2f segundos restantes)", tiempoInvencibleTimer);
 }
 
 void Jugador::Actualizar()
@@ -59,10 +56,10 @@ void Jugador::Actualizar()
 	float tolerancia = 0.40f;
 
 	hitbox = {
-		posicion.x + (frameRecJug.width * tolerancia / 2.0f) + 14.0f,
-		posicion.y + (frameRecJug.height * tolerancia / 2.0f) + 15.0f,
-		frameRecJug.width - (frameRecJug.width * tolerancia) - 22.0f,
-		frameRecJug.height - (frameRecJug.height * tolerancia) - 5.0f
+		posicion.x + (frameRecJug.width * tolerancia / 2.0f) + 35.0f,
+		posicion.y + (frameRecJug.height * tolerancia / 2.0f) + 40.0f,
+		frameRecJug.width - (frameRecJug.width * tolerancia) - 55.0f,
+		frameRecJug.height - (frameRecJug.height * tolerancia) - 55.0f
 	};
 	Vector2 movimiento = { 0.0f, 0.0f };
 	bool seEstaMoviendo = false;
@@ -91,7 +88,6 @@ void Jugador::Actualizar()
 	if (tiempoInvencibleTimer > 0.0f)
 	{
 		tiempoInvencibleTimer -= GetFrameTime();
-		TraceLog(LOG_INFO, "Timer invencible: %.2f", tiempoInvencibleTimer);
 	}
 
 	arma.Actualizar(GetFrameTime());
@@ -116,8 +112,8 @@ void Jugador::Actualizar()
 
 void Jugador::Draw()
 {
-
 	DrawTextureRec(Carlos, frameRecJug, posicion, WHITE);
+	DrawRectangleRec(hitbox, RED);
 
 	if (timerVisualAtaque > 0.0f)
 	{
@@ -218,9 +214,9 @@ int Jugador::getVida()
 	return vida;
 }
 
-void Jugador::setPuntos(const int* nuevosPuntos)
+void Jugador::setPuntos(const int nuevosPuntos)
 {
-	puntos = *nuevosPuntos; 
+	puntos = nuevosPuntos; 
 }
 
 int Jugador::getPuntos()
@@ -228,9 +224,9 @@ int Jugador::getPuntos()
 	return puntos;
 }
 
-void Jugador::setAlias(const std::string* nuevoAlias)
+void Jugador::setAlias(std::string nuevoAlias)
 {
-	alias = *nuevoAlias;
+	alias = nuevoAlias;
 }
 
 std::string Jugador::getAlias()

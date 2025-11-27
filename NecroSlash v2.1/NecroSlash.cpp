@@ -4,8 +4,8 @@
 
 int main()
 {
-    const int ANCHO_PANTALLA = 1920;
-    const int ALTURA_PANTALLA = 1080;
+    const int ANCHO_PANTALLA = 1680;
+    const int ALTURA_PANTALLA = 820;
 
     Juego juego(ANCHO_PANTALLA, ALTURA_PANTALLA);
     juego.Run();

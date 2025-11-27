@@ -6,23 +6,27 @@
 #include <raylib.h>
 
 
-class Screen;
-
 class Juego{
 public:
 	Juego(int ancho, int altura)
 	{
 		InitWindow(ancho, altura, "NecroSlash");
+		InitAudioDevice();
+		SetMasterVolume(0.5f);
 		ChangeDirectory(GetApplicationDirectory());
 		SetTargetFPS(60);
 		SetExitKey(KEY_F1);
-		ToggleFullscreen();
 		menu.Inicializar();
 		configuracion.Inicializar();
 		partida.Inicializar();
 		info.Inicializar();
 	}
-	~Juego() = default;
+	~Juego()
+	{
+		UnloadMusicStream(menu.getMusicaMenu());
+		CloseAudioDevice();
+		CloseWindow();
+	}
 
 	void Draw();
 	void Actualizar();
@@ -31,8 +35,9 @@ public:
 
 private:
 	bool exitFlag = false;
+	bool noMenu = false;
 
-	Estado estadoActual = Estado::MENU;
+	Estado estadoActual = Estado::JUGAR;
 
 	Menu menu;
 	Partida partida;
