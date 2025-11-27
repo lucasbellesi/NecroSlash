@@ -14,6 +14,7 @@ void Partida::Inicializar()
 	zombieMuerto = LoadSound("Resources/Audios/Zombie/Zombie_Muerto.wav");
 	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
 	sonidoDanoJugador = LoadSound("Resources/Audios/Personajes/auch.wav");
+	sonidoMuerteJugador = LoadSound("Resources/Audios/Personajes/aaaaih.wav");
 	
 	enemigos.clear();
 	
@@ -25,6 +26,7 @@ void Partida::Inicializar()
 	camara.zoom = 1.0f;
 
 	puntosActual = 0;
+	jugadorMurio = false;
 }
 
 
@@ -38,6 +40,7 @@ Partida::~Partida()
 	UnloadSound(zombieMuerto);
 	UnloadSound(sonidoEspada);
 	UnloadSound(sonidoDanoJugador);
+	UnloadSound(sonidoMuerteJugador);
 }
 
 
@@ -105,7 +108,15 @@ void Partida::Actualizar(Estado &estadoVolver)
 		if (CheckCollisionRecs(hitboxJugador, hitboxEnemigo))
 		{
 			if (jugador.RecibirDanio(enemigo.getDanio()))
+			{
 				PlaySound(sonidoDanoJugador);
+
+				if (jugador.getVida() <= 0 && !jugadorMurio)
+				{
+					PlaySound(sonidoMuerteJugador);
+					jugadorMurio = true;
+				}
+			}
 		}
 	}
 
