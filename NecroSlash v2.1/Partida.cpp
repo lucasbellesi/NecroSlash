@@ -15,6 +15,16 @@ void Partida::Inicializar()
 	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
 	sonidoDanoJugador = LoadSound("Resources/Audios/Personajes/auch.wav");
 	sonidoMuerteJugador = LoadSound("Resources/Audios/Personajes/aaaaih.wav");
+	if (musicaCargada)
+	{
+		StopMusicStream(musicaFondo);
+		UnloadMusicStream(musicaFondo);
+	}
+
+	musicaFondo = LoadMusicStream("Resources/Audios/Fondos/ambience-loop.wav");
+	musicaFondo.looping = true;
+	PlayMusicStream(musicaFondo);
+	musicaCargada = true;
 	
 	enemigos.clear();
 	
@@ -41,6 +51,7 @@ Partida::~Partida()
 	UnloadSound(sonidoEspada);
 	UnloadSound(sonidoDanoJugador);
 	UnloadSound(sonidoMuerteJugador);
+	UnloadMusicStream(musicaFondo);
 }
 
 
@@ -55,6 +66,8 @@ void Partida::SpawnearEnemigo()
 
 void Partida::Actualizar(Estado &estadoVolver)
 {
+	UpdateMusicStream(musicaFondo);
+
 	Vector2 centroJugador = {
 		jugador.posicion.x + (jugador.getFrameRecJug().width / 2.0f),
 		jugador.posicion.y + (jugador.getFrameRecJug().height / 2.0f)
@@ -135,6 +148,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	if (jugador.getVida() <= 0)
 	{
+		StopMusicStream(musicaFondo);
 		estadoVolver = Estado::MENU;
 	}
 }

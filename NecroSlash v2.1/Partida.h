@@ -23,12 +23,14 @@ public:
 private:
 	Texture2D fondo, Carlos, Zombie, Espada;
 	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
+	Music musicaFondo;
 	Camera2D camara;
 	Jugador jugador;
 	HUD hud;
 
 	int puntosActual;
 	bool jugadorMurio;
+	bool musicaCargada = false;
 
 	std::vector<Enemigo> enemigos;
 };
