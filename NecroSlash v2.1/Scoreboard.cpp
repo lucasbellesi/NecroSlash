@@ -86,12 +86,26 @@ void Scoreboard::ActualizarInput()
 
 void Scoreboard::Actualizar(Estado& estadoActual)
 {
+	const float anchoPantalla = static_cast<float>(GetScreenWidth());
+	const int fontSize = 32;
+	const float panelWidth = std::min(std::max(320.0f, anchoPantalla * 0.35f), anchoPantalla - 120.0f);
+	const float panelPadding = 16.0f;
+	const float panelHeight = fontSize * MAX_ENTRADAS + panelPadding * 2.0f;
+	const float panelY = 110.0f;
+	const float margenBotonesGuardar = 30.0f;
+	const float margenBotonesGuardado = 40.0f;
+	const float yInput = panelY + panelHeight + 80.0f;
+	const float yGuardadoTexto = panelY + panelHeight + 60.0f;
+	const float yBotonesGuardar = panelY + panelHeight + 140.0f;
+	const float yBotonesGuardado = panelY + panelHeight + 120.0f;
+
 	ActualizarInput();
 
 	if (!hayScorePendiente)
 	{
-		botonMenu.boton.x = (GetScreenWidth() - botonMenu.getAnchoBoton()) / 2.0f;
-		botonMenu.boton.y = static_cast<float>(GetScreenHeight()) * 0.7f;
+		botonMenu.texto = "VOLVER";
+		botonMenu.boton.x = (anchoPantalla - botonMenu.getAnchoBoton()) / 2.0f;
+		botonMenu.boton.y = yBotonesGuardado;
 		if (botonMenu.fuePresionado())
 			estadoActual = Estado::MENU;
 		return;
@@ -125,18 +139,24 @@ void Scoreboard::Actualizar(Estado& estadoActual)
 
 	if (!guardado)
 	{
-		botonGuardar.boton.x = (GetScreenWidth() - botonGuardar.getAnchoBoton()) / 2.0f;
-		botonGuardar.boton.y = GetScreenHeight() - 100.0f;
-		botonMenu.boton.x = (GetScreenWidth() - botonMenu.getAnchoBoton()) / 2.0f;
-		botonMenu.boton.y = GetScreenHeight() - 50.0f;
+		const float totalBotones = botonGuardar.getAnchoBoton() + botonMenu.getAnchoBoton() + margenBotonesGuardar;
+		const float inicioX = (anchoPantalla - totalBotones) / 2.0f;
+
+		botonGuardar.boton.x = inicioX;
+		botonGuardar.boton.y = yBotonesGuardar;
+		botonMenu.boton.x = inicioX + botonGuardar.getAnchoBoton() + margenBotonesGuardar;
+		botonMenu.boton.y = yBotonesGuardar;
 	}
 	else
 	{
-		botonMenu.boton.x = (GetScreenWidth() / 2.0f) - botonMenu.getAnchoBoton() - botonMenu.getEspaciado();
-		botonMenu.boton.y = GetScreenHeight() - 120.0f;
+		const float totalBotones = botonMenu.getAnchoBoton() + botonReintentar.getAnchoBoton() + margenBotonesGuardado;
+		const float inicioX = (anchoPantalla - totalBotones) / 2.0f;
 
-		botonReintentar.boton.x = (GetScreenWidth() / 2.0f) + botonReintentar.getEspaciado();
-		botonReintentar.boton.y = GetScreenHeight() - 120.0f;
+		botonMenu.boton.x = inicioX;
+		botonMenu.boton.y = yBotonesGuardado;
+
+		botonReintentar.boton.x = inicioX + botonMenu.getAnchoBoton() + margenBotonesGuardado;
+		botonReintentar.boton.y = yBotonesGuardado;
 	}
 
 	if (guardado)
@@ -158,7 +178,6 @@ void Scoreboard::Draw()
 	ClearBackground(BLACK);
 
 	const float anchoPantalla = static_cast<float>(GetScreenWidth());
-	const float altoPantalla = static_cast<float>(GetScreenHeight());
 
 	const char* titulo = "HIGHSCORES";
 	const int fontSizeTitulo = 48;
