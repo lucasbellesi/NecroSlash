@@ -28,6 +28,7 @@ void Scoreboard::SetNuevoScore(int score)
 	inputIniciales.clear();
 	guardado = false;
 	hayScorePendiente = true;
+	bloquearClickTrasGuardar = false;
 }
 
 void Scoreboard::SetSinScore()
@@ -36,6 +37,7 @@ void Scoreboard::SetSinScore()
 	inputIniciales.clear();
 	guardado = true;
 	hayScorePendiente = false;
+	bloquearClickTrasGuardar = false;
 }
 
 void Scoreboard::Cargar()
@@ -101,6 +103,11 @@ void Scoreboard::Actualizar(Estado& estadoActual)
 
 	ActualizarInput();
 
+	if (bloquearClickTrasGuardar && !IsMouseButtonDown(MOUSE_LEFT_BUTTON))
+	{
+		bloquearClickTrasGuardar = false;
+	}
+
 	if (!hayScorePendiente)
 	{
 		botonMenu.texto = "VOLVER";
@@ -135,6 +142,7 @@ void Scoreboard::Actualizar(Estado& estadoActual)
 
 		Guardar();
 		guardado = true;
+		bloquearClickTrasGuardar = true;
 	}
 
 	if (!guardado)
@@ -161,14 +169,14 @@ void Scoreboard::Actualizar(Estado& estadoActual)
 
 	if (guardado)
 	{
-		if (botonMenu.fuePresionado())
+		if (!bloquearClickTrasGuardar && botonMenu.fuePresionado())
 			estadoActual = Estado::MENU;
-		if (botonReintentar.fuePresionado())
+		if (!bloquearClickTrasGuardar && botonReintentar.fuePresionado())
 			estadoActual = Estado::REINICIAR;
 	}
 	else
 	{
-		if (botonMenu.fuePresionado())
+		if (!bloquearClickTrasGuardar && botonMenu.fuePresionado())
 			estadoActual = Estado::MENU;
 	}
 }

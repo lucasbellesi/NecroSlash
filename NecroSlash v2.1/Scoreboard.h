@@ -32,6 +32,7 @@ private:
 	std::string inputIniciales;
 	bool guardado = false;
 	bool hayScorePendiente = false;
+	bool bloquearClickTrasGuardar = false;
 
 	Boton botonGuardar;
 	Boton botonMenu;
