@@ -4,6 +4,7 @@
 
 void Juego::Actualizar()
 {
+	Estado estadoAnterior = estadoActual;
 	if (estadoActual == Estado::MENU || estadoActual == Estado::CONFIGURACION || estadoActual == Estado::INFO)
 	{
 		UpdateMusicStream(menu.getMusicaMenu());
@@ -27,6 +28,10 @@ void Juego::Actualizar()
 		info.Actualizar(estadoActual);
 		break;
 
+	case Estado::SCOREBOARD:
+		scoreboard.Actualizar(estadoActual);
+		break;
+
 	case Estado::SALIR:
 		exitFlag = true;
 		break;
@@ -36,6 +41,11 @@ void Juego::Actualizar()
 		estadoActual = Estado::JUGAR;
 		break;
 
+	}
+
+	if (estadoAnterior != Estado::SCOREBOARD && estadoActual == Estado::SCOREBOARD)
+	{
+		scoreboard.SetNuevoScore(partida.getPuntajeFinal());
 	}
 }
 
@@ -61,6 +71,10 @@ void Juego::Draw()
 
 		case Estado::INFO:
 			info.Draw();
+			break;
+
+		case Estado::SCOREBOARD:
+			scoreboard.Draw();
 			break;
 	}
 	EndDrawing();

@@ -3,6 +3,7 @@
 #include "Partida.h"
 #include "Configuracion.h"
 #include "Informacion.h"
+#include "Scoreboard.h"
 #include <raylib.h>
 
 
@@ -20,6 +21,7 @@ public:
 		configuracion.Inicializar();
 		partida.Inicializar();
 		info.Inicializar();
+		scoreboard.Inicializar();
 	}
 	~Juego()
 	{
@@ -43,4 +45,5 @@ private:
 	Partida partida;
 	Configuracion configuracion;
 	Informacion info;
+	Scoreboard scoreboard;
 };

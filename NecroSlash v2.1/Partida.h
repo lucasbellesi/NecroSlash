@@ -32,6 +32,8 @@ private:
 	int puntosActual;
 	bool jugadorMurio;
 	bool musicaCargada = false;
+	bool partidaTerminada;
+	int puntajeFinal;
 
 	int oleadaActual;
 	int enemigosPorOleada;
@@ -44,4 +46,8 @@ private:
 	float velocidadBaseEnemigo;
 
 	std::vector<Enemigo> enemigos;
+
+public:
+	int getPuntajeFinal() const { return puntajeFinal; }
+	bool EstaTerminada() const { return partidaTerminada; }
 };

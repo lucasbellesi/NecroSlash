@@ -38,6 +38,8 @@ void Partida::Inicializar()
 
 	puntosActual = 0;
 	jugadorMurio = false;
+	partidaTerminada = false;
+	puntajeFinal = 0;
 
 	oleadaActual = 0;
 	enemigosPorOleada = 0;
@@ -209,7 +211,12 @@ void Partida::Actualizar(Estado &estadoVolver)
 	if (jugador.getVida() <= 0)
 	{
 		StopMusicStream(musicaFondo);
-		estadoVolver = Estado::MENU;
+		if (!partidaTerminada)
+		{
+			partidaTerminada = true;
+			puntajeFinal = jugador.getPuntos();
+			estadoVolver = Estado::SCOREBOARD;
+		}
 	}
 }
 

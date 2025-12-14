@@ -1,10 +1,11 @@
 #pragma once
 
 enum class Estado{
-		MENU,
-		JUGAR,
-		CONFIGURACION,
-		INFO,
-		REINICIAR,
-		SALIR
+	MENU,
+	JUGAR,
+	CONFIGURACION,
+	INFO,
+	SCOREBOARD,
+	REINICIAR,
+	SALIR
 	};

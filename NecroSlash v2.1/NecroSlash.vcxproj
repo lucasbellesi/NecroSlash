@@ -138,6 +138,7 @@
     <ClCompile Include="Menu.cpp" />
     <ClCompile Include="NecroSlash.cpp" />
     <ClCompile Include="Partida.cpp" />
+    <ClCompile Include="Scoreboard.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Arma.h" />
@@ -151,6 +152,7 @@
     <ClInclude Include="Jugador.h" />
     <ClInclude Include="Menu.h" />
     <ClInclude Include="Partida.h" />
+    <ClInclude Include="Scoreboard.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
