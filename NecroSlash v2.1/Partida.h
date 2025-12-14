@@ -58,6 +58,7 @@ private:
 	};
 	std::vector<Flecha> flechas;
 	int flechasMaximas;
+	int flechasDisponibles;
 	float velocidadFlecha;
 
 	void DispararFlecha(const Vector2& origen, const Vector2& direccion);

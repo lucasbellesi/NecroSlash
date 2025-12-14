@@ -54,6 +54,7 @@ void Partida::Inicializar()
 	velocidadBaseEnemigo = 1.0f;
 	flechas.clear();
 	flechasMaximas = 3;
+	flechasDisponibles = flechasMaximas;
 	velocidadFlecha = 600.0f;
 	armaActual = ArmaSeleccionada::MACHETE;
 	jugador.setAtaqueHabilitado(true);
@@ -101,11 +102,12 @@ void Partida::SpawnearEnemigo()
 
 void Partida::DispararFlecha(const Vector2& origen, const Vector2& direccion)
 {
-	if (static_cast<int>(flechas.size()) >= flechasMaximas) return;
+	if (flechasDisponibles <= 0) return;
 	Vector2 dir = direccion;
 	if (dir.x == 0.0f && dir.y == 0.0f) dir = { 1.0f, 0.0f };
 	dir = Vector2Normalize(dir);
 	flechas.push_back(Flecha{ origen, dir, true });
+	flechasDisponibles--;
 }
 
 void Partida::IniciarNuevaOleada()
@@ -192,6 +194,20 @@ void Partida::Actualizar(Estado &estadoVolver)
 		}
 	}
 
+	// Recoger flechas en el piso
+	Rectangle hitboxJugador = jugador.getHitbox();
+	for (size_t i = 0; i < flechas.size(); )
+	{
+		if (!flechas[i].activa && flechasDisponibles < flechasMaximas &&
+			CheckCollisionPointRec(flechas[i].posicion, hitboxJugador))
+		{
+			flechasDisponibles++;
+			flechas.erase(flechas.begin() + static_cast<long long>(i));
+			continue;
+		}
+		++i;
+	}
+
 	if (mensajeOleadaTimer > 0.0f)
 	{
 		mensajeOleadaTimer -= dt;
@@ -228,8 +244,6 @@ void Partida::Actualizar(Estado &estadoVolver)
 			}
 		}
 	}
-
-	Rectangle hitboxJugador = jugador.getHitbox();
 
 	for (auto& enemigo : enemigos)
 	{
@@ -350,4 +364,9 @@ void Partida::Draw()
 
 	DrawTexturePro(iconoArco, srcArco, dstArco, { iconSizeArco * 0.5f, iconSizeArco * 0.5f }, 0.0f, colorArco);
 	DrawTexturePro(iconoMachete, srcMachete, dstMachete, { iconSizeMachete * 0.5f, iconSizeMachete * 0.5f }, 0.0f, colorMachete);
+
+	// Contador de flechas disponibles
+	const int fontSize = 24;
+	std::string contador = "x" + std::to_string(flechasDisponibles);
+	DrawText(contador.c_str(), static_cast<int>(dstArco.x + iconSizeArco * 0.5f + 12.0f), static_cast<int>(dstArco.y - iconSizeArco * 0.5f), fontSize, WHITE);
 }
