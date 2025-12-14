@@ -172,10 +172,6 @@ void Scoreboard::Draw()
 	const float panelX = (anchoPantalla - panelWidth) / 2.0f;
 	const float panelY = 110.0f;
 
-	const float panelBorder = 12.0f;
-	DrawRectangle(static_cast<int>(panelX - panelBorder), static_cast<int>(panelY - panelBorder), static_cast<int>(panelWidth + panelBorder * 2.0f), static_cast<int>(panelHeight + panelBorder * 2.0f), Color{ 30, 30, 30, 200 });
-	DrawRectangleLinesEx({ panelX - panelBorder, panelY - panelBorder, panelWidth + panelBorder * 2.0f, panelHeight + panelBorder * 2.0f }, 2.0f, GRAY);
-
 	for (int i = 0; i < MAX_ENTRADAS; ++i)
 	{
 		const float y = panelY + panelPadding + i * (fontSize + 6);
