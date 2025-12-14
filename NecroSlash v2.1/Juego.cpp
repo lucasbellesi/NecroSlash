@@ -5,7 +5,7 @@
 void Juego::Actualizar()
 {
 	Estado estadoAnterior = estadoActual;
-	if (estadoActual == Estado::MENU || estadoActual == Estado::CONFIGURACION || estadoActual == Estado::INFO)
+	if (estadoActual == Estado::MENU || estadoActual == Estado::CONFIGURACION || estadoActual == Estado::INFO || estadoActual == Estado::SCOREBOARD)
 	{
 		UpdateMusicStream(menu.getMusicaMenu());
 		noMenu = true;
