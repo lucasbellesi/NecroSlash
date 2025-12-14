@@ -8,7 +8,7 @@ class Informacion
 {
 private:
 	Boton botonVolver;
-	std::string texto[5];
+	std::string texto[6];
 	int tamanioLetra;
 	int espaciado;
 
