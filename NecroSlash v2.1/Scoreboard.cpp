@@ -8,6 +8,7 @@ void Scoreboard::Inicializar()
 	inputIniciales.clear();
 	scorePendiente = 0;
 	guardado = false;
+	hayScorePendiente = false;
 
 	botonGuardar.texto = "GUARDAR";
 	botonGuardar.boton = { 0,0, botonGuardar.getAnchoBoton(), botonGuardar.getAltoBoton() };
@@ -26,6 +27,15 @@ void Scoreboard::SetNuevoScore(int score)
 	scorePendiente = score;
 	inputIniciales.clear();
 	guardado = false;
+	hayScorePendiente = true;
+}
+
+void Scoreboard::SetSinScore()
+{
+	scorePendiente = 0;
+	inputIniciales.clear();
+	guardado = true;
+	hayScorePendiente = false;
 }
 
 void Scoreboard::Cargar()
@@ -57,6 +67,8 @@ void Scoreboard::Guardar()
 
 void Scoreboard::ActualizarInput()
 {
+	if (!hayScorePendiente || guardado) return;
+
 	int key = GetKeyPressed();
 	if (key >= KEY_A && key <= KEY_Z)
 	{
@@ -75,6 +87,15 @@ void Scoreboard::ActualizarInput()
 void Scoreboard::Actualizar(Estado& estadoActual)
 {
 	ActualizarInput();
+
+	if (!hayScorePendiente)
+	{
+		botonMenu.boton.x = (GetScreenWidth() - botonMenu.getAnchoBoton()) / 2.0f;
+		botonMenu.boton.y = static_cast<float>(GetScreenHeight()) * 0.7f;
+		if (botonMenu.fuePresionado())
+			estadoActual = Estado::MENU;
+		return;
+	}
 
 	const bool listoParaGuardar = static_cast<int>(inputIniciales.size()) == 3 && !guardado;
 
@@ -207,5 +228,14 @@ void Scoreboard::Draw()
 
 		botonMenu.Draw();
 		botonReintentar.Draw();
+	}
+
+	if (!hayScorePendiente)
+	{
+		const char* aviso = "Juega una partida para registrar tu puntaje.";
+		const int anchoAviso = MeasureText(aviso, fontSize);
+		DrawText(aviso, static_cast<int>((anchoPantalla - anchoAviso) / 2.0f), static_cast<int>(panelY + panelHeight + 60.0f), fontSize, GRAY);
+
+		botonMenu.Draw();
 	}
 }

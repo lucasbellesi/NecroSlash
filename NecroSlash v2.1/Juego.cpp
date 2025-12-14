@@ -45,7 +45,10 @@ void Juego::Actualizar()
 
 	if (estadoAnterior != Estado::SCOREBOARD && estadoActual == Estado::SCOREBOARD)
 	{
-		scoreboard.SetNuevoScore(partida.getPuntajeFinal());
+		if (partida.EstaTerminada())
+			scoreboard.SetNuevoScore(partida.getPuntajeFinal());
+		else
+			scoreboard.SetSinScore();
 	}
 }
 

@@ -13,6 +13,7 @@ public:
 
 	void Inicializar();
 	void SetNuevoScore(int score);
+	void SetSinScore();
 	void Actualizar(Estado& estadoActual);
 	void Draw();
 
@@ -30,6 +31,7 @@ private:
 	int scorePendiente = 0;
 	std::string inputIniciales;
 	bool guardado = false;
+	bool hayScorePendiente = false;
 
 	Boton botonGuardar;
 	Boton botonMenu;

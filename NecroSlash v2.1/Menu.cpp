@@ -24,6 +24,9 @@ void Menu::Inicializar()
 	botonInfo.boton = { 0, 0, botonInfo.getAnchoBoton(), botonInfo.getAltoBoton() };
 	botonInfo.texto = "INFO";
 
+	botonScore.boton = { 0, 0, botonScore.getAnchoBoton(), botonScore.getAltoBoton() };
+	botonScore.texto = "SCOREBOARD";
+
 	botonSalir.boton = { 0, 0, botonSalir.getAnchoBoton(), botonSalir.getAltoBoton() };
 	botonSalir.texto = "SALIR";
 }
@@ -58,12 +61,16 @@ void Menu::Draw()
 	botonInfo.boton.x = (GetScreenWidth() - botonInfo.getAnchoBoton()) / 2.0f;
 	botonInfo.boton.y = (GetScreenHeight() / 2.0f) + (botonInfo.getAltoBoton() / 2 + botonInfo.getEspaciado() / 2);
 
+	botonScore.boton.x = (GetScreenWidth() - botonScore.getAnchoBoton()) / 2.0f;
+	botonScore.boton.y = (GetScreenHeight() / 2.0f) + (botonScore.getAltoBoton() * 1.5f + botonScore.getEspaciado() * 1.5f);
+
 	botonSalir.boton.x = (GetScreenWidth() - botonSalir.getAnchoBoton()) / 2.0f;
-	botonSalir.boton.y = (GetScreenHeight() / 2.0f) + (botonSalir.getAltoBoton() * 1.5f + botonSalir.getEspaciado() * 1.5f);
+	botonSalir.boton.y = botonScore.boton.y + botonScore.getAltoBoton() + botonScore.getEspaciado();
 
 	botonJugar.Draw();
 	botonConfig.Draw();
 	botonInfo.Draw();
+	botonScore.Draw();
 	botonSalir.Draw();
 }
 
@@ -72,6 +79,7 @@ void Menu::Actualizar(Estado &estadoActual)
 	if (botonJugar.fuePresionado()) estadoActual = Estado::REINICIAR;
 	if (botonConfig.fuePresionado()) estadoActual = Estado::CONFIGURACION;
 	if (botonInfo.fuePresionado()) estadoActual = Estado::INFO;
+	if (botonScore.fuePresionado()) estadoActual = Estado::SCOREBOARD;
 	if (botonSalir.fuePresionado()) estadoActual = Estado::SALIR;
 }
 

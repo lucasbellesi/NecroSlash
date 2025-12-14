@@ -16,6 +16,7 @@ public:
 
 private:
 	Boton botonJugar, botonConfig, botonInfo, botonSalir;
+	Boton botonScore;
 
 	std::string titulo = "NECROSLASH";
 	Color colorTitulo{ 255, 232, 179, 255 };
