@@ -236,6 +236,10 @@ void Scoreboard::Draw()
 		const int anchoAviso = MeasureText(aviso, fontSize);
 		DrawText(aviso, static_cast<int>((anchoPantalla - anchoAviso) / 2.0f), static_cast<int>(panelY + panelHeight + 60.0f), fontSize, GRAY);
 
+		const float volverY = panelY + panelHeight + 120.0f;
+		botonMenu.texto = "VOLVER";
+		botonMenu.boton.x = (anchoPantalla - botonMenu.getAnchoBoton()) / 2.0f;
+		botonMenu.boton.y = volverY;
 		botonMenu.Draw();
 	}
 }
