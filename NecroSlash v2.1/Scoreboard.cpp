@@ -106,6 +106,8 @@ void Scoreboard::Actualizar(Estado& estadoActual)
 	{
 		botonGuardar.boton.x = (GetScreenWidth() - botonGuardar.getAnchoBoton()) / 2.0f;
 		botonGuardar.boton.y = GetScreenHeight() - 100.0f;
+		botonMenu.boton.x = (GetScreenWidth() - botonMenu.getAnchoBoton()) / 2.0f;
+		botonMenu.boton.y = GetScreenHeight() - 50.0f;
 	}
 	else
 	{
@@ -123,53 +125,87 @@ void Scoreboard::Actualizar(Estado& estadoActual)
 		if (botonReintentar.fuePresionado())
 			estadoActual = Estado::REINICIAR;
 	}
+	else
+	{
+		if (botonMenu.fuePresionado())
+			estadoActual = Estado::MENU;
+	}
 }
 
 void Scoreboard::Draw()
 {
 	ClearBackground(BLACK);
 
+	const float anchoPantalla = static_cast<float>(GetScreenWidth());
+	const float altoPantalla = static_cast<float>(GetScreenHeight());
+
 	const char* titulo = "HIGHSCORES";
 	const int fontSizeTitulo = 48;
 	const int anchoTitulo = MeasureText(titulo, fontSizeTitulo);
-	DrawText(titulo, (GetScreenWidth() - anchoTitulo) / 2, 40, fontSizeTitulo, YELLOW);
+	DrawText(titulo, static_cast<int>((anchoPantalla - anchoTitulo) / 2.0f), 40, fontSizeTitulo, YELLOW);
 
 	const int fontSize = 32;
-	const int startY = 120;
+	const float panelWidth = std::min(std::max(320.0f, anchoPantalla * 0.35f), anchoPantalla - 120.0f);
+	const float panelPadding = 16.0f;
+	const float panelHeight = fontSize * MAX_ENTRADAS + panelPadding * 2.0f;
+	const float panelX = (anchoPantalla - panelWidth) / 2.0f;
+	const float panelY = 110.0f;
+
+	const float panelBorder = 12.0f;
+	DrawRectangle(static_cast<int>(panelX - panelBorder), static_cast<int>(panelY - panelBorder), static_cast<int>(panelWidth + panelBorder * 2.0f), static_cast<int>(panelHeight + panelBorder * 2.0f), Color{ 30, 30, 30, 200 });
+	DrawRectangleLinesEx({ panelX - panelBorder, panelY - panelBorder, panelWidth + panelBorder * 2.0f, panelHeight + panelBorder * 2.0f }, 2.0f, GRAY);
+
 	for (int i = 0; i < MAX_ENTRADAS; ++i)
 	{
-		const int y = startY + i * (fontSize + 6);
-		const std::string linea = std::to_string(i + 1) + ". " + tabla[i].iniciales + std::string(" - ") + std::to_string(tabla[i].puntos);
-		DrawText(linea.c_str(), 200, y, fontSize, WHITE);
+		const float y = panelY + panelPadding + i * (fontSize + 6);
+		char linea[64];
+		snprintf(linea, sizeof(linea), "%2d. %-3s - %d", i + 1, tabla[i].iniciales, tabla[i].puntos);
+		const int anchoLinea = MeasureText(linea, fontSize);
+		const float x = panelX + (panelWidth - anchoLinea) / 2.0f;
+		DrawText(linea, static_cast<int>(x), static_cast<int>(y), fontSize, WHITE);
 	}
 
 	if (!guardado)
 	{
 		const char* prompt = "Ingresa tus iniciales (3 letras):";
 		const int anchoPrompt = MeasureText(prompt, fontSize);
-		DrawText(prompt, (GetScreenWidth() - anchoPrompt) / 2, GetScreenHeight() - 220, fontSize, WHITE);
+		DrawText(prompt, static_cast<int>((anchoPantalla - anchoPrompt) / 2.0f), static_cast<int>(panelY + panelHeight + 40.0f), fontSize, WHITE);
 
 		std::string mostrar = inputIniciales;
 		while (static_cast<int>(mostrar.size()) < 3) mostrar.push_back('_');
 		const int anchoInput = MeasureText(mostrar.c_str(), fontSizeTitulo);
-		DrawText(mostrar.c_str(), (GetScreenWidth() - anchoInput) / 2, GetScreenHeight() - 170, fontSizeTitulo, YELLOW);
+		DrawText(mostrar.c_str(), static_cast<int>((anchoPantalla - anchoInput) / 2.0f), static_cast<int>(panelY + panelHeight + 80.0f), fontSizeTitulo, YELLOW);
 
-		botonGuardar.boton.x = (GetScreenWidth() - botonGuardar.getAnchoBoton()) / 2.0f;
-		botonGuardar.boton.y = GetScreenHeight() - 100.0f;
+		const float margenBotones = 30.0f;
+		botonGuardar.boton.y = panelY + panelHeight + 140.0f;
+		botonMenu.boton.y = botonGuardar.boton.y;
+
+		const float totalBotones = botonGuardar.getAnchoBoton() + botonMenu.getAnchoBoton() + margenBotones;
+		const float inicioX = (anchoPantalla - totalBotones) / 2.0f;
+
+		botonGuardar.boton.x = inicioX;
+		botonMenu.boton.x = inicioX + botonGuardar.getAnchoBoton() + margenBotones;
+
 		botonGuardar.Draw();
+		botonMenu.Draw();
 	}
 	else
 	{
 		const char* guardadoTxt = "Guardado!";
 		const int ancho = MeasureText(guardadoTxt, fontSize);
-		DrawText(guardadoTxt, (GetScreenWidth() - ancho) / 2, GetScreenHeight() - 220, fontSize, GREEN);
+		DrawText(guardadoTxt, static_cast<int>((anchoPantalla - ancho) / 2.0f), static_cast<int>(panelY + panelHeight + 60.0f), fontSize, GREEN);
 
-		botonMenu.boton.x = (GetScreenWidth() / 2.0f) - botonMenu.getAnchoBoton() - botonMenu.getEspaciado();
-		botonMenu.boton.y = GetScreenHeight() - 120.0f;
+		const float margenBotones = 40.0f;
+		botonMenu.boton.y = panelY + panelHeight + 120.0f;
+		botonReintentar.boton.y = botonMenu.boton.y;
+
+		const float totalBotones = botonMenu.getAnchoBoton() + botonReintentar.getAnchoBoton() + margenBotones;
+		const float inicioX = (anchoPantalla - totalBotones) / 2.0f;
+
+		botonMenu.boton.x = inicioX;
+		botonReintentar.boton.x = inicioX + botonMenu.getAnchoBoton() + margenBotones;
+
 		botonMenu.Draw();
-
-		botonReintentar.boton.x = (GetScreenWidth() / 2.0f) + botonReintentar.getEspaciado();
-		botonReintentar.boton.y = GetScreenHeight() - 120.0f;
 		botonReintentar.Draw();
 	}
 }
