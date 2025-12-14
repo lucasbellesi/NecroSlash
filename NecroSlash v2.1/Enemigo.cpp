@@ -25,7 +25,11 @@ void Enemigo::Actualizar(Vector2 posicionJugador)
     direccion.x = posicionJugador.x - posicion.x;
     direccion.y = posicionJugador.y - posicion.y;
 
-    direccion = Vector2Normalize(direccion);
+    float longitud = Vector2Length(direccion);
+    if (longitud > 0.0f)
+        direccion = Vector2Scale(direccion, 1.0f / longitud);
+    else
+        direccion = { 0.0f, 0.0f };
 
     posicion.x += direccion.x * velocidad;
     posicion.y += direccion.y * velocidad;;

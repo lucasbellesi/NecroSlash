@@ -37,7 +37,7 @@ private:
 	bool exitFlag = false;
 	bool noMenu = false;
 
-	Estado estadoActual = Estado::JUGAR;
+	Estado estadoActual = Estado::MENU;
 
 	Menu menu;
 	Partida partida;

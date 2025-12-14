@@ -114,7 +114,6 @@ void Jugador::Actualizar()
 void Jugador::Draw()
 {
 	DrawTextureRec(Carlos, frameRecJug, posicion, WHITE);
-	DrawRectangleRec(hitbox, RED);
 
 	if (timerVisualAtaque > 0.0f)
 	{

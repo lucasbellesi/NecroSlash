@@ -57,10 +57,21 @@ Partida::~Partida()
 
 void Partida::SpawnearEnemigo()
 {
-	float x = GetRandomValue(0, GetScreenWidth() - 64);
-	float y = GetRandomValue(0, GetScreenHeight() - 64);
+	const float margen = 64.0f;
+	const float distanciaMinima = 200.0f;
+	Vector2 spawnPos{ 0.0f, 0.0f };
+	int intentos = 0;
 
-	enemigos.push_back(Enemigo({ x, y }, Zombie));
+	do
+	{
+		spawnPos = {
+			static_cast<float>(GetRandomValue(0, GetScreenWidth() - static_cast<int>(margen))),
+			static_cast<float>(GetRandomValue(0, GetScreenHeight() - static_cast<int>(margen)))
+		};
+		intentos++;
+	} while (Vector2Distance(spawnPos, jugador.posicion) < distanciaMinima && intentos < 20);
+
+	enemigos.push_back(Enemigo(spawnPos, Zombie));
 }
 
 
