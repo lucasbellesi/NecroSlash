@@ -46,6 +46,8 @@ void Partida::Inicializar()
 	timerEntreOleadas = 0.0f;
 	esperandoSiguienteOleada = false;
 	mensajeOleadaTimer = 0.0f;
+	multiplicadorVelocidad = 1.0f;
+	velocidadBaseEnemigo = 1.0f;
 
 	IniciarNuevaOleada();
 }
@@ -83,11 +85,17 @@ void Partida::SpawnearEnemigo()
 	} while (Vector2Distance(spawnPos, jugador.posicion) < distanciaMinima && intentos < 20);
 
 	enemigos.push_back(Enemigo(spawnPos, Zombie));
+	enemigos.back().setVelocidad(velocidadBaseEnemigo * multiplicadorVelocidad);
 }
 
 void Partida::IniciarNuevaOleada()
 {
 	oleadaActual++;
+	if (oleadaActual == 1)
+		multiplicadorVelocidad = 1.0f;
+	else
+		multiplicadorVelocidad *= 1.1f;
+
 	if (oleadaActual == 1)
 		enemigosRestantesPorSpawnear = 1;
 	else

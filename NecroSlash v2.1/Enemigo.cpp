@@ -74,3 +74,8 @@ Rectangle Enemigo::getHitbox()
 {
     return hitbox;
 }
+
+void Enemigo::setVelocidad(float nuevaVelocidad)
+{
+    velocidad = nuevaVelocidad;
+}

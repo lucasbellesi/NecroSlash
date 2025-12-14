@@ -40,6 +40,8 @@ private:
 	float timerEntreOleadas;
 	bool esperandoSiguienteOleada;
 	float mensajeOleadaTimer;
+	float multiplicadorVelocidad;
+	float velocidadBaseEnemigo;
 
 	std::vector<Enemigo> enemigos;
 };
