@@ -49,6 +49,8 @@ private:
 	float mensajeOleadaTimer;
 	float multiplicadorVelocidad;
 	float velocidadBaseEnemigo;
+	float cooldownArco = 0.4f;
+	float timerArco = 0.0f;
 
 	std::vector<Enemigo> enemigos;
 	struct Flecha {

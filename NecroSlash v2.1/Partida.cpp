@@ -58,6 +58,7 @@ void Partida::Inicializar()
 	velocidadFlecha = 600.0f;
 	armaActual = ArmaSeleccionada::MACHETE;
 	jugador.setAtaqueHabilitado(true);
+	timerArco = 0.0f;
 
 	IniciarNuevaOleada();
 }
@@ -165,8 +166,9 @@ void Partida::Actualizar(Estado &estadoVolver)
 	}
 
 	const bool ctrlPresionado = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+	if (timerArco > 0.0f) timerArco -= dt;
 
-	if (armaActual == ArmaSeleccionada::ARCO && ctrlPresionado)
+	if (armaActual == ArmaSeleccionada::ARCO && ctrlPresionado && timerArco <= 0.0f)
 	{
 		Vector2 dirDisparo = jugador.getDireccionAtaque();
 		Vector2 centro = {
@@ -174,6 +176,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 			jugador.posicion.y + (jugador.getFrameRecJug().height / 2.0f)
 		};
 		DispararFlecha(centro, dirDisparo);
+		timerArco = cooldownArco;
 	}
 
 	for (auto& flecha : flechas)
@@ -365,8 +368,13 @@ void Partida::Draw()
 	DrawTexturePro(iconoArco, srcArco, dstArco, { iconSizeArco * 0.5f, iconSizeArco * 0.5f }, 0.0f, colorArco);
 	DrawTexturePro(iconoMachete, srcMachete, dstMachete, { iconSizeMachete * 0.5f, iconSizeMachete * 0.5f }, 0.0f, colorMachete);
 
-	// Contador de flechas disponibles
+	// Contador de flechas disponibles (junto al icono del arco)
 	const int fontSize = 24;
 	std::string contador = "x" + std::to_string(flechasDisponibles);
-	DrawText(contador.c_str(), static_cast<int>(dstArco.x + iconSizeArco * 0.5f + 12.0f), static_cast<int>(dstArco.y - iconSizeArco * 0.5f), fontSize, WHITE);
+	int anchoTexto = MeasureText(contador.c_str(), fontSize);
+	DrawText(contador.c_str(),
+		static_cast<int>(dstArco.x + dstArco.width * 0.5f + 12.0f),
+		static_cast<int>(dstArco.y + dstArco.height * 0.5f - fontSize),
+		fontSize,
+		WHITE);
 }
