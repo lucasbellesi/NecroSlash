@@ -25,6 +25,7 @@ private:
 	enum class ArmaSeleccionada { MACHETE, ARCO };
 
 	Texture2D fondo, Carlos, Zombie, Espada;
+	Texture2D iconoArco, iconoMachete;
 	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
 	Music musicaFondo;
 	Camera2D camara;

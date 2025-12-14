@@ -11,6 +11,8 @@ void Partida::Inicializar()
 	Carlos = LoadTexture("Resources/Texturas/Carlos/Carlos.png");
 	Zombie = LoadTexture("Resources/Texturas/Zombie/Zombie.png");
 	Espada = LoadTexture("Resources/Texturas/Armas/Ataque_faka.png");
+	iconoArco = LoadTexture("Resources/Texturas/Armas/icono-arco.png");
+	iconoMachete = LoadTexture("Resources/Texturas/Armas/icono-machete.png");
 
 	zombieMuerto = LoadSound("Resources/Audios/Zombie/Zombie_Muerto.wav");
 	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
@@ -66,6 +68,8 @@ Partida::~Partida()
 	UnloadTexture(Carlos);
 	UnloadTexture(Zombie);
 	UnloadTexture(Espada);
+	UnloadTexture(iconoArco);
+	UnloadTexture(iconoMachete);
 
 	UnloadSound(zombieMuerto);
 	UnloadSound(sonidoEspada);
@@ -328,4 +332,22 @@ void Partida::Draw()
 	}
 
 	hud.Draw();
+
+	// Iconos de arma (esquina inferior izquierda)
+	const float iconScale = 2.0f;
+	const float iconSizeArco = iconoArco.width * iconScale;
+	const float iconSizeMachete = iconoMachete.width * iconScale;
+	const float margen = 16.0f;
+	const float baseY = GetScreenHeight() - iconSizeArco - margen;
+
+	const Rectangle srcArco{ 0,0,(float)iconoArco.width,(float)iconoArco.height };
+	const Rectangle dstArco{ margen + iconSizeArco * 0.5f, baseY + iconSizeArco * 0.5f, iconSizeArco, iconSizeArco };
+	const Rectangle srcMachete{ 0,0,(float)iconoMachete.width,(float)iconoMachete.height };
+	const Rectangle dstMachete{ margen * 2.0f + iconSizeArco + iconSizeMachete * 0.5f, baseY + iconSizeMachete * 0.5f, iconSizeMachete, iconSizeMachete };
+
+	Color colorArco = (armaActual == ArmaSeleccionada::ARCO) ? WHITE : Color{ 255,255,255,120 };
+	Color colorMachete = (armaActual == ArmaSeleccionada::MACHETE) ? WHITE : Color{ 255,255,255,120 };
+
+	DrawTexturePro(iconoArco, srcArco, dstArco, { iconSizeArco * 0.5f, iconSizeArco * 0.5f }, 0.0f, colorArco);
+	DrawTexturePro(iconoMachete, srcMachete, dstMachete, { iconSizeMachete * 0.5f, iconSizeMachete * 0.5f }, 0.0f, colorMachete);
 }
