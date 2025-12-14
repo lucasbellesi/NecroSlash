@@ -26,6 +26,6 @@ public:
 	int getDanio();
 	Rectangle getHitbox();
 
-	void RecibirDanio(float danio);
+	void RecibirDanio(int danio);
 	bool EstaVivo();
 };

@@ -26,10 +26,10 @@ void Boton::Draw()
     DrawRectangleRec(boton, sobreBoton() ? colorSobreBoton : colorRelleno);
     DrawRectangleLinesEx(boton, anchoBorde, colorBorde);
     DrawText(
-        texto.c_str(), 
-        boton.x + (boton.width - MeasureText(texto.c_str(), tamanoLetra)) / 2,
-        boton.y + (boton.height - tamanoLetra) / 2,
-        tamanoLetra,
+        texto.c_str(),
+        static_cast<int>(boton.x + (boton.width - static_cast<float>(MeasureText(texto.c_str(), static_cast<int>(tamanoLetra)))) / 2.0f),
+        static_cast<int>(boton.y + (boton.height - tamanoLetra) / 2.0f),
+        static_cast<int>(tamanoLetra),
         colorTexto
     );
 }

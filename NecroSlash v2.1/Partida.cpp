@@ -1,4 +1,5 @@
 ﻿#include "Partida.h"
+#include <cmath>
 
 Partida::Partida()
 	: jugador(), hud(jugador)
@@ -144,11 +145,11 @@ void Partida::Actualizar(Estado &estadoVolver)
 		}
 	}
 
-	for (int i = enemigos.size() - 1; i >= 0; i--)
+	for (size_t i = enemigos.size(); i-- > 0; )
 	{
 		if (!enemigos[i].EstaVivo())
 		{
-			enemigos.erase(enemigos.begin() + i);
+			enemigos.erase(enemigos.begin() + static_cast<long long>(i));
 			PlaySound(zombieMuerto);
 
 			puntosActual = jugador.getPuntos();
@@ -167,16 +168,17 @@ void Partida::Actualizar(Estado &estadoVolver)
 void Partida::Draw()
 {
 	Vector2 posicionFondo = {
-			fmod(jugador.posicion.x, fondo.width),
-			fmod(jugador.posicion.y, fondo.height)
+			fmodf(jugador.posicion.x, static_cast<float>(fondo.width)),
+			fmodf(jugador.posicion.y, static_cast<float>(fondo.height))
 	};
 
 	for (int i = -2; i <= 2; i++) {
 		for (int j = -2; j <= 2; j++) {
-			DrawTexture(fondo,
-				-posicionFondo.x + i * fondo.width,
-				-posicionFondo.y + j * fondo.height,
-				WHITE);
+			const Vector2 posicionTile{
+				-posicionFondo.x + static_cast<float>(i * fondo.width),
+				-posicionFondo.y + static_cast<float>(j * fondo.height)
+			};
+			DrawTextureV(fondo, posicionTile, WHITE);
 		}
 	}
 

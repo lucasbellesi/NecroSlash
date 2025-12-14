@@ -6,7 +6,7 @@ class Arma
 {
 private:
 	int danio;
-	int cooldown;
+	float cooldown;
 	float cooldownTimer;
 	int alcance;
 

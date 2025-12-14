@@ -18,8 +18,8 @@ void Configuracion::Inicializar()
     handle.radio = 14.0f;
     handle.color = { 255, 218, 161, 255 };
 
-    valor = 0.5f;
     volumenActual = GetMasterVolume();
+    valor = volumenActual;
     textoVolumen = "Volumen: %d%%";
     tamanioLetra = 20.0f;
 
@@ -112,15 +112,15 @@ void Configuracion::Draw()
 
     DrawRectangleRec(barra, colorFondo);
 
-    DrawRectangleRec({barra.x, barra.y, valor, barra.height}, colorBarra);
+    DrawRectangleRec({ barra.x, barra.y, valor * barra.width, barra.height }, colorBarra);
 
-    DrawCircle(handle.x, handle.y, handle.radio, handle.color);
+    DrawCircleV(Vector2{ handle.x, handle.y }, handle.radio, handle.color);
 
     DrawText(
-        TextFormat(textoVolumen.c_str(), (int)(valor * 100)),
-        (int)(barra.x + ((barra.width/2) - (MeasureText(textoVolumen.c_str(), tamanioLetra)/2))),
-        (int)(barra.y + (barra.height * 2)),
-        tamanioLetra,
+        TextFormat(textoVolumen.c_str(), static_cast<int>(valor * 100)),
+        static_cast<int>(barra.x + ((barra.width / 2) - (MeasureText(textoVolumen.c_str(), static_cast<int>(tamanioLetra)) / 2))),
+        static_cast<int>(barra.y + (barra.height * 2)),
+        static_cast<int>(tamanioLetra),
         handle.color
     );
 
@@ -132,7 +132,11 @@ void Configuracion::Draw()
         DrawRectangleRec(botonToggle, colorBotonSeleccionado);
     DrawRectangleLinesEx(botonToggle, 10.0f, colorBordeBoton);
 
-    DrawText(textoToggle.c_str(), botonToggle.x + (botonToggle.width + 20.0f), botonToggle.y + ((botonToggle.height/2) - ((tamanioLetra+5)/2)), tamanioLetra + 5, handle.color);
+    DrawText(textoToggle.c_str(),
+        static_cast<int>(botonToggle.x + (botonToggle.width + 20.0f)),
+        static_cast<int>(botonToggle.y + ((botonToggle.height / 2) - ((tamanioLetra + 5) / 2))),
+        static_cast<int>(tamanioLetra + 5),
+        handle.color);
 
 
     //BOTON PARA VOLVER AL MENU.

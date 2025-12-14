@@ -1,4 +1,5 @@
 #include "Jugador.h"
+#include <cmath>
 
 void Jugador::load(Texture2D sheetJug, Texture2D sheetArma)
 {
@@ -74,7 +75,7 @@ void Jugador::Actualizar()
 
 	if (seEstaMoviendo)
 	{
-		float longitud = sqrt(movimiento.x * movimiento.x + movimiento.y * movimiento.y);
+		float longitud = sqrtf(movimiento.x * movimiento.x + movimiento.y * movimiento.y);
 		if (longitud != 0) {
 			movimiento.x /= longitud;
 			movimiento.y /= longitud;
@@ -139,7 +140,7 @@ void Jugador::Draw()
 			frameRecArma.height / 2.0f
 		};
 
-		float angulo = atan2(-direccionAtaque.y, -direccionAtaque.x) * RAD2DEG;
+		float angulo = atan2f(-direccionAtaque.y, -direccionAtaque.x) * RAD2DEG;
 
 		DrawTexturePro(
 			Espada,

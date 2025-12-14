@@ -3,7 +3,7 @@
 Arma::Arma()
 {
 	danio = 1;
-	cooldown = 1;
+	cooldown = 1.0f;
 	alcance = 128;
 	cooldownTimer = 0.0f;
 

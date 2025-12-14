@@ -32,11 +32,19 @@ void HUD::Actualizar()
 
 void HUD::Draw()
 {
-	DrawRectangle(20, 20, barraAncho, barraAlto, GRAY);
+	const Rectangle barraBase{ 20.0f, 20.0f, barraAncho, barraAlto };
+	DrawRectangleRec(barraBase, GRAY);
 
-	DrawRectangle(20 + bordeAncho, 20 + bordeAncho, (barraAncho - 2 * bordeAncho) * vidaActual, barraAlto - 2 * bordeAncho, RED);
+	const float barraVidaAncho = (barraAncho - 2.0f * static_cast<float>(bordeAncho)) * vidaActual;
+	const Rectangle barraVida{
+		barraBase.x + static_cast<float>(bordeAncho),
+		barraBase.y + static_cast<float>(bordeAncho),
+		barraVidaAncho,
+		barraAlto - 2.0f * static_cast<float>(bordeAncho)
+	};
+	DrawRectangleRec(barraVida, RED);
 
-	DrawRectangleLinesEx({ 20, 20, barraAncho, barraAlto }, bordeAncho, BLACK);
+	DrawRectangleLinesEx(barraBase, static_cast<float>(bordeAncho), BLACK);
 
 	std::string puntosTexto = "Puntos: " + std::to_string(jugador.getPuntos());
 	DrawText(puntosTexto.c_str(), 20, 50, 20, WHITE);

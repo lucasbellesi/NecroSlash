@@ -50,7 +50,7 @@ void Enemigo::texturaMovimiento(Vector2 posicionJugador)
         frameRec.x = 128.0;
 }
 
-void Enemigo::RecibirDanio(float danio)
+void Enemigo::RecibirDanio(int danio)
 {
     this->salud -= danio;
 }

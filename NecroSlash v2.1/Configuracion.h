@@ -15,8 +15,8 @@ private:
 	bool estaArrastrando;
 	struct Circulo
 	{
-		int x;
-		int y;
+		float x;
+		float y;
 		float radio;
 		Color color;
 	};
