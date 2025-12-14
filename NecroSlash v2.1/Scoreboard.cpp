@@ -186,6 +186,23 @@ void Scoreboard::Draw()
 		DrawText(linea, static_cast<int>(x), static_cast<int>(y), fontSize, WHITE);
 	}
 
+	const bool soloLectura = !hayScorePendiente;
+
+	if (soloLectura)
+	{
+		const char* aviso = "Juega una partida para registrar tu puntaje.";
+		const int anchoAviso = MeasureText(aviso, fontSize);
+		DrawText(aviso, static_cast<int>((anchoPantalla - anchoAviso) / 2.0f), static_cast<int>(panelY + panelHeight + 60.0f), fontSize, GRAY);
+
+		botonMenu.texto = "VOLVER";
+		botonMenu.boton.x = (anchoPantalla - botonMenu.getAnchoBoton()) / 2.0f;
+		botonMenu.boton.y = panelY + panelHeight + 120.0f;
+		botonMenu.Draw();
+		return;
+	}
+
+	botonMenu.texto = "MENU";
+
 	if (!guardado)
 	{
 		const char* prompt = "Ingresa tus iniciales (3 letras):";
@@ -228,18 +245,5 @@ void Scoreboard::Draw()
 
 		botonMenu.Draw();
 		botonReintentar.Draw();
-	}
-
-	if (!hayScorePendiente)
-	{
-		const char* aviso = "Juega una partida para registrar tu puntaje.";
-		const int anchoAviso = MeasureText(aviso, fontSize);
-		DrawText(aviso, static_cast<int>((anchoPantalla - anchoAviso) / 2.0f), static_cast<int>(panelY + panelHeight + 60.0f), fontSize, GRAY);
-
-		const float volverY = panelY + panelHeight + 120.0f;
-		botonMenu.texto = "VOLVER";
-		botonMenu.boton.x = (anchoPantalla - botonMenu.getAnchoBoton()) / 2.0f;
-		botonMenu.boton.y = volverY;
-		botonMenu.Draw();
 	}
 }
