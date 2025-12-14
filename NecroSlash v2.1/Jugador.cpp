@@ -97,7 +97,7 @@ void Jugador::Actualizar()
 	estaAtacando = false;
 
 	const bool ctrlPresionado = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
-	if (arma.puedeAtacar() && ctrlPresionado)
+	if (ataqueHabilitado && arma.puedeAtacar() && ctrlPresionado)
 	{
 		arma.iniciarAtaque();
 		estaAtacando = true;
@@ -249,4 +249,9 @@ Rectangle Jugador::getFrameRecJug()
 Rectangle Jugador::getHitbox()
 {
 	return hitbox;
+}
+
+void Jugador::setAtaqueHabilitado(bool habilitar)
+{
+	ataqueHabilitado = habilitar;
 }

@@ -50,6 +50,11 @@ void Partida::Inicializar()
 	mensajeOleadaTimer = 0.0f;
 	multiplicadorVelocidad = 1.0f;
 	velocidadBaseEnemigo = 1.0f;
+	flechas.clear();
+	flechasMaximas = 3;
+	velocidadFlecha = 600.0f;
+	armaActual = ArmaSeleccionada::MACHETE;
+	jugador.setAtaqueHabilitado(true);
 
 	IniciarNuevaOleada();
 }
@@ -90,6 +95,15 @@ void Partida::SpawnearEnemigo()
 	enemigos.back().setVelocidad(velocidadBaseEnemigo * multiplicadorVelocidad);
 }
 
+void Partida::DispararFlecha(const Vector2& origen, const Vector2& direccion)
+{
+	if (static_cast<int>(flechas.size()) >= flechasMaximas) return;
+	Vector2 dir = direccion;
+	if (dir.x == 0.0f && dir.y == 0.0f) dir = { 1.0f, 0.0f };
+	dir = Vector2Normalize(dir);
+	flechas.push_back(Flecha{ origen, dir, true });
+}
+
 void Partida::IniciarNuevaOleada()
 {
 	oleadaActual++;
@@ -128,6 +142,51 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	jugador.Actualizar();
 	hud.Actualizar();
+
+	// Cambio de arma con Shift
+	if (IsKeyPressed(KEY_LEFT_SHIFT) || IsKeyPressed(KEY_RIGHT_SHIFT))
+	{
+		if (armaActual == ArmaSeleccionada::MACHETE)
+		{
+			armaActual = ArmaSeleccionada::ARCO;
+			jugador.setAtaqueHabilitado(false);
+		}
+		else
+		{
+			armaActual = ArmaSeleccionada::MACHETE;
+			jugador.setAtaqueHabilitado(true);
+		}
+	}
+
+	const bool ctrlPresionado = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+
+	if (armaActual == ArmaSeleccionada::ARCO && ctrlPresionado)
+	{
+		Vector2 dirDisparo = jugador.getDireccionAtaque();
+		Vector2 centro = {
+			jugador.posicion.x + (jugador.getFrameRecJug().width / 2.0f),
+			jugador.posicion.y + (jugador.getFrameRecJug().height / 2.0f)
+		};
+		DispararFlecha(centro, dirDisparo);
+	}
+
+	for (auto& flecha : flechas)
+	{
+		if (!flecha.activa) continue;
+		flecha.posicion.x += flecha.direccion.x * velocidadFlecha * dt;
+		flecha.posicion.y += flecha.direccion.y * velocidadFlecha * dt;
+
+		for (auto& enemigo : enemigos)
+		{
+			if (CheckCollisionPointRec(flecha.posicion, enemigo.getHitbox()))
+			{
+				enemigo.RecibirDanio(1000);
+				flecha.activa = false;
+				flecha.posicion = enemigo.posicion;
+				break;
+			}
+		}
+	}
 
 	if (mensajeOleadaTimer > 0.0f)
 	{
@@ -241,6 +300,16 @@ void Partida::Draw()
 
 	for (auto& enemigo : enemigos)
 		enemigo.Draw();
+
+	for (auto& flecha : flechas)
+	{
+		Color color = flecha.activa ? YELLOW : GRAY;
+		Vector2 cola = {
+			flecha.posicion.x - flecha.direccion.x * 12.0f,
+			flecha.posicion.y - flecha.direccion.y * 12.0f
+		};
+		DrawLineEx(cola, flecha.posicion, 6.0f, color);
+	}
 
 	jugador.Draw();
 

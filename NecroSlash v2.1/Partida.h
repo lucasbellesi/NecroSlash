@@ -22,6 +22,8 @@ public:
 	void IniciarNuevaOleada();
 
 private:
+	enum class ArmaSeleccionada { MACHETE, ARCO };
+
 	Texture2D fondo, Carlos, Zombie, Espada;
 	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
 	Music musicaFondo;
@@ -35,6 +37,8 @@ private:
 	bool partidaTerminada;
 	int puntajeFinal;
 
+	ArmaSeleccionada armaActual;
+
 	int oleadaActual;
 	int enemigosPorOleada;
 	int enemigosRestantesPorSpawnear;
@@ -46,6 +50,16 @@ private:
 	float velocidadBaseEnemigo;
 
 	std::vector<Enemigo> enemigos;
+	struct Flecha {
+		Vector2 posicion;
+		Vector2 direccion;
+		bool activa;
+	};
+	std::vector<Flecha> flechas;
+	int flechasMaximas;
+	float velocidadFlecha;
+
+	void DispararFlecha(const Vector2& origen, const Vector2& direccion);
 
 public:
 	int getPuntajeFinal() const { return puntajeFinal; }

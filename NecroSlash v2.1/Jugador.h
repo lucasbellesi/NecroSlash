@@ -24,6 +24,7 @@ private:
 	float timerVisualAtaque;
 	Vector2 direccionAtaque;
 	Texture2D Espada;
+	bool ataqueHabilitado = true;
 
 public:
 	Jugador() = default;
@@ -52,4 +53,5 @@ public:
 
 	Arma& getArma();
 	bool EstaAtacando();
+	void setAtaqueHabilitado(bool habilitar);
 };
