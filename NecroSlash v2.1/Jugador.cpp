@@ -96,7 +96,8 @@ void Jugador::Actualizar()
 
 	estaAtacando = false;
 
-	if (arma.puedeAtacar())
+	const bool ctrlPresionado = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+	if (arma.puedeAtacar() && ctrlPresionado)
 	{
 		arma.iniciarAtaque();
 		estaAtacando = true;
