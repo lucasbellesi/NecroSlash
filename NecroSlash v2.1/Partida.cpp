@@ -38,6 +38,16 @@ void Partida::Inicializar()
 
 	puntosActual = 0;
 	jugadorMurio = false;
+
+	oleadaActual = 0;
+	enemigosPorOleada = 0;
+	enemigosRestantesPorSpawnear = 0;
+	tiempoEntreOleadas = 1.0f;
+	timerEntreOleadas = 0.0f;
+	esperandoSiguienteOleada = false;
+	mensajeOleadaTimer = 0.0f;
+
+	IniciarNuevaOleada();
 }
 
 
@@ -75,9 +85,28 @@ void Partida::SpawnearEnemigo()
 	enemigos.push_back(Enemigo(spawnPos, Zombie));
 }
 
+void Partida::IniciarNuevaOleada()
+{
+	oleadaActual++;
+	if (oleadaActual == 1)
+		enemigosRestantesPorSpawnear = 1;
+	else
+		enemigosRestantesPorSpawnear = 3 * (oleadaActual - 1);
+
+	enemigosPorOleada = enemigosRestantesPorSpawnear;
+	for (int i = 0; i < enemigosRestantesPorSpawnear; ++i)
+		SpawnearEnemigo();
+
+	enemigosRestantesPorSpawnear = 0;
+	esperandoSiguienteOleada = false;
+	mensajeOleadaTimer = 2.0f;
+}
+
 
 void Partida::Actualizar(Estado &estadoVolver)
 {
+	const float dt = GetFrameTime();
+
 	UpdateMusicStream(musicaFondo);
 
 	Vector2 centroJugador = {
@@ -89,6 +118,21 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	jugador.Actualizar();
 	hud.Actualizar();
+
+	if (mensajeOleadaTimer > 0.0f)
+	{
+		mensajeOleadaTimer -= dt;
+		if (mensajeOleadaTimer < 0.0f) mensajeOleadaTimer = 0.0f;
+	}
+
+	if (esperandoSiguienteOleada)
+	{
+		timerEntreOleadas -= dt;
+		if (timerEntreOleadas <= 0.0f)
+		{
+			IniciarNuevaOleada();
+		}
+	}
 
 	if (jugador.EstaAtacando())
 	{
@@ -110,16 +154,6 @@ void Partida::Actualizar(Estado &estadoVolver)
 					enemigo.RecibirDanio(arma.getDanio());
 			}
 		}
-	}
-
-	static float tiempoSpawn = 2.0f;
-
-	tiempoSpawn += GetFrameTime();
-
-	if (tiempoSpawn > 2.0f && enemigos.size() < 10)
-	{
-		SpawnearEnemigo();
-		tiempoSpawn = 0;
 	}
 
 	Rectangle hitboxJugador = jugador.getHitbox();
@@ -158,6 +192,12 @@ void Partida::Actualizar(Estado &estadoVolver)
 		}
 	}
 
+	if (enemigos.empty() && !esperandoSiguienteOleada)
+	{
+		esperandoSiguienteOleada = true;
+		timerEntreOleadas = tiempoEntreOleadas;
+	}
+
 	if (jugador.getVida() <= 0)
 	{
 		StopMusicStream(musicaFondo);
@@ -190,6 +230,18 @@ void Partida::Draw()
 	jugador.Draw();
 
 	EndMode2D();
+
+	if (mensajeOleadaTimer > 0.0f)
+	{
+		const int fontSize = 48;
+		const char* mensaje = TextFormat("Oleada %d", oleadaActual);
+		const int ancho = MeasureText(mensaje, fontSize);
+		DrawText(mensaje,
+			static_cast<int>((GetScreenWidth() - ancho) / 2.0f),
+			static_cast<int>(GetScreenHeight() * 0.15f),
+			fontSize,
+			YELLOW);
+	}
 
 	hud.Draw();
 }

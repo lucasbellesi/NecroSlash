@@ -19,6 +19,7 @@ public:
 
 
 	void SpawnearEnemigo();
+	void IniciarNuevaOleada();
 
 private:
 	Texture2D fondo, Carlos, Zombie, Espada;
@@ -31,6 +32,14 @@ private:
 	int puntosActual;
 	bool jugadorMurio;
 	bool musicaCargada = false;
+
+	int oleadaActual;
+	int enemigosPorOleada;
+	int enemigosRestantesPorSpawnear;
+	float tiempoEntreOleadas;
+	float timerEntreOleadas;
+	bool esperandoSiguienteOleada;
+	float mensajeOleadaTimer;
 
 	std::vector<Enemigo> enemigos;
 };
