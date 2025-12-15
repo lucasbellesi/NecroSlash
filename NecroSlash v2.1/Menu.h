@@ -11,6 +11,7 @@ public:
 	void Actualizar(Estado& estadoActual);
 	void Draw();
 	void Inicializar();
+	void DescargarRecursos();
 
 	Music& getMusicaMenu();
 	void PausarMusica();
@@ -29,4 +30,5 @@ private:
 	Music musicaMenu;
 
 	Texture2D Fondo;
+	bool fondoCargado = false;
 };

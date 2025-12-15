@@ -23,19 +23,16 @@ public:
 		info.Inicializar();
 		scoreboard.Inicializar();
 	}
-	~Juego()
-	{
-		UnloadMusicStream(menu.getMusicaMenu());
-		CloseAudioDevice();
-		CloseWindow();
-	}
+	~Juego() { Shutdown(); }
 
 	void Draw();
 	void Actualizar();
 
 	void Run();
+	void Shutdown();
 
 private:
+	bool shutdownDone = false;
 	bool exitFlag = false;
 	bool noMenu = false;
 

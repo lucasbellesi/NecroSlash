@@ -20,6 +20,7 @@ public:
 
 	void SpawnearEnemigo();
 	void IniciarNuevaOleada();
+	void DescargarRecursos();
 
 private:
 	enum class ArmaSeleccionada { MACHETE, ARCO };

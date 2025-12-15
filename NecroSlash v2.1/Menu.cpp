@@ -4,6 +4,7 @@
 void Menu::Inicializar()
 {
 	Fondo = LoadTexture("Resources/Texturas/Fondos/menu_background.png");
+	fondoCargado = true;
 
 	musicaMenu = LoadMusicStream("Resources/Audios/Fondos/Musica_menu.wav");
 	musicaMenu.looping = true;
@@ -34,7 +35,16 @@ void Menu::Inicializar()
 
 Menu::~Menu()
 {
-	UnloadTexture(Fondo);
+	DescargarRecursos();
+}
+
+void Menu::DescargarRecursos()
+{
+	if (fondoCargado)
+	{
+		UnloadTexture(Fondo);
+		fondoCargado = false;
+	}
 }
 
 void Menu::Draw()

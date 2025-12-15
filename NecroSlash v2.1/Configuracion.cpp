@@ -4,6 +4,8 @@
 
 void Configuracion::Inicializar()
 {
+	estaArrastrando = false;
+
     //SLIDER DE VOLUMEN.
     barra = {
         0,

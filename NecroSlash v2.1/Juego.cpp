@@ -103,3 +103,23 @@ void Juego::Run()
 		Draw();
 	}
 }
+
+void Juego::Shutdown()
+{
+	if (shutdownDone) return;
+	shutdownDone = true;
+
+	// Liberar recursos que dependen del dispositivo de audio antes de cerrarlo
+	partida.DescargarRecursos();
+	menu.DescargarRecursos();
+	if (IsAudioDeviceReady())
+	{
+		StopMusicStream(menu.getMusicaMenu());
+		UnloadMusicStream(menu.getMusicaMenu());
+	}
+
+	if (IsAudioDeviceReady())
+		CloseAudioDevice();
+	if (IsWindowReady())
+		CloseWindow();
+}

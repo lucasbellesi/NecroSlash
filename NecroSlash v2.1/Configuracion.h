@@ -12,7 +12,7 @@ private:
 
 	Rectangle barra;
 	float valor;
-	bool estaArrastrando;
+	bool estaArrastrando = false;
 	struct Circulo
 	{
 		float x;

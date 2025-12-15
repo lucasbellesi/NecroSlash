@@ -77,13 +77,17 @@ void Partida::DescargarRecursos()
 {
 	if (!recursosCargados) return;
 
-	StopMusicStream(musicaFondo);
-	UnloadMusicStream(musicaFondo);
+	const bool audioReady = IsAudioDeviceReady();
+	if (audioReady)
+	{
+		StopMusicStream(musicaFondo);
+		UnloadMusicStream(musicaFondo);
 
-	UnloadSound(zombieMuerto);
-	UnloadSound(sonidoEspada);
-	UnloadSound(sonidoDanoJugador);
-	UnloadSound(sonidoMuerteJugador);
+		UnloadSound(zombieMuerto);
+		UnloadSound(sonidoEspada);
+		UnloadSound(sonidoDanoJugador);
+		UnloadSound(sonidoMuerteJugador);
+	}
 
 	UnloadTexture(fondo);
 	UnloadTexture(Carlos);
@@ -134,11 +138,15 @@ void Partida::SpawnearEnemigo()
 	// Spawn en un anillo alrededor del jugador, lejos de la vista
 	const float radioMin = 450.0f;
 	const float radioMax = 650.0f;
-	for (int intento = 0; intento < 20; ++intento)
+	const int intentosMaximos = 60;
+	Vector2 spawnPos{};
+	bool colocado = false;
+
+	for (int intento = 0; intento < intentosMaximos; ++intento)
 	{
 		const float angulo = DEG2RAD * static_cast<float>(GetRandomValue(0, 359));
 		const float radio = radioMin + static_cast<float>(GetRandomValue(0, static_cast<int>(radioMax - radioMin)));
-		Vector2 spawnPos{
+		spawnPos = {
 			jugador.posicion.x + cosf(angulo) * radio,
 			jugador.posicion.y + sinf(angulo) * radio
 		};
@@ -150,13 +158,26 @@ void Partida::SpawnearEnemigo()
 		};
 		if (!ColisionaConRocas(hb))
 		{
-			enemigos.push_back(Enemigo(spawnPos, Zombie));
-			enemigos.back().setVelocidad(velocidadBaseEnemigo * multiplicadorVelocidad);
-			const int saludEscalada = static_cast<int>(ceilf(saludBaseEnemigo * multiplicadorVida));
-			enemigos.back().setSalud(saludEscalada);
-			return;
+			colocado = true;
+			break;
 		}
 	}
+
+	if (!colocado)
+	{
+		// Fallback: alejar el spawn para garantizar la cantidad de enemigos
+		const float angulo = DEG2RAD * static_cast<float>(GetRandomValue(0, 359));
+		const float radio = radioMax + 400.0f;
+		spawnPos = {
+			jugador.posicion.x + cosf(angulo) * radio,
+			jugador.posicion.y + sinf(angulo) * radio
+		};
+	}
+
+	enemigos.push_back(Enemigo(spawnPos, Zombie));
+	enemigos.back().setVelocidad(velocidadBaseEnemigo * multiplicadorVelocidad);
+	const int saludEscalada = static_cast<int>(ceilf(saludBaseEnemigo * multiplicadorVida));
+	enemigos.back().setSalud(saludEscalada);
 }
 
 void Partida::DispararFlecha(const Vector2& origen, const Vector2& direccion)
@@ -208,6 +229,13 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	UpdateMusicStream(musicaFondo);
 
+	if (IsKeyPressed(KEY_ESCAPE))
+	{
+		StopMusicStream(musicaFondo);
+		estadoVolver = Estado::MENU;
+		return;
+	}
+
 	if (enPausa)
 		return;
 
@@ -238,6 +266,12 @@ void Partida::Actualizar(Estado &estadoVolver)
 		}
 	}
 
+	if (IsKeyPressed(KEY_F))
+	{
+		armaActual = ArmaSeleccionada::ARCO;
+		jugador.setAtaqueHabilitado(false);
+	}
+
 	const bool ctrlPresionado = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
 	if (timerArco > 0.0f) timerArco -= dt;
 
@@ -259,6 +293,17 @@ void Partida::Actualizar(Estado &estadoVolver)
 		flecha.posicion.x += flecha.direccion.x * avance;
 		flecha.posicion.y += flecha.direccion.y * avance;
 		flecha.distanciaRecorrida += avance;
+
+		for (const auto& roca : rocas)
+		{
+			if (CheckCollisionPointRec(flecha.posicion, roca))
+			{
+				flecha.activa = false;
+				break;
+			}
+		}
+
+		if (!flecha.activa) continue;
 
 		for (auto& enemigo : enemigos)
 		{
@@ -311,19 +356,51 @@ void Partida::Actualizar(Estado &estadoVolver)
 	{
 		Arma& arma = jugador.getArma();
 		Vector2 dirAtaque = jugador.getDireccionAtaque();
-
-		for (auto& enemigo : enemigos)
+		if (dirAtaque.x != 0.0f || dirAtaque.y != 0.0f)
 		{
-			float distancia = Vector2Distance(jugador.posicion, enemigo.posicion);
+			dirAtaque = Vector2Normalize(dirAtaque);
+			const Rectangle hbJugador = jugador.getHitbox();
+			const Vector2 centroJugador{
+				hbJugador.x + hbJugador.width / 2.0f,
+				hbJugador.y + hbJugador.height / 2.0f
+			};
 
-			if (distancia <= arma.getAlcance() && distancia > 0)
+			for (auto& enemigo : enemigos)
 			{
-				Vector2 vectorAlEnemigo = { enemigo.posicion.x - jugador.posicion.x, enemigo.posicion.y - jugador.posicion.y };
-				Vector2 vectorAlEnemigoNorm = Vector2Normalize(vectorAlEnemigo);
-				float dot = Vector2DotProduct(vectorAlEnemigoNorm, dirAtaque);
-				
-				if (dot > 0.5f)
-					enemigo.RecibirDanio(arma.getDanio());
+				const Rectangle hbEnemigo = enemigo.getHitbox();
+				const Vector2 centroEnemigo{
+					hbEnemigo.x + hbEnemigo.width / 2.0f,
+					hbEnemigo.y + hbEnemigo.height / 2.0f
+				};
+
+				const float distancia = Vector2Distance(centroJugador, centroEnemigo);
+				if (distancia <= arma.getAlcance() && distancia > 0.0f)
+				{
+					Vector2 vectorAlEnemigo = { centroEnemigo.x - centroJugador.x, centroEnemigo.y - centroJugador.y };
+					Vector2 vectorAlEnemigoNorm = Vector2Normalize(vectorAlEnemigo);
+					const float dot = Vector2DotProduct(vectorAlEnemigoNorm, dirAtaque);
+
+					bool bloqueado = false;
+					for (const auto& roca : rocas)
+					{
+						const Vector2 tl{ roca.x, roca.y };
+						const Vector2 tr{ roca.x + roca.width, roca.y };
+						const Vector2 bl{ roca.x, roca.y + roca.height };
+						const Vector2 br{ roca.x + roca.width, roca.y + roca.height };
+						Vector2 col;
+						if (CheckCollisionLines(centroJugador, centroEnemigo, tl, tr, &col) ||
+							CheckCollisionLines(centroJugador, centroEnemigo, tr, br, &col) ||
+							CheckCollisionLines(centroJugador, centroEnemigo, br, bl, &col) ||
+							CheckCollisionLines(centroJugador, centroEnemigo, bl, tl, &col))
+						{
+							bloqueado = true;
+							break;
+						}
+					}
+
+					if (!bloqueado && dot > 0.5f)
+						enemigo.RecibirDanio(arma.getDanio());
+				}
 			}
 		}
 	}
