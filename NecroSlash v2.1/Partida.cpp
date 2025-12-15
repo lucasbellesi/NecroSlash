@@ -329,7 +329,7 @@ void Partida::Draw()
 	{
 		Color color = flecha.activa ? WHITE : Color{ 200,200,200,200 };
 		const Rectangle src{ 0,0,(float)flechaTex.width,(float)flechaTex.height };
-		const float escala = 1.0f;
+		const float escala = 2.0f;
 		const Rectangle dst{
 			flecha.posicion.x,
 			flecha.posicion.y,
