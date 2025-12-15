@@ -26,6 +26,7 @@ private:
 
 	Texture2D fondo, Carlos, Zombie, Espada;
 	Texture2D iconoArco, iconoMachete;
+	Texture2D flechaTex;
 	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
 	Music musicaFondo;
 	Camera2D camara;
@@ -57,6 +58,7 @@ private:
 		Vector2 posicion;
 		Vector2 direccion;
 		bool activa;
+		float rotacion;
 	};
 	std::vector<Flecha> flechas;
 	int flechasMaximas;

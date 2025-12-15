@@ -13,6 +13,7 @@ void Partida::Inicializar()
 	Espada = LoadTexture("Resources/Texturas/Armas/Ataque_faka.png");
 	iconoArco = LoadTexture("Resources/Texturas/Armas/icono-arco.png");
 	iconoMachete = LoadTexture("Resources/Texturas/Armas/icono-machete.png");
+	flechaTex = LoadTexture("Resources/Texturas/Armas/daga-arrojadiza.png");
 
 	zombieMuerto = LoadSound("Resources/Audios/Zombie/Zombie_Muerto.wav");
 	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
@@ -72,6 +73,7 @@ Partida::~Partida()
 	UnloadTexture(Espada);
 	UnloadTexture(iconoArco);
 	UnloadTexture(iconoMachete);
+	UnloadTexture(flechaTex);
 
 	UnloadSound(zombieMuerto);
 	UnloadSound(sonidoEspada);
@@ -107,7 +109,8 @@ void Partida::DispararFlecha(const Vector2& origen, const Vector2& direccion)
 	Vector2 dir = direccion;
 	if (dir.x == 0.0f && dir.y == 0.0f) dir = { 1.0f, 0.0f };
 	dir = Vector2Normalize(dir);
-	flechas.push_back(Flecha{ origen, dir, true });
+	float rot = atan2f(dir.y, dir.x) * RAD2DEG;
+	flechas.push_back(Flecha{ origen, dir, true, rot });
 	flechasDisponibles--;
 }
 
@@ -324,12 +327,17 @@ void Partida::Draw()
 
 	for (auto& flecha : flechas)
 	{
-		Color color = flecha.activa ? YELLOW : GRAY;
-		Vector2 cola = {
-			flecha.posicion.x - flecha.direccion.x * 12.0f,
-			flecha.posicion.y - flecha.direccion.y * 12.0f
+		Color color = flecha.activa ? WHITE : Color{ 200,200,200,200 };
+		const Rectangle src{ 0,0,(float)flechaTex.width,(float)flechaTex.height };
+		const float escala = 1.0f;
+		const Rectangle dst{
+			flecha.posicion.x,
+			flecha.posicion.y,
+			flechaTex.width * escala,
+			flechaTex.height * escala
 		};
-		DrawLineEx(cola, flecha.posicion, 6.0f, color);
+		Vector2 origen{ dst.width / 2.0f, dst.height / 2.0f };
+		DrawTexturePro(flechaTex, src, dst, origen, flecha.rotacion, color);
 	}
 
 	jugador.Draw();
