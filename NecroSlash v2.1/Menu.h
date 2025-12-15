@@ -22,6 +22,8 @@ private:
 
 	std::string titulo = "NECROSLASH";
 	Color colorTitulo{ 255, 232, 179, 255 };
+	float tamanoTitulo = 65.0f; // 20% mayor que antes
+	float espaciadoTitulo = 2.0f;
 
 	Vector2 tamanoLetra;
 	Vector2 posicionTitulo;
