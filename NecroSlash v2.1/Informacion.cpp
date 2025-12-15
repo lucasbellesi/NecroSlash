@@ -14,8 +14,8 @@ void Informacion::Inicializar()
 	texto[1] = "por los participantes del Grupo 24:";
 	texto[2] = "Lautaro Lamonaca";
 	texto[3] = "Lucas Alejo Bellesi";
-	texto[4] = "Muchas gracias por jugarlo.";
-	texto[5] = "Espero lo hayas disfrutado!";
+	texto[4] = "Controles: WASD moverte, Ctrl atacar";
+	texto[5] = "Shift alterna arma, F arco, Esc/menu";
 
 	tamanioLetra = 54;
 	espaciado = 4;
