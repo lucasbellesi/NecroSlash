@@ -29,13 +29,13 @@ private:
 	Texture2D flechaTex;
 	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
 	Music musicaFondo;
+	bool recursosCargados = false;
 	Camera2D camara;
 	Jugador jugador;
 	HUD hud;
 
 	int puntosActual;
 	bool jugadorMurio;
-	bool musicaCargada = false;
 	bool partidaTerminada;
 	int puntajeFinal;
 
@@ -68,6 +68,7 @@ private:
 	float velocidadFlecha;
 
 	void DispararFlecha(const Vector2& origen, const Vector2& direccion);
+	void DescargarRecursos();
 
 public:
 	int getPuntajeFinal() const { return puntajeFinal; }

@@ -9,7 +9,7 @@ void Jugador::load(Texture2D sheetJug, Texture2D sheetArma)
 	vida = 5;
 	puntos = 0;
 	alias = "";
-	velocidad = 4.0f;
+	velocidad = 240.0f; // pixeles por segundo
 	movimiento = { 0,0 };
 
 	tiempoInvencibleTimer = 0.0f;
@@ -38,6 +38,16 @@ bool Jugador::EstaAtacando()
 	return estaAtacando;
 }
 
+bool Jugador::ConsumirAtaqueRecienIniciado()
+{
+	if (ataqueRecienIniciado)
+	{
+		ataqueRecienIniciado = false;
+		return true;
+	}
+	return false;
+}
+
 bool Jugador::PuedeRecibirDanio()
 {
 	return tiempoInvencibleTimer <= 0.0f;
@@ -55,6 +65,7 @@ bool Jugador::RecibirDanio(int danio)
 
 void Jugador::Actualizar()
 {
+	const float dt = GetFrameTime();
 	float tolerancia = 0.40f;
 
 	hitbox = {
@@ -72,6 +83,7 @@ void Jugador::Actualizar()
 	hitbox.y = centroY - hitbox.height / 2.0f;
 	Vector2 movimiento = { 0.0f, 0.0f };
 	bool seEstaMoviendo = false;
+	ataqueRecienIniciado = false;
 
 	if (IsKeyDown(KEY_W)) movimiento.y = -1.0f;
 	if (IsKeyDown(KEY_S)) movimiento.y = 1.0f;
@@ -90,16 +102,16 @@ void Jugador::Actualizar()
 
 		direccionAtaque = movimiento;
 
-		posicion.x += movimiento.x * velocidad;
-		posicion.y += movimiento.y * velocidad;
+		posicion.x += movimiento.x * velocidad * dt;
+		posicion.y += movimiento.y * velocidad * dt;
 	}
 
 	if (tiempoInvencibleTimer > 0.0f)
 	{
-		tiempoInvencibleTimer -= GetFrameTime();
+		tiempoInvencibleTimer -= dt;
 	}
 
-	arma.Actualizar(GetFrameTime());
+	arma.Actualizar(dt);
 
 	estaAtacando = false;
 
@@ -108,13 +120,14 @@ void Jugador::Actualizar()
 	{
 		arma.iniciarAtaque();
 		estaAtacando = true;
+		ataqueRecienIniciado = true;
 
 		timerVisualAtaque = 0.35f;
 	}
 
 	if (timerVisualAtaque > 0.0f)
 	{
-		timerVisualAtaque -= GetFrameTime();
+		timerVisualAtaque -= dt;
 	}
 	texturaMovimientoJug();
 }

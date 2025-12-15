@@ -15,7 +15,7 @@ void Informacion::Inicializar()
 	texto[2] = "Lautaro Lamonaca";
 	texto[3] = "Lucas Alejo Bellesi";
 	texto[4] = "Controles: WASD moverte, Ctrl atacar";
-	texto[5] = "Shift alterna arma, F arco, P pausa, Esc/menu";
+	texto[5] = "Shift alterna arma, P pausa, Esc/menu";
 
 	tamanioLetra = 54;
 	espaciado = 4;

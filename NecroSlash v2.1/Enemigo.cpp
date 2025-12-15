@@ -4,14 +4,14 @@ Enemigo::Enemigo(Vector2 pos, Texture2D sheet)
 {
     posicion = pos;
     salud = 3;
-    velocidad = 1.0f;
+    velocidad = 60.0f;
     danio = 1;
 	hitbox = { 0, 0, 0, 0 };
     zombie = sheet;
     frameRec = { 0.0f, 0.0f, 128.0f, 128.0f };
 }
 
-void Enemigo::Actualizar(Vector2 posicionJugador)
+void Enemigo::Actualizar(Vector2 posicionJugador, float dt)
 {
     hitbox = {
         posicion.x + 40.0f,
@@ -31,8 +31,8 @@ void Enemigo::Actualizar(Vector2 posicionJugador)
     else
         direccion = { 0.0f, 0.0f };
 
-    posicion.x += direccion.x * velocidad;
-    posicion.y += direccion.y * velocidad;;
+    posicion.x += direccion.x * velocidad * dt;
+    posicion.y += direccion.y * velocidad * dt;
 
 	texturaMovimiento(posicionJugador);
 }

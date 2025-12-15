@@ -21,6 +21,7 @@ private:
 
 	Arma arma;
 	bool estaAtacando;
+	bool ataqueRecienIniciado = false;
 	float timerVisualAtaque;
 	Vector2 direccionAtaque;
 	Texture2D Espada;
@@ -53,5 +54,6 @@ public:
 
 	Arma& getArma();
 	bool EstaAtacando();
+	bool ConsumirAtaqueRecienIniciado();
 	void setAtaqueHabilitado(bool habilitar);
 };

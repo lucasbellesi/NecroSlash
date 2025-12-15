@@ -18,7 +18,7 @@ public:
 	~Enemigo() = default;
 
 	void Draw();
-	void Actualizar(Vector2 jugadorPosicion);
+	void Actualizar(Vector2 jugadorPosicion, float dt);
 
 	void texturaMovimiento(Vector2);
 

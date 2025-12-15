@@ -7,6 +7,10 @@ Partida::Partida()
 
 void Partida::Inicializar()
 {
+	// Descargar recursos anteriores si la partida ya fue inicializada antes
+	if (recursosCargados)
+		DescargarRecursos();
+
 	fondo = LoadTexture("Resources/Texturas/Fondos/game_background.jpg");
 	Carlos = LoadTexture("Resources/Texturas/Carlos/Carlos.png");
 	Zombie = LoadTexture("Resources/Texturas/Zombie/Zombie.png");
@@ -19,16 +23,10 @@ void Partida::Inicializar()
 	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
 	sonidoDanoJugador = LoadSound("Resources/Audios/Personajes/auch.wav");
 	sonidoMuerteJugador = LoadSound("Resources/Audios/Personajes/aaaaih.wav");
-	if (musicaCargada)
-	{
-		StopMusicStream(musicaFondo);
-		UnloadMusicStream(musicaFondo);
-	}
-
 	musicaFondo = LoadMusicStream("Resources/Audios/Fondos/ambience-loop.wav");
 	musicaFondo.looping = true;
 	PlayMusicStream(musicaFondo);
-	musicaCargada = true;
+	recursosCargados = true;
 	
 	enemigos.clear();
 	
@@ -52,7 +50,7 @@ void Partida::Inicializar()
 	esperandoSiguienteOleada = false;
 	mensajeOleadaTimer = 0.0f;
 	multiplicadorVelocidad = 1.0f;
-	velocidadBaseEnemigo = 1.0f;
+	velocidadBaseEnemigo = 60.0f;
 	flechas.clear();
 	flechasMaximas = 3;
 	flechasDisponibles = flechasMaximas;
@@ -68,6 +66,21 @@ void Partida::Inicializar()
 
 Partida::~Partida()
 {
+	DescargarRecursos();
+}
+
+void Partida::DescargarRecursos()
+{
+	if (!recursosCargados) return;
+
+	StopMusicStream(musicaFondo);
+	UnloadMusicStream(musicaFondo);
+
+	UnloadSound(zombieMuerto);
+	UnloadSound(sonidoEspada);
+	UnloadSound(sonidoDanoJugador);
+	UnloadSound(sonidoMuerteJugador);
+
 	UnloadTexture(fondo);
 	UnloadTexture(Carlos);
 	UnloadTexture(Zombie);
@@ -76,30 +89,21 @@ Partida::~Partida()
 	UnloadTexture(iconoMachete);
 	UnloadTexture(flechaTex);
 
-	UnloadSound(zombieMuerto);
-	UnloadSound(sonidoEspada);
-	UnloadSound(sonidoDanoJugador);
-	UnloadSound(sonidoMuerteJugador);
-	UnloadMusicStream(musicaFondo);
+	recursosCargados = false;
 }
 
 
 void Partida::SpawnearEnemigo()
 {
-	const float margen = 64.0f;
-	const float distanciaMinima = 200.0f;
-	Vector2 spawnPos{ 0.0f, 0.0f };
-	int intentos = 0;
-
-	do
-	{
-		spawnPos = {
-			static_cast<float>(GetRandomValue(0, GetScreenWidth() - static_cast<int>(margen))),
-			static_cast<float>(GetRandomValue(0, GetScreenHeight() - static_cast<int>(margen)))
-		};
-		intentos++;
-	} while (Vector2Distance(spawnPos, jugador.posicion) < distanciaMinima && intentos < 20);
-
+	// Spawn en un anillo alrededor del jugador, lejos de la vista
+	const float radioMin = 450.0f;
+	const float radioMax = 650.0f;
+	const float angulo = DEG2RAD * static_cast<float>(GetRandomValue(0, 359));
+	const float radio = radioMin + static_cast<float>(GetRandomValue(0, static_cast<int>(radioMax - radioMin)));
+	Vector2 spawnPos{
+		jugador.posicion.x + cosf(angulo) * radio,
+		jugador.posicion.y + sinf(angulo) * radio
+	};
 	enemigos.push_back(Enemigo(spawnPos, Zombie));
 	enemigos.back().setVelocidad(velocidadBaseEnemigo * multiplicadorVelocidad);
 }
@@ -142,10 +146,10 @@ void Partida::Actualizar(Estado &estadoVolver)
 {
 	const float dt = GetFrameTime();
 
-	UpdateMusicStream(musicaFondo);
-
 	if (IsKeyPressed(KEY_P))
 		enPausa = !enPausa;
+
+	UpdateMusicStream(musicaFondo);
 
 	if (enPausa)
 		return;
@@ -158,6 +162,8 @@ void Partida::Actualizar(Estado &estadoVolver)
 	camara.target = centroJugador;
 
 	jugador.Actualizar();
+	if (jugador.ConsumirAtaqueRecienIniciado())
+		PlaySound(sonidoEspada);
 	hud.Actualizar();
 
 	// Cambio de arma con Shift
@@ -246,7 +252,6 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	if (jugador.EstaAtacando())
 	{
-		PlaySound(sonidoEspada);
 		Arma& arma = jugador.getArma();
 		Vector2 dirAtaque = jugador.getDireccionAtaque();
 
@@ -268,7 +273,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	for (auto& enemigo : enemigos)
 	{
-		enemigo.Actualizar(jugador.posicion);
+		enemigo.Actualizar(jugador.posicion, dt);
 
 		Rectangle hitboxEnemigo = enemigo.getHitbox();
 
