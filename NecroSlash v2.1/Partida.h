@@ -73,7 +73,6 @@ private:
 	float velocidadFlecha;
 
 	void DispararFlecha(const Vector2& origen, const Vector2& direccion);
-	void DescargarRecursos();
 	void GenerarRocas();
 	bool ColisionaConRocas(const Rectangle& rect) const;
 
