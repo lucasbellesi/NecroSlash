@@ -41,5 +41,9 @@ void Informacion::Draw()
 		DrawText(texto[i].c_str(), static_cast<int>(x), static_cast<int>(y), tamanioLetra, WHITE);
 	}
 
+	// Re-centrar el botón en caso de cambio de resolución (ej. fullscreen)
+	botonVolver.boton.x = (GetScreenWidth() - botonVolver.getAnchoBoton()) / 2.0f;
+	botonVolver.boton.y = (GetScreenHeight() / 2.0f) + (botonVolver.getAltoBoton() * 3.5f + botonVolver.getEspaciado() * 3.5f);
+
 	botonVolver.Draw();
 }
