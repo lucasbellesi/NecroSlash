@@ -27,6 +27,7 @@ private:
 	Texture2D fondo, Carlos, Zombie, Espada;
 	Texture2D iconoArco, iconoMachete;
 	Texture2D flechaTex;
+	Texture2D rocaTex;
 	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
 	Music musicaFondo;
 	bool recursosCargados = false;

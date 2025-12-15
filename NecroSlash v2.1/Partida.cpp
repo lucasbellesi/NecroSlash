@@ -18,6 +18,7 @@ void Partida::Inicializar()
 	iconoArco = LoadTexture("Resources/Texturas/Armas/icono-arco.png");
 	iconoMachete = LoadTexture("Resources/Texturas/Armas/icono-machete.png");
 	flechaTex = LoadTexture("Resources/Texturas/Armas/daga-arrojadiza.png");
+	rocaTex = LoadTexture("Resources/Texturas/Obstaculos/roca.png");
 
 	zombieMuerto = LoadSound("Resources/Audios/Zombie/Zombie_Muerto.wav");
 	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
@@ -90,6 +91,7 @@ void Partida::DescargarRecursos()
 	UnloadTexture(iconoArco);
 	UnloadTexture(iconoMachete);
 	UnloadTexture(flechaTex);
+	UnloadTexture(rocaTex);
 
 	recursosCargados = false;
 }
@@ -99,7 +101,8 @@ void Partida::GenerarRocas()
 	const int cantidad = 18;
 	const float radioMin = 300.0f;
 	const float radioMax = 1200.0f;
-	const float tam = 64.0f;
+	const float tamX = static_cast<float>(rocaTex.width);
+	const float tamY = static_cast<float>(rocaTex.height);
 	rocas.reserve(cantidad);
 
 	for (int i = 0; i < cantidad; ++i)
@@ -110,7 +113,7 @@ void Partida::GenerarRocas()
 			jugador.posicion.x + cosf(angulo) * radio,
 			jugador.posicion.y + sinf(angulo) * radio
 		};
-		rocas.push_back(Rectangle{ pos.x, pos.y, tam, tam });
+		rocas.push_back(Rectangle{ pos.x, pos.y, tamX, tamY });
 	}
 }
 
@@ -389,8 +392,15 @@ void Partida::Draw()
 
 	for (const auto& roca : rocas)
 	{
-		DrawRectangleRec(roca, Color{ 90, 80, 70, 255 });
-		DrawRectangleLinesEx(roca, 2.0f, Color{ 60, 50, 40, 255 });
+		const Rectangle src{ 0,0,(float)rocaTex.width,(float)rocaTex.height };
+		DrawTexturePro(
+			rocaTex,
+			src,
+			Rectangle{ roca.x, roca.y, roca.width, roca.height },
+			Vector2{ 0.0f, 0.0f },
+			0.0f,
+			WHITE
+		);
 	}
 
 	for (auto& enemigo : enemigos)
