@@ -12,7 +12,9 @@ public:
 	void Draw();
 	void Inicializar();
 
-	Music getMusicaMenu();
+	Music& getMusicaMenu();
+	void PausarMusica();
+	void ReanudarMusica();
 
 private:
 	Boton botonJugar, botonConfig, botonInfo, botonSalir;

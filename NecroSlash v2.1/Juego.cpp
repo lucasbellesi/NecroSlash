@@ -5,11 +5,9 @@
 void Juego::Actualizar()
 {
 	Estado estadoAnterior = estadoActual;
-	if (estadoActual == Estado::MENU || estadoActual == Estado::CONFIGURACION || estadoActual == Estado::INFO || estadoActual == Estado::SCOREBOARD)
-	{
-		UpdateMusicStream(menu.getMusicaMenu());
-		noMenu = true;
-	}
+	const auto esEstadoMenu = [](Estado e) {
+		return e == Estado::MENU || e == Estado::CONFIGURACION || e == Estado::INFO || e == Estado::SCOREBOARD;
+	};
 
 	switch (estadoActual)
 	{
@@ -41,6 +39,20 @@ void Juego::Actualizar()
 		estadoActual = Estado::JUGAR;
 		break;
 
+	}
+
+	const bool estabaEnMenu = esEstadoMenu(estadoAnterior);
+	const bool estaEnMenu = esEstadoMenu(estadoActual);
+
+	if (estabaEnMenu && !estaEnMenu)
+		menu.PausarMusica();
+	else if (!estabaEnMenu && estaEnMenu)
+		menu.ReanudarMusica();
+
+	if (estaEnMenu)
+	{
+		UpdateMusicStream(menu.getMusicaMenu());
+		noMenu = true;
 	}
 
 	if (estadoAnterior != Estado::SCOREBOARD && estadoActual == Estado::SCOREBOARD)

@@ -84,7 +84,17 @@ void Menu::Actualizar(Estado &estadoActual)
 }
 
 
-Music Menu::getMusicaMenu()
+Music& Menu::getMusicaMenu()
 {
 	return musicaMenu;
+}
+
+void Menu::PausarMusica()
+{
+	PauseMusicStream(musicaMenu);
+}
+
+void Menu::ReanudarMusica()
+{
+	ResumeMusicStream(musicaMenu);
 }
