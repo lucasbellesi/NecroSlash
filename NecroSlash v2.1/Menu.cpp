@@ -9,7 +9,7 @@ void Menu::Inicializar()
 	musicaMenu.looping = true;
 	PlayMusicStream(musicaMenu);
 
-	tamanoLetra = MeasureTextEx(GetFontDefault(), titulo.c_str(), tamanoTitulo, espaciadoTitulo);
+	tamanoLetra = MeasureTextEx(GetFontDefault(), titulo.c_str(), 54.0f, 2.0f);
 	posicionTitulo = {
 		0,
 		0
@@ -50,14 +50,7 @@ void Menu::Draw()
 	posicionTitulo.x = (GetScreenWidth() * 0.5f) - (tamanoLetra.x * 0.5f);
 	posicionTitulo.y = (GetScreenHeight() * 0.22f) - (tamanoLetra.y * 0.5f);
 
-	// Título en "negrita": múltiples pasadas para engrosar
-	const Vector2 offsets[] = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } };
-	for (const auto& off : offsets)
-	{
-		Vector2 pos = { posicionTitulo.x + off.x, posicionTitulo.y + off.y };
-		DrawTextEx(GetFontDefault(), titulo.c_str(), pos, tamanoTitulo, espaciadoTitulo, colorTitulo);
-	}
-	DrawTextEx(GetFontDefault(), titulo.c_str(), posicionTitulo, tamanoTitulo, espaciadoTitulo, colorTitulo);
+	DrawTextEx(GetFontDefault(), titulo.c_str(), posicionTitulo, 54.0f, 2.0f, colorTitulo);
 
 	botonJugar.boton.x = (GetScreenWidth() - botonJugar.getAnchoBoton()) / 2.0f;
 	botonJugar.boton.y = (GetScreenHeight() / 2.0f) - (botonJugar.getAltoBoton() * 1.5f + botonJugar.getEspaciado() * 1.5f);
