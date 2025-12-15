@@ -110,7 +110,7 @@ void Partida::DispararFlecha(const Vector2& origen, const Vector2& direccion)
 	if (dir.x == 0.0f && dir.y == 0.0f) dir = { 1.0f, 0.0f };
 	dir = Vector2Normalize(dir);
 	float rot = atan2f(dir.y, dir.x) * RAD2DEG;
-	flechas.push_back(Flecha{ origen, dir, true, rot });
+	flechas.push_back(Flecha{ origen, dir, true, rot, 0.0f });
 	flechasDisponibles--;
 }
 
@@ -185,8 +185,10 @@ void Partida::Actualizar(Estado &estadoVolver)
 	for (auto& flecha : flechas)
 	{
 		if (!flecha.activa) continue;
-		flecha.posicion.x += flecha.direccion.x * velocidadFlecha * dt;
-		flecha.posicion.y += flecha.direccion.y * velocidadFlecha * dt;
+		const float avance = velocidadFlecha * dt;
+		flecha.posicion.x += flecha.direccion.x * avance;
+		flecha.posicion.y += flecha.direccion.y * avance;
+		flecha.distanciaRecorrida += avance;
 
 		for (auto& enemigo : enemigos)
 		{
@@ -197,6 +199,12 @@ void Partida::Actualizar(Estado &estadoVolver)
 				flecha.posicion = enemigo.posicion;
 				break;
 			}
+		}
+
+		const float maxRecorrido = flechaTex.width * 2.0f * 4.0f; // 4 sprites a escala 2x
+		if (flecha.activa && flecha.distanciaRecorrida >= maxRecorrido)
+		{
+			flecha.activa = false;
 		}
 	}
 

@@ -59,6 +59,7 @@ private:
 		Vector2 direccion;
 		bool activa;
 		float rotacion;
+		float distanciaRecorrida;
 	};
 	std::vector<Flecha> flechas;
 	int flechasMaximas;
