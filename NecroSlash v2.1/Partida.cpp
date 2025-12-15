@@ -60,6 +60,7 @@ void Partida::Inicializar()
 	armaActual = ArmaSeleccionada::MACHETE;
 	jugador.setAtaqueHabilitado(true);
 	timerArco = 0.0f;
+	enPausa = false;
 
 	IniciarNuevaOleada();
 }
@@ -142,6 +143,12 @@ void Partida::Actualizar(Estado &estadoVolver)
 	const float dt = GetFrameTime();
 
 	UpdateMusicStream(musicaFondo);
+
+	if (IsKeyPressed(KEY_P))
+		enPausa = !enPausa;
+
+	if (enPausa)
+		return;
 
 	Vector2 centroJugador = {
 		jugador.posicion.x + (jugador.getFrameRecJug().width / 2.0f),
@@ -393,4 +400,16 @@ void Partida::Draw()
 		static_cast<int>(dstArco.y + dstArco.height * 0.5f - fontSize),
 		fontSize,
 		WHITE);
+
+	if (enPausa)
+	{
+		const char* msg = "PAUSADO";
+		const int fontSizePause = 48;
+		const int ancho = MeasureText(msg, fontSizePause);
+		DrawText(msg,
+			(GetScreenWidth() - ancho) / 2,
+			(int)(GetScreenHeight() * 0.45f),
+			fontSizePause,
+			YELLOW);
+	}
 }

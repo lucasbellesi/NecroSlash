@@ -40,6 +40,7 @@ private:
 	int puntajeFinal;
 
 	ArmaSeleccionada armaActual;
+	bool enPausa = false;
 
 	int oleadaActual;
 	int enemigosPorOleada;
