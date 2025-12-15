@@ -63,6 +63,13 @@ void Jugador::Actualizar()
 		frameRecJug.width - (frameRecJug.width * tolerancia) - 55.0f,
 		frameRecJug.height - (frameRecJug.height * tolerancia) - 55.0f
 	};
+	// Ampliar hitbox al doble manteniendo el centro
+	const float centroX = hitbox.x + hitbox.width / 2.0f;
+	const float centroY = hitbox.y + hitbox.height / 2.0f;
+	hitbox.width *= 2.0f;
+	hitbox.height *= 2.0f;
+	hitbox.x = centroX - hitbox.width / 2.0f;
+	hitbox.y = centroY - hitbox.height / 2.0f;
 	Vector2 movimiento = { 0.0f, 0.0f };
 	bool seEstaMoviendo = false;
 
