@@ -51,6 +51,7 @@ void Partida::Inicializar()
 	esperandoSiguienteOleada = false;
 	mensajeOleadaTimer = 0.0f;
 	multiplicadorVelocidad = 1.0f;
+	multiplicadorVida = 1.0f;
 	velocidadBaseEnemigo = 60.0f;
 	flechas.clear();
 	flechasMaximas = 3;
@@ -151,6 +152,8 @@ void Partida::SpawnearEnemigo()
 		{
 			enemigos.push_back(Enemigo(spawnPos, Zombie));
 			enemigos.back().setVelocidad(velocidadBaseEnemigo * multiplicadorVelocidad);
+			const int saludEscalada = static_cast<int>(ceilf(saludBaseEnemigo * multiplicadorVida));
+			enemigos.back().setSalud(saludEscalada);
 			return;
 		}
 	}
@@ -171,9 +174,15 @@ void Partida::IniciarNuevaOleada()
 {
 	oleadaActual++;
 	if (oleadaActual == 1)
+	{
 		multiplicadorVelocidad = 1.0f;
+		multiplicadorVida = 1.0f;
+	}
 	else
+	{
 		multiplicadorVelocidad *= 1.1f;
+		multiplicadorVida *= 1.2f;
+	}
 
 	if (oleadaActual == 1)
 		enemigosRestantesPorSpawnear = 1;

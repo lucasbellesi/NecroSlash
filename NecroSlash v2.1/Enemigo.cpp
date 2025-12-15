@@ -96,6 +96,11 @@ int Enemigo::getDanio()
     return danio;
 }
 
+void Enemigo::setSalud(int nuevaSalud)
+{
+	salud = nuevaSalud;
+}
+
 Rectangle Enemigo::getHitbox()
 {
     return hitbox;

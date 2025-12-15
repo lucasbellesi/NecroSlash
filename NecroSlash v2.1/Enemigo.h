@@ -27,6 +27,7 @@ public:
 	int getDanio();
 	Rectangle getHitbox();
 	void setVelocidad(float nuevaVelocidad);
+	void setSalud(int nuevaSalud);
 
 	void RecibirDanio(int danio);
 	bool EstaVivo();

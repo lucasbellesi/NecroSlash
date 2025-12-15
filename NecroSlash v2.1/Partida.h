@@ -52,7 +52,9 @@ private:
 	bool esperandoSiguienteOleada;
 	float mensajeOleadaTimer;
 	float multiplicadorVelocidad;
+	float multiplicadorVida;
 	float velocidadBaseEnemigo;
+	int saludBaseEnemigo = 3;
 	float cooldownArco = 0.4f;
 	float timerArco = 0.0f;
 
