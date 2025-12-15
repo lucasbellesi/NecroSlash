@@ -9,7 +9,8 @@ void Menu::Inicializar()
 	musicaMenu.looping = true;
 	PlayMusicStream(musicaMenu);
 
-	tamanoLetra = MeasureTextEx(GetFontDefault(), titulo.c_str(), 54.0f, 2.0f);
+	const float tamFuenteTitulo = 65.0f; // 20% más grande que 54
+	tamanoLetra = MeasureTextEx(GetFontDefault(), titulo.c_str(), tamFuenteTitulo, 2.0f);
 	posicionTitulo = {
 		0,
 		0
@@ -50,7 +51,8 @@ void Menu::Draw()
 	posicionTitulo.x = (GetScreenWidth() * 0.5f) - (tamanoLetra.x * 0.5f);
 	posicionTitulo.y = (GetScreenHeight() * 0.22f) - (tamanoLetra.y * 0.5f);
 
-	DrawTextEx(GetFontDefault(), titulo.c_str(), posicionTitulo, 54.0f, 2.0f, colorTitulo);
+	const float tamFuenteTitulo = 65.0f;
+	DrawTextEx(GetFontDefault(), titulo.c_str(), posicionTitulo, tamFuenteTitulo, 2.0f, colorTitulo);
 
 	botonJugar.boton.x = (GetScreenWidth() - botonJugar.getAnchoBoton()) / 2.0f;
 	botonJugar.boton.y = (GetScreenHeight() / 2.0f) - (botonJugar.getAltoBoton() * 1.5f + botonJugar.getEspaciado() * 1.5f);
