@@ -1,6 +1,7 @@
 #pragma once
 #include <raylib.h>
 #include <string>
+#include <vector>
 #include "Arma.h"
 
 class Jugador
@@ -35,7 +36,7 @@ public:
 
 	void load(Texture2D, Texture2D);
 	void Draw();
-	void Actualizar();
+	void Actualizar(const std::vector<Rectangle>& rocas);
 
 	int getVida();
 	void setPuntos(const int);

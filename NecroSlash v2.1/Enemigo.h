@@ -1,6 +1,7 @@
 #pragma once
 #include <raylib.h>
 #include <raymath.h>
+#include <vector>
 
 class Enemigo 
 {
@@ -18,7 +19,7 @@ public:
 	~Enemigo() = default;
 
 	void Draw();
-	void Actualizar(Vector2 jugadorPosicion, float dt);
+	void Actualizar(Vector2 jugadorPosicion, float dt, const std::vector<Rectangle>& rocas);
 
 	void texturaMovimiento(Vector2);
 

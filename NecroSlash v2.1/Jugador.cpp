@@ -1,5 +1,6 @@
 #include "Jugador.h"
 #include <cmath>
+#include <vector>
 
 void Jugador::load(Texture2D sheetJug, Texture2D sheetArma)
 {
@@ -63,24 +64,26 @@ bool Jugador::RecibirDanio(int danio)
 	return true;
 }
 
-void Jugador::Actualizar()
+void Jugador::Actualizar(const std::vector<Rectangle>& rocas)
 {
 	const float dt = GetFrameTime();
 	float tolerancia = 0.40f;
-
-	hitbox = {
-		posicion.x + (frameRecJug.width * tolerancia / 2.0f) + 35.0f,
-		posicion.y + (frameRecJug.height * tolerancia / 2.0f) + 40.0f,
-		frameRecJug.width - (frameRecJug.width * tolerancia) - 55.0f,
-		frameRecJug.height - (frameRecJug.height * tolerancia) - 55.0f
+	auto calcularHitbox = [&](const Vector2& pos) {
+		Rectangle hb{
+			pos.x + (frameRecJug.width * tolerancia / 2.0f) + 35.0f,
+			pos.y + (frameRecJug.height * tolerancia / 2.0f) + 40.0f,
+			frameRecJug.width - (frameRecJug.width * tolerancia) - 55.0f,
+			frameRecJug.height - (frameRecJug.height * tolerancia) - 55.0f
+		};
+		const float centroX = hb.x + hb.width / 2.0f;
+		const float centroY = hb.y + hb.height / 2.0f;
+		hb.width *= 2.0f;
+		hb.height *= 2.0f;
+		hb.x = centroX - hb.width / 2.0f;
+		hb.y = centroY - hb.height / 2.0f;
+		return hb;
 	};
-	// Ampliar hitbox al doble manteniendo el centro
-	const float centroX = hitbox.x + hitbox.width / 2.0f;
-	const float centroY = hitbox.y + hitbox.height / 2.0f;
-	hitbox.width *= 2.0f;
-	hitbox.height *= 2.0f;
-	hitbox.x = centroX - hitbox.width / 2.0f;
-	hitbox.y = centroY - hitbox.height / 2.0f;
+
 	Vector2 movimiento = { 0.0f, 0.0f };
 	bool seEstaMoviendo = false;
 	ataqueRecienIniciado = false;
@@ -102,9 +105,38 @@ void Jugador::Actualizar()
 
 		direccionAtaque = movimiento;
 
-		posicion.x += movimiento.x * velocidad * dt;
-		posicion.y += movimiento.y * velocidad * dt;
+		Vector2 nuevaPos = {
+			posicion.x + movimiento.x * velocidad * dt,
+			posicion.y + movimiento.y * velocidad * dt
+		};
+
+		// Colisión con rocas: probar movimiento completo y por ejes
+		Rectangle hbPropuesto = calcularHitbox(nuevaPos);
+		auto colisiona = [&](const Rectangle& hb) {
+			for (const auto& roca : rocas)
+				if (CheckCollisionRecs(hb, roca)) return true;
+			return false;
+		};
+
+		if (!colisiona(hbPropuesto))
+		{
+			posicion = nuevaPos;
+		}
+		else
+		{
+			// Probar eje X
+			Vector2 posSoloX{ posicion.x + movimiento.x * velocidad * dt, posicion.y };
+			if (!colisiona(calcularHitbox(posSoloX)))
+				posicion.x = posSoloX.x;
+
+			// Probar eje Y
+			Vector2 posSoloY{ posicion.x, posicion.y + movimiento.y * velocidad * dt };
+			if (!colisiona(calcularHitbox(posSoloY)))
+				posicion.y = posSoloY.y;
+		}
 	}
+
+	hitbox = calcularHitbox(posicion);
 
 	if (tiempoInvencibleTimer > 0.0f)
 	{

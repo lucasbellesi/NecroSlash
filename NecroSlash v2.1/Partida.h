@@ -33,6 +33,7 @@ private:
 	Camera2D camara;
 	Jugador jugador;
 	HUD hud;
+	std::vector<Rectangle> rocas;
 
 	int puntosActual;
 	bool jugadorMurio;
@@ -69,6 +70,8 @@ private:
 
 	void DispararFlecha(const Vector2& origen, const Vector2& direccion);
 	void DescargarRecursos();
+	void GenerarRocas();
+	bool ColisionaConRocas(const Rectangle& rect) const;
 
 public:
 	int getPuntajeFinal() const { return puntajeFinal; }

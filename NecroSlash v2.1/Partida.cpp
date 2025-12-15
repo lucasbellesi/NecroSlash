@@ -59,6 +59,8 @@ void Partida::Inicializar()
 	jugador.setAtaqueHabilitado(true);
 	timerArco = 0.0f;
 	enPausa = false;
+	rocas.clear();
+	GenerarRocas();
 
 	IniciarNuevaOleada();
 }
@@ -92,20 +94,63 @@ void Partida::DescargarRecursos()
 	recursosCargados = false;
 }
 
+void Partida::GenerarRocas()
+{
+	const int cantidad = 18;
+	const float radioMin = 300.0f;
+	const float radioMax = 1200.0f;
+	const float tam = 64.0f;
+	rocas.reserve(cantidad);
+
+	for (int i = 0; i < cantidad; ++i)
+	{
+		float angulo = DEG2RAD * static_cast<float>(GetRandomValue(0, 359));
+		float radio = radioMin + static_cast<float>(GetRandomValue(0, static_cast<int>(radioMax - radioMin)));
+		Vector2 pos{
+			jugador.posicion.x + cosf(angulo) * radio,
+			jugador.posicion.y + sinf(angulo) * radio
+		};
+		rocas.push_back(Rectangle{ pos.x, pos.y, tam, tam });
+	}
+}
+
+bool Partida::ColisionaConRocas(const Rectangle& rect) const
+{
+	for (const auto& roca : rocas)
+	{
+		if (CheckCollisionRecs(rect, roca))
+			return true;
+	}
+	return false;
+}
+
 
 void Partida::SpawnearEnemigo()
 {
 	// Spawn en un anillo alrededor del jugador, lejos de la vista
 	const float radioMin = 450.0f;
 	const float radioMax = 650.0f;
-	const float angulo = DEG2RAD * static_cast<float>(GetRandomValue(0, 359));
-	const float radio = radioMin + static_cast<float>(GetRandomValue(0, static_cast<int>(radioMax - radioMin)));
-	Vector2 spawnPos{
-		jugador.posicion.x + cosf(angulo) * radio,
-		jugador.posicion.y + sinf(angulo) * radio
-	};
-	enemigos.push_back(Enemigo(spawnPos, Zombie));
-	enemigos.back().setVelocidad(velocidadBaseEnemigo * multiplicadorVelocidad);
+	for (int intento = 0; intento < 20; ++intento)
+	{
+		const float angulo = DEG2RAD * static_cast<float>(GetRandomValue(0, 359));
+		const float radio = radioMin + static_cast<float>(GetRandomValue(0, static_cast<int>(radioMax - radioMin)));
+		Vector2 spawnPos{
+			jugador.posicion.x + cosf(angulo) * radio,
+			jugador.posicion.y + sinf(angulo) * radio
+		};
+		Rectangle hb{
+			spawnPos.x + 40.0f,
+			spawnPos.y + 35.0f,
+			128.0f - 83.0f,
+			128.0f - 50.0f
+		};
+		if (!ColisionaConRocas(hb))
+		{
+			enemigos.push_back(Enemigo(spawnPos, Zombie));
+			enemigos.back().setVelocidad(velocidadBaseEnemigo * multiplicadorVelocidad);
+			return;
+		}
+	}
 }
 
 void Partida::DispararFlecha(const Vector2& origen, const Vector2& direccion)
@@ -161,7 +206,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	camara.target = centroJugador;
 
-	jugador.Actualizar();
+	jugador.Actualizar(rocas);
 	if (jugador.ConsumirAtaqueRecienIniciado())
 		PlaySound(sonidoEspada);
 	hud.Actualizar();
@@ -273,7 +318,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	for (auto& enemigo : enemigos)
 	{
-		enemigo.Actualizar(jugador.posicion, dt);
+		enemigo.Actualizar(jugador.posicion, dt, rocas);
 
 		Rectangle hitboxEnemigo = enemigo.getHitbox();
 
@@ -341,6 +386,12 @@ void Partida::Draw()
 	}
 
 	BeginMode2D(camara);
+
+	for (const auto& roca : rocas)
+	{
+		DrawRectangleRec(roca, Color{ 90, 80, 70, 255 });
+		DrawRectangleLinesEx(roca, 2.0f, Color{ 60, 50, 40, 255 });
+	}
 
 	for (auto& enemigo : enemigos)
 		enemigo.Draw();

@@ -11,13 +11,15 @@ Enemigo::Enemigo(Vector2 pos, Texture2D sheet)
     frameRec = { 0.0f, 0.0f, 128.0f, 128.0f };
 }
 
-void Enemigo::Actualizar(Vector2 posicionJugador, float dt)
+void Enemigo::Actualizar(Vector2 posicionJugador, float dt, const std::vector<Rectangle>& rocas)
 {
-    hitbox = {
-        posicion.x + 40.0f,
-        posicion.y + 35.0f,
-        frameRec.width - 83.0f,
-        frameRec.height - 50.0f
+    auto calcularHitbox = [&](const Vector2& pos) {
+        return Rectangle{
+            pos.x + 40.0f,
+            pos.y + 35.0f,
+            frameRec.width - 83.0f,
+            frameRec.height - 50.0f
+        };
     };
 
     Vector2 direccion;
@@ -31,8 +33,32 @@ void Enemigo::Actualizar(Vector2 posicionJugador, float dt)
     else
         direccion = { 0.0f, 0.0f };
 
-    posicion.x += direccion.x * velocidad * dt;
-    posicion.y += direccion.y * velocidad * dt;
+    Vector2 nuevaPos{
+        posicion.x + direccion.x * velocidad * dt,
+        posicion.y + direccion.y * velocidad * dt
+    };
+
+    auto colisiona = [&](const Vector2& pos) {
+        Rectangle hb = calcularHitbox(pos);
+        for (const auto& r : rocas)
+            if (CheckCollisionRecs(hb, r)) return true;
+        return false;
+    };
+
+    if (!colisiona(nuevaPos))
+    {
+        posicion = nuevaPos;
+    }
+    else
+    {
+        Vector2 soloX{ posicion.x + direccion.x * velocidad * dt, posicion.y };
+        if (!colisiona(soloX)) posicion.x = soloX.x;
+
+        Vector2 soloY{ posicion.x, posicion.y + direccion.y * velocidad * dt };
+        if (!colisiona(soloY)) posicion.y = soloY.y;
+    }
+
+    hitbox = calcularHitbox(posicion);
 
 	texturaMovimiento(posicionJugador);
 }
