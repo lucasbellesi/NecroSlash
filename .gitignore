@@ -1,0 +1,7 @@
+# Ignore Visual Studio workspace caches
+.vs/
+NecroSlash/.vs/
+
+# Ignore debug build outputs
+Debug/
+**/Debug/

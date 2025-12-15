@@ -1,0 +1,82 @@
+#pragma once
+#include <raylib.h>
+#include <raymath.h>
+#include <vector>
+#include "Estado.h"
+#include "Jugador.h"
+#include "Enemigo.h"
+#include "HUD.h"
+#include "Boton.h"
+
+class Partida {
+public:
+	Partida();
+	~Partida();
+
+	void Inicializar();
+	void Draw();
+	void Actualizar(Estado &estadoVolver);
+
+
+	void SpawnearEnemigo();
+	void IniciarNuevaOleada();
+	void DescargarRecursos();
+
+private:
+	enum class ArmaSeleccionada { MACHETE, ARCO };
+
+	Texture2D fondo, Carlos, Zombie, Espada;
+	Texture2D iconoArco, iconoMachete;
+	Texture2D flechaTex;
+	Texture2D rocaTex;
+	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
+	Music musicaFondo;
+	bool recursosCargados = false;
+	Camera2D camara;
+	Jugador jugador;
+	HUD hud;
+	std::vector<Rectangle> rocas;
+
+	int puntosActual;
+	bool jugadorMurio;
+	bool partidaTerminada;
+	int puntajeFinal;
+
+	ArmaSeleccionada armaActual;
+	bool enPausa = false;
+
+	int oleadaActual;
+	int enemigosPorOleada;
+	int enemigosRestantesPorSpawnear;
+	float tiempoEntreOleadas;
+	float timerEntreOleadas;
+	bool esperandoSiguienteOleada;
+	float mensajeOleadaTimer;
+	float multiplicadorVelocidad;
+	float multiplicadorVida;
+	float velocidadBaseEnemigo;
+	int saludBaseEnemigo = 3;
+	float cooldownArco = 0.4f;
+	float timerArco = 0.0f;
+
+	std::vector<Enemigo> enemigos;
+	struct Flecha {
+		Vector2 posicion;
+		Vector2 direccion;
+		bool activa;
+		float rotacion;
+		float distanciaRecorrida;
+	};
+	std::vector<Flecha> flechas;
+	int flechasMaximas;
+	int flechasDisponibles;
+	float velocidadFlecha;
+
+	void DispararFlecha(const Vector2& origen, const Vector2& direccion);
+	void GenerarRocas();
+	bool ColisionaConRocas(const Rectangle& rect) const;
+
+public:
+	int getPuntajeFinal() const { return puntajeFinal; }
+	bool EstaTerminada() const { return partidaTerminada; }
+};
