@@ -7,7 +7,8 @@ Juego rogue-lite top-down realizado como Trabajo Practico Integrador de Programa
 - Oleadas crecientes: primera con 1 zombie, luego +3 y a partir de la 3ra multiples de 3; cada oleada sube 10% la velocidad y 20% la vida de los zombies. Los spawns son mas robustos y garantizan la cantidad prevista aunque haya rocas cerca.
 - Armas: machete cuerpo a cuerpo y arco con 3 flechas recuperables; alternas con Shift y atacas con Ctrl (flechas matan al impactar y caen si no golpean). Iconos y contador en HUD. `F` selecciona directamente el arco.
 - HUD con barra de vida suavizada y contador de puntos que aumenta por enemigo abatido.
-- Obstaculos: rocas aleatorias bloquean a jugador, zombies y tambien las flechas y ataques cuerpo a cuerpo (pueden usarse como cobertura).
+- Obstaculos: rocas aleatorias bloquean a jugador, zombies y tambien las flechas y ataques cuerpo a cuerpo (pueden usarse como cobertura). El mapa ahora tiene un perimetro de cercas 40x40 tiles que impide salir del area jugable.
+- Power-ups: al limpiar una oleada aparece un mate en el centro (x2 velocidad por 30s); cada zombie tiene 20% de probabilidad de soltar una empanada que cura 20% de la vida al recogerla.
 - Menu principal con opciones de Jugar, Configuracion, Informacion, Scoreboard y Salir; musica de menu se pausa al entrar a partida y se reanuda al volver.
 - Pantalla de configuracion con slider de volumen maestro y toggle de pantalla completa.
 - Seccion de informacion con creditos y controles; scoreboard con top 10 y guardado en binario (Scores.bin).

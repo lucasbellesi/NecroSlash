@@ -8,7 +8,7 @@ class Informacion
 {
 private:
 	Boton botonVolver;
-	std::string texto[6];
+	std::string texto[8];
 	int tamanioLetra;
 	int espaciado;
 
@@ -19,5 +19,4 @@ public:
 	void Inicializar();
 	void Actualizar(Estado &estadoVolver);
 	void Draw();
-
 };

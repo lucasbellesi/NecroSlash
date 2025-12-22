@@ -12,10 +12,10 @@ private:
 	float barraAlto;
 	int bordeAncho;
 
-	Jugador& jugador;
+	Jugador &jugador;
 
 public:
-	HUD(Jugador& jugadorRef);
+	HUD(Jugador &jugadorRef);
 	~HUD() = default;
 
 	void Actualizar();

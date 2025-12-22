@@ -8,6 +8,7 @@ class Jugador
 {
 private:
 	int vida;
+	int vidaMaxima = 5;
 	int puntos;
 	float velocidad;
 	Vector2 movimiento;
@@ -37,25 +38,29 @@ public:
 
 	void load(Texture2D, Texture2D);
 	void Draw();
-	void Actualizar(const std::vector<Rectangle>& rocas);
+	void Actualizar(const std::vector<Rectangle> &rocas);
 
 	int getVida();
+	int getMaxVida() const { return vidaMaxima; }
 	void setPuntos(const int);
 	int getPuntos();
+	float getVelocidad() const { return velocidad; }
+	void setVelocidad(float nuevaVelocidad) { velocidad = nuevaVelocidad; }
 	void setAlias(const std::string);
 	std::string getAlias();
 	Vector2 getDireccionAtaque();
 
 	bool PuedeRecibirDanio();
-    bool RecibirDanio(int danio);
+	bool RecibirDanio(int danio);
 
 	Rectangle getFrameRecJug();
 	Rectangle getHitbox();
 
 	void texturaMovimientoJug();
 
-	Arma& getArma();
+	Arma &getArma();
 	bool EstaAtacando();
 	bool ConsumirAtaqueRecienIniciado();
 	void setAtaqueHabilitado(bool habilitar);
+	void Curar(int cantidad);
 };

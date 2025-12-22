@@ -14,7 +14,7 @@ public:
 	void Inicializar();
 	void SetNuevoScore(int score);
 	void SetSinScore();
-	void Actualizar(Estado& estadoActual);
+	void Actualizar(Estado &estadoActual);
 	void Draw();
 
 private:
@@ -25,7 +25,7 @@ private:
 	};
 
 	static constexpr int MAX_ENTRADAS = 10;
-	static constexpr const char* ARCHIVO_SCORE = "Scores.bin";
+	static constexpr const char *ARCHIVO_SCORE = "Scores.bin";
 
 	std::array<Entrada, MAX_ENTRADAS> tabla{};
 	int scorePendiente = 0;

@@ -9,6 +9,6 @@ int main()
 
     Juego juego(ANCHO_PANTALLA, ALTURA_PANTALLA);
     juego.Run();
-    
+
     return 0;
 }
