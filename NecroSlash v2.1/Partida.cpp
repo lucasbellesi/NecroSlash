@@ -26,6 +26,26 @@ void Partida::Inicializar()
 	sonidoMuerteJugador = LoadSound("Resources/Audios/Personajes/aaaaih.wav");
 	musicaFondo = LoadMusicStream("Resources/Audios/Fondos/ambience-loop.wav");
 	musicaFondo.looping = true;
+
+	const bool texturasOk =
+		fondo.id != 0 && Carlos.id != 0 && Zombie.id != 0 &&
+		Espada.id != 0 && iconoArco.id != 0 && iconoMachete.id != 0 &&
+		flechaTex.id != 0 && rocaTex.id != 0;
+	const bool sonidosOk =
+		zombieMuerto.frameCount > 0 && sonidoEspada.frameCount > 0 &&
+		sonidoDanoJugador.frameCount > 0 && sonidoMuerteJugador.frameCount > 0;
+	const bool musicaOk = musicaFondo.ctxData != nullptr;
+
+	if (!texturasOk || !sonidosOk || !musicaOk)
+	{
+		TraceLog(LOG_ERROR, "Fallo al cargar recursos de Partida: texturasOk=%s sonidosOk=%s musicaOk=%s",
+			texturasOk ? "true" : "false",
+			sonidosOk ? "true" : "false",
+			musicaOk ? "true" : "false");
+		DescargarRecursos();
+		return;
+	}
+
 	PlayMusicStream(musicaFondo);
 	recursosCargados = true;
 	
@@ -77,26 +97,27 @@ void Partida::DescargarRecursos()
 {
 	if (!recursosCargados) return;
 
-	const bool audioReady = IsAudioDeviceReady();
-	if (audioReady)
+	if (IsAudioDeviceReady())
 	{
-		StopMusicStream(musicaFondo);
-		UnloadMusicStream(musicaFondo);
-
-		UnloadSound(zombieMuerto);
-		UnloadSound(sonidoEspada);
-		UnloadSound(sonidoDanoJugador);
-		UnloadSound(sonidoMuerteJugador);
+		if (musicaFondo.ctxData)
+		{
+			StopMusicStream(musicaFondo);
+			UnloadMusicStream(musicaFondo);
+		}
+		if (zombieMuerto.frameCount > 0) UnloadSound(zombieMuerto);
+		if (sonidoEspada.frameCount > 0) UnloadSound(sonidoEspada);
+		if (sonidoDanoJugador.frameCount > 0) UnloadSound(sonidoDanoJugador);
+		if (sonidoMuerteJugador.frameCount > 0) UnloadSound(sonidoMuerteJugador);
 	}
 
-	UnloadTexture(fondo);
-	UnloadTexture(Carlos);
-	UnloadTexture(Zombie);
-	UnloadTexture(Espada);
-	UnloadTexture(iconoArco);
-	UnloadTexture(iconoMachete);
-	UnloadTexture(flechaTex);
-	UnloadTexture(rocaTex);
+	if (fondo.id) UnloadTexture(fondo);
+	if (Carlos.id) UnloadTexture(Carlos);
+	if (Zombie.id) UnloadTexture(Zombie);
+	if (Espada.id) UnloadTexture(Espada);
+	if (iconoArco.id) UnloadTexture(iconoArco);
+	if (iconoMachete.id) UnloadTexture(iconoMachete);
+	if (flechaTex.id) UnloadTexture(flechaTex);
+	if (rocaTex.id) UnloadTexture(rocaTex);
 
 	recursosCargados = false;
 }

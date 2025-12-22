@@ -4,9 +4,14 @@
 void Menu::Inicializar()
 {
 	Fondo = LoadTexture("Resources/Texturas/Fondos/menu_background.png");
-	fondoCargado = true;
+	fondoCargado = Fondo.id != 0;
 
 	musicaMenu = LoadMusicStream("Resources/Audios/Fondos/Musica_menu.wav");
+	if (!musicaMenu.ctxData)
+	{
+		TraceLog(LOG_ERROR, "No se pudo cargar la musica de menu");
+		return;
+	}
 	musicaMenu.looping = true;
 	PlayMusicStream(musicaMenu);
 
@@ -40,10 +45,15 @@ Menu::~Menu()
 
 void Menu::DescargarRecursos()
 {
-	if (fondoCargado)
+	if (fondoCargado && Fondo.id != 0)
 	{
 		UnloadTexture(Fondo);
 		fondoCargado = false;
+	}
+	if (musicaMenu.ctxData)
+	{
+		StopMusicStream(musicaMenu);
+		UnloadMusicStream(musicaMenu);
 	}
 }
 
