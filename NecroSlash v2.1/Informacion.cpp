@@ -14,7 +14,9 @@ void Informacion::Inicializar()
 	texto[2] = "Lautaro Lamonaca";
 	texto[3] = "Lucas Alejo Bellesi";
 	texto[4] = "Controles: WASD moverte, Ctrl atacar";
-	texto[5] = "Shift alterna arma, P pausa, Esc/menu";
+	texto[5] = "Shift alterna arma, F selecciona arco";
+	texto[6] = "P pausa, Esc/menu";
+	texto[7] = "Power-ups: mate x2 velocidad, empanada cura 20%";
 
 	tamanioLetra = 54;
 	espaciado = 4;
@@ -30,8 +32,8 @@ void Informacion::Draw()
 {
 	ClearBackground(BLACK);
 
-	const int cantidadLineas = 6;
-	const float inicioY = (GetScreenHeight() / 2.0f) - (tamanioLetra * 3.0f + espaciado * 2.5f);
+	const int cantidadLineas = 8;
+	const float inicioY = (GetScreenHeight() / 2.0f) - (tamanioLetra * (cantidadLineas / 2.0f) + espaciado * (cantidadLineas / 2.0f - 0.5f));
 	for (int i = 0; i < cantidadLineas; ++i)
 	{
 		const int anchoTexto = MeasureText(texto[i].c_str(), tamanioLetra);
