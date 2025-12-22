@@ -17,7 +17,8 @@ void Jugador::load(Texture2D sheetJug, Texture2D sheetArma)
 
 	timerVisualAtaque = 0.0f;
 
-	direccionAtaque = { 0,0 };
+	direccionAtaque = { 1.0f, 0.0f };
+	ultimaDireccionAtaque = direccionAtaque;
 
 	hitbox = { 0, 0, 0, 0 };
 	frameRecJug = { 128.0f, 128.0f, 128.0f, 128.0f };
@@ -104,6 +105,7 @@ void Jugador::Actualizar(const std::vector<Rectangle>& rocas)
 		}
 
 		direccionAtaque = movimiento;
+		ultimaDireccionAtaque = direccionAtaque;
 
 		Vector2 nuevaPos = {
 			posicion.x + movimiento.x * velocidad * dt,
@@ -135,6 +137,11 @@ void Jugador::Actualizar(const std::vector<Rectangle>& rocas)
 				posicion.y = posSoloY.y;
 		}
 	}
+	else
+	{
+		// Mantener la última dirección conocida para permitir ataques quieto sin dirección nula
+		direccionAtaque = ultimaDireccionAtaque;
+	}
 
 	hitbox = calcularHitbox(posicion);
 
@@ -148,8 +155,11 @@ void Jugador::Actualizar(const std::vector<Rectangle>& rocas)
 	estaAtacando = false;
 
 	const bool ctrlPresionado = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
-	if (ataqueHabilitado && arma.puedeAtacar() && ctrlPresionado)
+	Vector2 dirAtaque = seEstaMoviendo ? direccionAtaque : ultimaDireccionAtaque;
+	const bool tieneDireccionValida = dirAtaque.x != 0.0f || dirAtaque.y != 0.0f;
+	if (ataqueHabilitado && arma.puedeAtacar() && ctrlPresionado && tieneDireccionValida)
 	{
+		direccionAtaque = dirAtaque; // asegurar que el draw y el cálculo usen una dirección normalizada válida
 		arma.iniciarAtaque();
 		estaAtacando = true;
 		ataqueRecienIniciado = true;
