@@ -11,7 +11,7 @@ Juego rogue-lite top-down realizado como Trabajo Practico Integrador de Programa
 - Power-ups: al limpiar una oleada aparece un mate en el centro (x2 velocidad por 30s); cada zombie tiene 20% de probabilidad de soltar una empanada que cura 20% de la vida al recogerla.
 - Menu principal con opciones de Jugar, Configuracion, Informacion, Scoreboard y Salir; musica de menu se pausa al entrar a partida y se reanuda al volver.
 - Pantalla de configuracion con slider de volumen maestro y toggle de pantalla completa.
-- Seccion de informacion con creditos y controles; scoreboard con top 10 y guardado en binario (Scores.bin).
+- Seccion de informacion con creditos y controles; scoreboard con top 10 y guardado en binario (`Resources/binarios/Scores.bin`).
 - Recursos incluidos (texturas, audios, dll de raylib y glfw) para ejecutar la build de ejemplo.
 
 ## Controles

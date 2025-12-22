@@ -25,7 +25,7 @@ private:
 	};
 
 	static constexpr int MAX_ENTRADAS = 10;
-	static constexpr const char *ARCHIVO_SCORE = "Scores.bin";
+	static constexpr const char *ARCHIVO_SCORE = "Resources/binarios/Scores.bin";
 
 	std::array<Entrada, MAX_ENTRADAS> tabla{};
 	int scorePendiente = 0;
