@@ -28,6 +28,7 @@ void Partida::Inicializar()
 	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
 	sonidoDanoJugador = LoadSound("Resources/Audios/Personajes/auch.wav");
 	sonidoMuerteJugador = LoadSound("Resources/Audios/Personajes/aaaaih.wav");
+	sonidoMate = LoadSound("Resources/Audios/Objetos/sonido-mate.wav");
 	musicaFondo = LoadMusicStream("Resources/Audios/Fondos/ambience-loop.wav");
 	musicaFondo.looping = true;
 
@@ -37,7 +38,8 @@ void Partida::Inicializar()
 		flechaTex.id != 0 && rocaTex.id != 0 && cercaTex.id != 0 && cercaVertTex.id != 0 && mateTex.id != 0;
 	const bool sonidosOk =
 		zombieMuerto.frameCount > 0 && sonidoEspada.frameCount > 0 &&
-		sonidoDanoJugador.frameCount > 0 && sonidoMuerteJugador.frameCount > 0;
+		sonidoDanoJugador.frameCount > 0 && sonidoMuerteJugador.frameCount > 0 &&
+		sonidoMate.frameCount > 0;
 	const bool musicaOk = musicaFondo.ctxData != nullptr;
 
 	if (!texturasOk || !sonidosOk || !musicaOk)
@@ -118,6 +120,7 @@ void Partida::DescargarRecursos()
 		if (sonidoEspada.frameCount > 0) UnloadSound(sonidoEspada);
 		if (sonidoDanoJugador.frameCount > 0) UnloadSound(sonidoDanoJugador);
 		if (sonidoMuerteJugador.frameCount > 0) UnloadSound(sonidoMuerteJugador);
+		if (sonidoMate.frameCount > 0) UnloadSound(sonidoMate);
 	}
 
 	if (fondo.id) UnloadTexture(fondo);
@@ -211,6 +214,8 @@ void Partida::AplicarMate()
 	mateActivo = true;
 	mateTimer = 30.0f;
 	jugador.setVelocidad(velocidadJugadorBase * 2.0f);
+	if (IsAudioDeviceReady() && sonidoMate.frameCount > 0)
+		PlaySound(sonidoMate);
 }
 
 void Partida::ActualizarBuffMate(float dt)

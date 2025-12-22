@@ -33,6 +33,7 @@ private:
 	Texture2D cercaVertTex;
 	Texture2D mateTex;
 	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
+	Sound sonidoMate;
 	Music musicaFondo;
 	bool recursosCargados = false;
 	Camera2D camara;
