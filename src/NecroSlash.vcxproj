@@ -198,6 +198,10 @@ exit /b 0</Command>
     <ClInclude Include="Partida.h" />
     <ClInclude Include="Scoreboard.h" />
   </ItemGroup>
+  <Target Name="CopyGameAssets" AfterTargets="IncrementalClean">
+    <Exec Command="if exist &quot;$(ProjectDir)Resources&quot; ( robocopy &quot;$(ProjectDir)Resources&quot; &quot;$(OutDir)Resources&quot; /E /XO /NFL /NDL /NJH /NJS /NP &gt;nul &amp; if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL% ) else (exit /b 0)" IgnoreExitCode="true" />
+    <Exec Command="if exist &quot;$(ProjectDir)RuntimeDLLs&quot; ( robocopy &quot;$(ProjectDir)RuntimeDLLs&quot; &quot;$(OutDir)&quot; *.dll /XO /NFL /NDL /NJH /NJS /NP &gt;nul &amp; if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL% ) else (exit /b 0)" IgnoreExitCode="true" />
+  </Target>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
