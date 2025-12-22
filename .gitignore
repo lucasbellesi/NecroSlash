@@ -5,3 +5,8 @@ NecroSlash/.vs/
 # Ignore debug build outputs
 Debug/
 **/Debug/
+# Allow shipping required runtime DLLs for the sample build
+!src/x64/Debug/
+src/x64/Debug/*
+!src/x64/Debug/raylib.dll
+!src/x64/Debug/glfw3.dll
