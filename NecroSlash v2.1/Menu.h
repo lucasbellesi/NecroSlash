@@ -8,12 +8,12 @@ class Menu
 public:
 	Menu() = default;
 	~Menu();
-	void Actualizar(Estado& estadoActual);
+	void Actualizar(Estado &estadoActual);
 	void Draw();
 	void Inicializar();
 	void DescargarRecursos();
 
-	Music& getMusicaMenu();
+	Music &getMusicaMenu();
 	void PausarMusica();
 	void ReanudarMusica();
 
@@ -22,7 +22,7 @@ private:
 	Boton botonScore;
 
 	std::string titulo = "NECROSLASH";
-	Color colorTitulo{ 255, 232, 179, 255 };
+	Color colorTitulo{255, 232, 179, 255};
 
 	Vector2 tamanoLetra;
 	Vector2 posicionTitulo;

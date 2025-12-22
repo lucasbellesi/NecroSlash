@@ -8,7 +8,8 @@
 #include "HUD.h"
 #include "Boton.h"
 
-class Partida {
+class Partida
+{
 public:
 	Partida();
 	~Partida();
@@ -17,15 +18,19 @@ public:
 	void Draw();
 	void Actualizar(Estado &estadoVolver);
 
-
 	void SpawnearEnemigo();
 	void IniciarNuevaOleada();
 	void DescargarRecursos();
 
 private:
-	enum class ArmaSeleccionada { MACHETE, ARCO };
+	enum class ArmaSeleccionada
+	{
+		MACHETE,
+		ARCO
+	};
 
-	struct BalanceConfig {
+	struct BalanceConfig
+	{
 		int probEmpanada = 20;
 		float curacionEmpanadaPct = 0.20f;
 		float mateDuracionSeg = 30.0f;
@@ -53,7 +58,10 @@ private:
 	std::vector<Rectangle> cercasVert;
 	std::vector<Rectangle> colisionObstaculos;
 	Rectangle mateRect{};
-	struct Empanada { Rectangle rect; };
+	struct Empanada
+	{
+		Rectangle rect;
+	};
 	std::vector<Empanada> empanadas;
 	float mapaMinX = 0.0f;
 	float mapaMaxX = 0.0f;
@@ -92,7 +100,8 @@ private:
 	float timerArco = 0.0f;
 
 	std::vector<Enemigo> enemigos;
-	struct Flecha {
+	struct Flecha
+	{
 		Vector2 posicion;
 		Vector2 direccion;
 		bool activa;
@@ -104,11 +113,11 @@ private:
 	int flechasDisponibles;
 	float velocidadFlecha;
 
-	void DispararFlecha(const Vector2& origen, const Vector2& direccion);
+	void DispararFlecha(const Vector2 &origen, const Vector2 &direccion);
 	void GenerarRocas();
 	void GenerarCercas();
 	void RefrescarColisionObstaculos();
-	bool ColisionaConObstaculos(const Rectangle& rect) const;
+	bool ColisionaConObstaculos(const Rectangle &rect) const;
 	void SpawnearMate();
 	void AplicarMate();
 	void ActualizarBuffMate(float dt);

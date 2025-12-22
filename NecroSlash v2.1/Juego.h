@@ -6,8 +6,8 @@
 #include "Scoreboard.h"
 #include <raylib.h>
 
-
-class Juego{
+class Juego
+{
 public:
 	Juego(int ancho, int altura)
 	{

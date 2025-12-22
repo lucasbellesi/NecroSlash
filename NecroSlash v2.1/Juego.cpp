@@ -1,11 +1,11 @@
 #include "Juego.h"
 #include <raylib.h>
 
-
 void Juego::Actualizar()
 {
 	Estado estadoAnterior = estadoActual;
-	const auto esEstadoMenu = [](Estado e) {
+	const auto esEstadoMenu = [](Estado e)
+	{
 		return e == Estado::MENU || e == Estado::CONFIGURACION || e == Estado::INFO || e == Estado::SCOREBOARD;
 	};
 
@@ -14,6 +14,7 @@ void Juego::Actualizar()
 	case Estado::MENU:
 		menu.Actualizar(estadoActual);
 		break;
+	
 	case Estado::JUGAR:
 		partida.Actualizar(estadoActual);
 		break;
@@ -38,7 +39,6 @@ void Juego::Actualizar()
 		partida.Inicializar();
 		estadoActual = Estado::JUGAR;
 		break;
-
 	}
 
 	const bool estabaEnMenu = esEstadoMenu(estadoAnterior);
@@ -72,25 +72,25 @@ void Juego::Draw()
 
 	switch (estadoActual)
 	{
-		case Estado::MENU:
-			menu.Draw();
-			break;
+	case Estado::MENU:
+		menu.Draw();
+		break;
 
-		case Estado::JUGAR:
-			partida.Draw();
-			break;
+	case Estado::JUGAR:
+		partida.Draw();
+		break;
 
-		case Estado::CONFIGURACION:
-			configuracion.Draw();
-			break;
+	case Estado::CONFIGURACION:
+		configuracion.Draw();
+		break;
 
-		case Estado::INFO:
-			info.Draw();
-			break;
+	case Estado::INFO:
+		info.Draw();
+		break;
 
-		case Estado::SCOREBOARD:
-			scoreboard.Draw();
-			break;
+	case Estado::SCOREBOARD:
+		scoreboard.Draw();
+		break;
 	}
 	EndDrawing();
 }
@@ -106,7 +106,8 @@ void Juego::Run()
 
 void Juego::Shutdown()
 {
-	if (shutdownDone) return;
+	if (shutdownDone)
+		return;
 	shutdownDone = true;
 
 	// Liberar recursos que dependen del dispositivo de audio antes de cerrarlo

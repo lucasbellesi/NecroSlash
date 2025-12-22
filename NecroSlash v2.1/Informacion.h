@@ -19,5 +19,4 @@ public:
 	void Inicializar();
 	void Actualizar(Estado &estadoVolver);
 	void Draw();
-
 };

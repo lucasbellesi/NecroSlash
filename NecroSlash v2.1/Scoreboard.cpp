@@ -11,13 +11,13 @@ void Scoreboard::Inicializar()
 	hayScorePendiente = false;
 
 	botonGuardar.texto = "GUARDAR";
-	botonGuardar.boton = { 0,0, botonGuardar.getAnchoBoton(), botonGuardar.getAltoBoton() };
+	botonGuardar.boton = {0, 0, botonGuardar.getAnchoBoton(), botonGuardar.getAltoBoton()};
 
 	botonMenu.texto = "MENU";
-	botonMenu.boton = { 0,0, botonMenu.getAnchoBoton(), botonMenu.getAltoBoton() };
+	botonMenu.boton = {0, 0, botonMenu.getAnchoBoton(), botonMenu.getAltoBoton()};
 
 	botonReintentar.texto = "REINTENTAR";
-	botonReintentar.boton = { 0,0, botonReintentar.getAnchoBoton(), botonReintentar.getAltoBoton() };
+	botonReintentar.boton = {0, 0, botonReintentar.getAnchoBoton(), botonReintentar.getAltoBoton()};
 
 	Cargar();
 }
@@ -45,7 +45,7 @@ void Scoreboard::Cargar()
 	std::ifstream file(ARCHIVO_SCORE, std::ios::binary);
 	if (!file.is_open())
 	{
-		for (auto& e : tabla)
+		for (auto &e : tabla)
 		{
 			e.iniciales[0] = '-';
 			e.iniciales[1] = '-';
@@ -55,21 +55,23 @@ void Scoreboard::Cargar()
 		}
 		return;
 	}
-	file.read(reinterpret_cast<char*>(tabla.data()), sizeof(Entrada) * tabla.size());
+	file.read(reinterpret_cast<char *>(tabla.data()), sizeof(Entrada) * tabla.size());
 	file.close();
 }
 
 void Scoreboard::Guardar()
 {
 	std::ofstream file(ARCHIVO_SCORE, std::ios::binary | std::ios::trunc);
-	if (!file.is_open()) return;
-	file.write(reinterpret_cast<const char*>(tabla.data()), sizeof(Entrada) * tabla.size());
+	if (!file.is_open())
+		return;
+	file.write(reinterpret_cast<const char *>(tabla.data()), sizeof(Entrada) * tabla.size());
 	file.close();
 }
 
 void Scoreboard::ActualizarInput()
 {
-	if (!hayScorePendiente || guardado) return;
+	if (!hayScorePendiente || guardado)
+		return;
 
 	int key = GetKeyPressed();
 	if (key >= KEY_A && key <= KEY_Z)
@@ -86,7 +88,7 @@ void Scoreboard::ActualizarInput()
 	}
 }
 
-void Scoreboard::Actualizar(Estado& estadoActual)
+void Scoreboard::Actualizar(Estado &estadoActual)
 {
 	const float anchoPantalla = static_cast<float>(GetScreenWidth());
 	const int fontSize = 32;
@@ -131,14 +133,15 @@ void Scoreboard::Actualizar(Estado& estadoActual)
 
 		// Insertar ordenado por puntaje descendente
 		std::array<Entrada, MAX_ENTRADAS + 1> buffer{};
-		for (int i = 0; i < MAX_ENTRADAS; ++i) buffer[i] = tabla[i];
+		for (int i = 0; i < MAX_ENTRADAS; ++i)
+			buffer[i] = tabla[i];
 		buffer[MAX_ENTRADAS] = nueva;
 
-		std::sort(buffer.begin(), buffer.end(), [](const Entrada& a, const Entrada& b) {
-			return a.puntos > b.puntos;
-			});
+		std::sort(buffer.begin(), buffer.end(), [](const Entrada &a, const Entrada &b)
+				  { return a.puntos > b.puntos; });
 
-		for (int i = 0; i < MAX_ENTRADAS; ++i) tabla[i] = buffer[i];
+		for (int i = 0; i < MAX_ENTRADAS; ++i)
+			tabla[i] = buffer[i];
 
 		Guardar();
 		guardado = true;
@@ -187,7 +190,7 @@ void Scoreboard::Draw()
 
 	const float anchoPantalla = static_cast<float>(GetScreenWidth());
 
-	const char* titulo = "HIGHSCORES";
+	const char *titulo = "HIGHSCORES";
 	const int fontSizeTitulo = 48;
 	const int anchoTitulo = MeasureText(titulo, fontSizeTitulo);
 	DrawText(titulo, static_cast<int>((anchoPantalla - anchoTitulo) / 2.0f), 40, fontSizeTitulo, YELLOW);
@@ -213,7 +216,7 @@ void Scoreboard::Draw()
 
 	if (soloLectura)
 	{
-		const char* aviso = "Juega una partida para registrar tu puntaje.";
+		const char *aviso = "Juega una partida para registrar tu puntaje.";
 		const int anchoAviso = MeasureText(aviso, fontSize);
 		DrawText(aviso, static_cast<int>((anchoPantalla - anchoAviso) / 2.0f), static_cast<int>(panelY + panelHeight + 60.0f), fontSize, GRAY);
 
@@ -228,12 +231,13 @@ void Scoreboard::Draw()
 
 	if (!guardado)
 	{
-		const char* prompt = "Ingresa tus iniciales (3 letras):";
+		const char *prompt = "Ingresa tus iniciales (3 letras):";
 		const int anchoPrompt = MeasureText(prompt, fontSize);
 		DrawText(prompt, static_cast<int>((anchoPantalla - anchoPrompt) / 2.0f), static_cast<int>(panelY + panelHeight + 40.0f), fontSize, WHITE);
 
 		std::string mostrar = inputIniciales;
-		while (static_cast<int>(mostrar.size()) < 3) mostrar.push_back('_');
+		while (static_cast<int>(mostrar.size()) < 3)
+			mostrar.push_back('_');
 		const int anchoInput = MeasureText(mostrar.c_str(), fontSizeTitulo);
 		DrawText(mostrar.c_str(), static_cast<int>((anchoPantalla - anchoInput) / 2.0f), static_cast<int>(panelY + panelHeight + 80.0f), fontSizeTitulo, YELLOW);
 
@@ -252,7 +256,7 @@ void Scoreboard::Draw()
 	}
 	else
 	{
-		const char* guardadoTxt = "Guardado!";
+		const char *guardadoTxt = "Guardado!";
 		const int ancho = MeasureText(guardadoTxt, fontSize);
 		DrawText(guardadoTxt, static_cast<int>((anchoPantalla - ancho) / 2.0f), static_cast<int>(panelY + panelHeight + 60.0f), fontSize, GREEN);
 

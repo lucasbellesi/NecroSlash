@@ -2,7 +2,7 @@
 #include <algorithm> // std::min
 #include <string>
 
-HUD::HUD(Jugador& jugadorRef)
+HUD::HUD(Jugador &jugadorRef)
 	: jugador(jugadorRef)
 {
 	puntos = 0;
@@ -26,13 +26,15 @@ void HUD::Actualizar()
 	float dt = GetFrameTime();
 	vidaActual += (objetivo - vidaActual) * std::min(1.0f, suavizadoPorSeg * dt);
 
-	if (vidaActual < 0.0f) vidaActual = 0.0f;
-	if (vidaActual > 1.0f) vidaActual = 1.0f;
+	if (vidaActual < 0.0f)
+		vidaActual = 0.0f;
+	if (vidaActual > 1.0f)
+		vidaActual = 1.0f;
 }
 
 void HUD::Draw()
 {
-	const Rectangle barraBase{ 20.0f, 20.0f, barraAncho, barraAlto };
+	const Rectangle barraBase{20.0f, 20.0f, barraAncho, barraAlto};
 	DrawRectangleRec(barraBase, GRAY);
 
 	const float barraVidaAncho = (barraAncho - 2.0f * static_cast<float>(bordeAncho)) * vidaActual;
@@ -40,8 +42,7 @@ void HUD::Draw()
 		barraBase.x + static_cast<float>(bordeAncho),
 		barraBase.y + static_cast<float>(bordeAncho),
 		barraVidaAncho,
-		barraAlto - 2.0f * static_cast<float>(bordeAncho)
-	};
+		barraAlto - 2.0f * static_cast<float>(bordeAncho)};
 	DrawRectangleRec(barraVida, RED);
 
 	DrawRectangleLinesEx(barraBase, static_cast<float>(bordeAncho), BLACK);

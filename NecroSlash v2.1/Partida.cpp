@@ -4,7 +4,8 @@
 
 Partida::Partida()
 	: jugador(), hud(jugador)
-{}
+{
+}
 
 void Partida::Inicializar()
 {
@@ -47,24 +48,24 @@ void Partida::Inicializar()
 	if (!texturasOk || !sonidosOk || !musicaOk)
 	{
 		TraceLog(LOG_ERROR, "Fallo al cargar recursos de Partida: texturasOk=%s sonidosOk=%s musicaOk=%s",
-			texturasOk ? "true" : "false",
-			sonidosOk ? "true" : "false",
-			musicaOk ? "true" : "false");
+				 texturasOk ? "true" : "false",
+				 sonidosOk ? "true" : "false",
+				 musicaOk ? "true" : "false");
 		DescargarRecursos();
 		return;
 	}
 
 	PlayMusicStream(musicaFondo);
 	recursosCargados = true;
-	
+
 	enemigos.clear();
 	empanadas.clear();
-	
+
 	jugador.load(Carlos, Espada);
 	velocidadJugadorBase = jugador.getVelocidad();
 
-	camara.target = jugador.posicion;     // A dónde mira
-	camara.offset = { GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f };  // Centro de pantalla
+	camara.target = jugador.posicion;									 // A dónde mira
+	camara.offset = {GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f}; // Centro de pantalla
 	camara.rotation = 0.0f;
 	camara.zoom = 1.0f;
 
@@ -102,7 +103,6 @@ void Partida::Inicializar()
 	IniciarNuevaOleada();
 }
 
-
 Partida::~Partida()
 {
 	DescargarRecursos();
@@ -110,7 +110,8 @@ Partida::~Partida()
 
 void Partida::DescargarRecursos()
 {
-	if (!recursosCargados) return;
+	if (!recursosCargados)
+		return;
 
 	if (IsAudioDeviceReady())
 	{
@@ -119,26 +120,44 @@ void Partida::DescargarRecursos()
 			StopMusicStream(musicaFondo);
 			UnloadMusicStream(musicaFondo);
 		}
-		if (zombieMuerto.frameCount > 0) UnloadSound(zombieMuerto);
-		if (sonidoEspada.frameCount > 0) UnloadSound(sonidoEspada);
-		if (sonidoDanoJugador.frameCount > 0) UnloadSound(sonidoDanoJugador);
-		if (sonidoMuerteJugador.frameCount > 0) UnloadSound(sonidoMuerteJugador);
-		if (sonidoMate.frameCount > 0) UnloadSound(sonidoMate);
-		if (sonidoEmpanada.frameCount > 0) UnloadSound(sonidoEmpanada);
+		if (zombieMuerto.frameCount > 0)
+			UnloadSound(zombieMuerto);
+		if (sonidoEspada.frameCount > 0)
+			UnloadSound(sonidoEspada);
+		if (sonidoDanoJugador.frameCount > 0)
+			UnloadSound(sonidoDanoJugador);
+		if (sonidoMuerteJugador.frameCount > 0)
+			UnloadSound(sonidoMuerteJugador);
+		if (sonidoMate.frameCount > 0)
+			UnloadSound(sonidoMate);
+		if (sonidoEmpanada.frameCount > 0)
+			UnloadSound(sonidoEmpanada);
 	}
 
-	if (fondo.id) UnloadTexture(fondo);
-	if (Carlos.id) UnloadTexture(Carlos);
-	if (Zombie.id) UnloadTexture(Zombie);
-	if (Espada.id) UnloadTexture(Espada);
-	if (iconoArco.id) UnloadTexture(iconoArco);
-	if (iconoMachete.id) UnloadTexture(iconoMachete);
-	if (flechaTex.id) UnloadTexture(flechaTex);
-	if (rocaTex.id) UnloadTexture(rocaTex);
-	if (cercaTex.id) UnloadTexture(cercaTex);
-	if (cercaVertTex.id) UnloadTexture(cercaVertTex);
-	if (mateTex.id) UnloadTexture(mateTex);
-	if (empanadaTex.id) UnloadTexture(empanadaTex);
+	if (fondo.id)
+		UnloadTexture(fondo);
+	if (Carlos.id)
+		UnloadTexture(Carlos);
+	if (Zombie.id)
+		UnloadTexture(Zombie);
+	if (Espada.id)
+		UnloadTexture(Espada);
+	if (iconoArco.id)
+		UnloadTexture(iconoArco);
+	if (iconoMachete.id)
+		UnloadTexture(iconoMachete);
+	if (flechaTex.id)
+		UnloadTexture(flechaTex);
+	if (rocaTex.id)
+		UnloadTexture(rocaTex);
+	if (cercaTex.id)
+		UnloadTexture(cercaTex);
+	if (cercaVertTex.id)
+		UnloadTexture(cercaVertTex);
+	if (mateTex.id)
+		UnloadTexture(mateTex);
+	if (empanadaTex.id)
+		UnloadTexture(empanadaTex);
 
 	recursosCargados = false;
 }
@@ -158,9 +177,8 @@ void Partida::GenerarRocas()
 		float radio = radioMin + static_cast<float>(GetRandomValue(0, static_cast<int>(radioMax - radioMin)));
 		Vector2 pos{
 			jugador.posicion.x + cosf(angulo) * radio,
-			jugador.posicion.y + sinf(angulo) * radio
-		};
-		rocas.push_back(Rectangle{ pos.x, pos.y, tamX, tamY });
+			jugador.posicion.y + sinf(angulo) * radio};
+		rocas.push_back(Rectangle{pos.x, pos.y, tamX, tamY});
 	}
 }
 
@@ -186,13 +204,13 @@ void Partida::GenerarCercas()
 	for (int i = 0; i < tiles; ++i)
 	{
 		// Superior
-		cercasHoriz.push_back(Rectangle{ mapaMinX + i * tamCercaHorX, mapaMinY, tamCercaHorX, tamCercaHorY });
+		cercasHoriz.push_back(Rectangle{mapaMinX + i * tamCercaHorX, mapaMinY, tamCercaHorX, tamCercaHorY});
 		// Inferior
-		cercasHoriz.push_back(Rectangle{ mapaMinX + i * tamCercaHorX, mapaMaxY - tamCercaHorY, tamCercaHorX, tamCercaHorY });
+		cercasHoriz.push_back(Rectangle{mapaMinX + i * tamCercaHorX, mapaMaxY - tamCercaHorY, tamCercaHorX, tamCercaHorY});
 		// Izquierda
-		cercasVert.push_back(Rectangle{ mapaMinX, mapaMinY + i * tamCercaVertY, tamCercaVertX, tamCercaVertY });
+		cercasVert.push_back(Rectangle{mapaMinX, mapaMinY + i * tamCercaVertY, tamCercaVertX, tamCercaVertY});
 		// Derecha
-		cercasVert.push_back(Rectangle{ mapaMaxX - tamCercaVertX, mapaMinY + i * tamCercaVertY, tamCercaVertX, tamCercaVertY });
+		cercasVert.push_back(Rectangle{mapaMaxX - tamCercaVertX, mapaMinY + i * tamCercaVertY, tamCercaVertX, tamCercaVertY});
 	}
 }
 
@@ -207,10 +225,11 @@ void Partida::RefrescarColisionObstaculos()
 
 void Partida::SpawnearMate()
 {
-	if (mateDisponible || mateActivo) return;
+	if (mateDisponible || mateActivo)
+		return;
 	const float posX = (mapaMinX + mapaMaxX) * 0.5f - mateTex.width * 0.5f;
 	const float posY = (mapaMinY + mapaMaxY) * 0.5f - mateTex.height * 0.5f;
-	mateRect = { posX, posY, static_cast<float>(mateTex.width), static_cast<float>(mateTex.height) };
+	mateRect = {posX, posY, static_cast<float>(mateTex.width), static_cast<float>(mateTex.height)};
 	mateDisponible = true;
 }
 
@@ -226,7 +245,8 @@ void Partida::AplicarMate()
 
 void Partida::ActualizarBuffMate(float dt)
 {
-	if (!mateActivo) return;
+	if (!mateActivo)
+		return;
 	mateTimer -= dt;
 	if (mateTimer <= 0.0f)
 	{
@@ -236,16 +256,15 @@ void Partida::ActualizarBuffMate(float dt)
 	}
 }
 
-bool Partida::ColisionaConObstaculos(const Rectangle& rect) const
+bool Partida::ColisionaConObstaculos(const Rectangle &rect) const
 {
-	for (const auto& roca : colisionObstaculos)
+	for (const auto &roca : colisionObstaculos)
 	{
 		if (CheckCollisionRecs(rect, roca))
 			return true;
 	}
 	return false;
 }
-
 
 void Partida::SpawnearEnemigo()
 {
@@ -262,14 +281,12 @@ void Partida::SpawnearEnemigo()
 		const float radio = radioMin + static_cast<float>(GetRandomValue(0, static_cast<int>(radioMax - radioMin)));
 		spawnPos = {
 			jugador.posicion.x + cosf(angulo) * radio,
-			jugador.posicion.y + sinf(angulo) * radio
-		};
+			jugador.posicion.y + sinf(angulo) * radio};
 		Rectangle hb{
 			spawnPos.x + 40.0f,
 			spawnPos.y + 35.0f,
 			128.0f - 83.0f,
-			128.0f - 50.0f
-		};
+			128.0f - 50.0f};
 		// Evitar spawn fuera de los limites; se recorta a un margen dentro de la cerca
 		const float margenX = std::max(tamCercaHorX, tamCercaVertX);
 		const float margenY = std::max(tamCercaHorY, tamCercaVertY);
@@ -290,8 +307,7 @@ void Partida::SpawnearEnemigo()
 		const float radio = radioMax + 400.0f;
 		spawnPos = {
 			jugador.posicion.x + cosf(angulo) * radio,
-			jugador.posicion.y + sinf(angulo) * radio
-		};
+			jugador.posicion.y + sinf(angulo) * radio};
 		const float margenX = std::max(tamCercaHorX, tamCercaVertX);
 		const float margenY = std::max(tamCercaHorY, tamCercaVertY);
 		spawnPos.x = std::max(mapaMinX + margenX, std::min(spawnPos.x, mapaMaxX - margenX * 2.0f));
@@ -304,14 +320,16 @@ void Partida::SpawnearEnemigo()
 	enemigos.back().setSalud(saludEscalada);
 }
 
-void Partida::DispararFlecha(const Vector2& origen, const Vector2& direccion)
+void Partida::DispararFlecha(const Vector2 &origen, const Vector2 &direccion)
 {
-	if (flechasDisponibles <= 0) return;
+	if (flechasDisponibles <= 0)
+		return;
 	Vector2 dir = direccion;
-	if (dir.x == 0.0f && dir.y == 0.0f) dir = { 1.0f, 0.0f };
+	if (dir.x == 0.0f && dir.y == 0.0f)
+		dir = {1.0f, 0.0f};
 	dir = Vector2Normalize(dir);
 	float rot = atan2f(dir.y, dir.x) * RAD2DEG;
-	flechas.push_back(Flecha{ origen, dir, true, rot, 0.0f });
+	flechas.push_back(Flecha{origen, dir, true, rot, 0.0f});
 	flechasDisponibles--;
 }
 
@@ -343,7 +361,6 @@ void Partida::IniciarNuevaOleada()
 	mensajeOleadaTimer = 2.0f;
 }
 
-
 void Partida::Actualizar(Estado &estadoVolver)
 {
 	const float dt = GetFrameTime();
@@ -371,8 +388,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	Vector2 centroJugador = {
 		jugador.posicion.x + (jugador.getFrameRecJug().width / 2.0f),
-		jugador.posicion.y + (jugador.getFrameRecJug().height / 2.0f)
-	};
+		jugador.posicion.y + (jugador.getFrameRecJug().height / 2.0f)};
 
 	camara.target = centroJugador;
 
@@ -403,39 +419,41 @@ void Partida::Actualizar(Estado &estadoVolver)
 	}
 
 	const bool ctrlPresionado = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
-	if (timerArco > 0.0f) timerArco -= dt;
+	if (timerArco > 0.0f)
+		timerArco -= dt;
 
 	if (armaActual == ArmaSeleccionada::ARCO && ctrlPresionado && timerArco <= 0.0f)
 	{
 		Vector2 dirDisparo = jugador.getDireccionAtaque();
 		Vector2 centro = {
 			jugador.posicion.x + (jugador.getFrameRecJug().width / 2.0f),
-			jugador.posicion.y + (jugador.getFrameRecJug().height / 2.0f)
-		};
+			jugador.posicion.y + (jugador.getFrameRecJug().height / 2.0f)};
 		DispararFlecha(centro, dirDisparo);
 		timerArco = cooldownArco;
 	}
 
-	for (auto& flecha : flechas)
+	for (auto &flecha : flechas)
 	{
-		if (!flecha.activa) continue;
+		if (!flecha.activa)
+			continue;
 		const float avance = velocidadFlecha * dt;
 		flecha.posicion.x += flecha.direccion.x * avance;
 		flecha.posicion.y += flecha.direccion.y * avance;
 		flecha.distanciaRecorrida += avance;
 
-	for (const auto& roca : colisionObstaculos)
-	{
-		if (CheckCollisionPointRec(flecha.posicion, roca))
+		for (const auto &roca : colisionObstaculos)
 		{
-			flecha.activa = false;
-			break;
+			if (CheckCollisionPointRec(flecha.posicion, roca))
+			{
+				flecha.activa = false;
+				break;
 			}
 		}
 
-		if (!flecha.activa) continue;
+		if (!flecha.activa)
+			continue;
 
-		for (auto& enemigo : enemigos)
+		for (auto &enemigo : enemigos)
 		{
 			if (CheckCollisionPointRec(flecha.posicion, enemigo.getHitbox()))
 			{
@@ -458,7 +476,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 	if (mateDisponible && CheckCollisionRecs(hitboxJugador, mateRect))
 		AplicarMate();
 
-	for (size_t i = 0; i < empanadas.size(); )
+	for (size_t i = 0; i < empanadas.size();)
 	{
 		if (CheckCollisionRecs(hitboxJugador, empanadas[i].rect))
 		{
@@ -472,7 +490,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 		++i;
 	}
 
-	for (size_t i = 0; i < flechas.size(); )
+	for (size_t i = 0; i < flechas.size();)
 	{
 		if (!flechas[i].activa && flechasDisponibles < flechasMaximas &&
 			CheckCollisionPointRec(flechas[i].posicion, hitboxJugador))
@@ -487,7 +505,8 @@ void Partida::Actualizar(Estado &estadoVolver)
 	if (mensajeOleadaTimer > 0.0f)
 	{
 		mensajeOleadaTimer -= dt;
-		if (mensajeOleadaTimer < 0.0f) mensajeOleadaTimer = 0.0f;
+		if (mensajeOleadaTimer < 0.0f)
+			mensajeOleadaTimer = 0.0f;
 	}
 
 	if (esperandoSiguienteOleada)
@@ -503,7 +522,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	if (jugador.EstaAtacando())
 	{
-		Arma& arma = jugador.getArma();
+		Arma &arma = jugador.getArma();
 		Vector2 dirAtaque = jugador.getDireccionAtaque();
 		if (dirAtaque.x != 0.0f || dirAtaque.y != 0.0f)
 		{
@@ -511,31 +530,29 @@ void Partida::Actualizar(Estado &estadoVolver)
 			const Rectangle hbJugador = jugador.getHitbox();
 			const Vector2 centroJugador{
 				hbJugador.x + hbJugador.width / 2.0f,
-				hbJugador.y + hbJugador.height / 2.0f
-			};
+				hbJugador.y + hbJugador.height / 2.0f};
 
-			for (auto& enemigo : enemigos)
+			for (auto &enemigo : enemigos)
 			{
 				const Rectangle hbEnemigo = enemigo.getHitbox();
 				const Vector2 centroEnemigo{
 					hbEnemigo.x + hbEnemigo.width / 2.0f,
-					hbEnemigo.y + hbEnemigo.height / 2.0f
-				};
+					hbEnemigo.y + hbEnemigo.height / 2.0f};
 
 				const float distancia = Vector2Distance(centroJugador, centroEnemigo);
 				if (distancia <= arma.getAlcance() && distancia > 0.0f)
 				{
-					Vector2 vectorAlEnemigo = { centroEnemigo.x - centroJugador.x, centroEnemigo.y - centroJugador.y };
+					Vector2 vectorAlEnemigo = {centroEnemigo.x - centroJugador.x, centroEnemigo.y - centroJugador.y};
 					Vector2 vectorAlEnemigoNorm = Vector2Normalize(vectorAlEnemigo);
 					const float dot = Vector2DotProduct(vectorAlEnemigoNorm, dirAtaque);
 
 					bool bloqueado = false;
-					for (const auto& roca : colisionObstaculos)
+					for (const auto &roca : colisionObstaculos)
 					{
-						const Vector2 tl{ roca.x, roca.y };
-						const Vector2 tr{ roca.x + roca.width, roca.y };
-						const Vector2 bl{ roca.x, roca.y + roca.height };
-						const Vector2 br{ roca.x + roca.width, roca.y + roca.height };
+						const Vector2 tl{roca.x, roca.y};
+						const Vector2 tr{roca.x + roca.width, roca.y};
+						const Vector2 bl{roca.x, roca.y + roca.height};
+						const Vector2 br{roca.x + roca.width, roca.y + roca.height};
 						Vector2 col;
 						if (CheckCollisionLines(centroJugador, centroEnemigo, tl, tr, &col) ||
 							CheckCollisionLines(centroJugador, centroEnemigo, tr, br, &col) ||
@@ -554,7 +571,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 		}
 	}
 
-	for (auto& enemigo : enemigos)
+	for (auto &enemigo : enemigos)
 	{
 		enemigo.Actualizar(jugador.posicion, dt, colisionObstaculos);
 
@@ -575,17 +592,16 @@ void Partida::Actualizar(Estado &estadoVolver)
 		}
 	}
 
-	for (size_t i = enemigos.size(); i-- > 0; )
+	for (size_t i = enemigos.size(); i-- > 0;)
 	{
 		if (!enemigos[i].EstaVivo())
 		{
-		// Drop de empanada segun configuracion
-		if (GetRandomValue(1, 100) <= config.probEmpanada && empanadaTex.id != 0)
+			// Drop de empanada segun configuracion
+			if (GetRandomValue(1, 100) <= config.probEmpanada && empanadaTex.id != 0)
 			{
 				const Vector2 pos = enemigos[i].posicion;
 				empanadas.push_back(Empanada{
-					Rectangle{ pos.x, pos.y, static_cast<float>(empanadaTex.width), static_cast<float>(empanadaTex.height) }
-				});
+					Rectangle{pos.x, pos.y, static_cast<float>(empanadaTex.width), static_cast<float>(empanadaTex.height)}});
 			}
 
 			enemigos.erase(enemigos.begin() + static_cast<long long>(i));
@@ -619,101 +635,95 @@ void Partida::Actualizar(Estado &estadoVolver)
 void Partida::Draw()
 {
 	Vector2 posicionFondo = {
-			fmodf(jugador.posicion.x, static_cast<float>(fondo.width)),
-			fmodf(jugador.posicion.y, static_cast<float>(fondo.height))
-	};
+		fmodf(jugador.posicion.x, static_cast<float>(fondo.width)),
+		fmodf(jugador.posicion.y, static_cast<float>(fondo.height))};
 
-	for (int i = -2; i <= 2; i++) {
-		for (int j = -2; j <= 2; j++) {
+	for (int i = -2; i <= 2; i++)
+	{
+		for (int j = -2; j <= 2; j++)
+		{
 			const Vector2 posicionTile{
 				-posicionFondo.x + static_cast<float>(i * fondo.width),
-				-posicionFondo.y + static_cast<float>(j * fondo.height)
-			};
+				-posicionFondo.y + static_cast<float>(j * fondo.height)};
 			DrawTextureV(fondo, posicionTile, WHITE);
 		}
 	}
 
 	BeginMode2D(camara);
 
-	for (const auto& roca : rocas)
+	for (const auto &roca : rocas)
 	{
-		const Rectangle src{ 0,0,(float)rocaTex.width,(float)rocaTex.height };
+		const Rectangle src{0, 0, (float)rocaTex.width, (float)rocaTex.height};
 		DrawTexturePro(
 			rocaTex,
 			src,
-			Rectangle{ roca.x, roca.y, roca.width, roca.height },
-			Vector2{ 0.0f, 0.0f },
+			Rectangle{roca.x, roca.y, roca.width, roca.height},
+			Vector2{0.0f, 0.0f},
 			0.0f,
-			WHITE
-		);
+			WHITE);
 	}
 
-	for (const auto& cerca : cercasHoriz)
+	for (const auto &cerca : cercasHoriz)
 	{
-		const Rectangle src{ 0,0,(float)cercaTex.width,(float)cercaTex.height };
+		const Rectangle src{0, 0, (float)cercaTex.width, (float)cercaTex.height};
 		DrawTexturePro(
 			cercaTex,
 			src,
 			cerca,
-			Vector2{ 0.0f, 0.0f },
+			Vector2{0.0f, 0.0f},
 			0.0f,
-			WHITE
-		);
+			WHITE);
 	}
-	for (const auto& cerca : cercasVert)
+	for (const auto &cerca : cercasVert)
 	{
-		const Rectangle src{ 0,0,(float)cercaVertTex.width,(float)cercaVertTex.height };
+		const Rectangle src{0, 0, (float)cercaVertTex.width, (float)cercaVertTex.height};
 		DrawTexturePro(
 			cercaVertTex,
 			src,
 			cerca,
-			Vector2{ 0.0f, 0.0f },
+			Vector2{0.0f, 0.0f},
 			0.0f,
-			WHITE
-		);
+			WHITE);
 	}
 
 	if (mateDisponible)
 	{
-		const Rectangle src{ 0,0,(float)mateTex.width,(float)mateTex.height };
+		const Rectangle src{0, 0, (float)mateTex.width, (float)mateTex.height};
 		DrawTexturePro(
 			mateTex,
 			src,
 			mateRect,
-			Vector2{ 0.0f, 0.0f },
+			Vector2{0.0f, 0.0f},
 			0.0f,
-			WHITE
-		);
+			WHITE);
 	}
 
-	for (const auto& empanada : empanadas)
+	for (const auto &empanada : empanadas)
 	{
-		const Rectangle src{ 0,0,(float)empanadaTex.width,(float)empanadaTex.height };
+		const Rectangle src{0, 0, (float)empanadaTex.width, (float)empanadaTex.height};
 		DrawTexturePro(
 			empanadaTex,
 			src,
 			empanada.rect,
-			Vector2{ 0.0f, 0.0f },
+			Vector2{0.0f, 0.0f},
 			0.0f,
-			WHITE
-		);
+			WHITE);
 	}
 
-	for (auto& enemigo : enemigos)
+	for (auto &enemigo : enemigos)
 		enemigo.Draw();
 
-	for (auto& flecha : flechas)
+	for (auto &flecha : flechas)
 	{
-		Color color = flecha.activa ? WHITE : Color{ 200,200,200,200 };
-		const Rectangle src{ 0,0,(float)flechaTex.width,(float)flechaTex.height };
+		Color color = flecha.activa ? WHITE : Color{200, 200, 200, 200};
+		const Rectangle src{0, 0, (float)flechaTex.width, (float)flechaTex.height};
 		const float escala = 2.0f;
 		const Rectangle dst{
 			flecha.posicion.x,
 			flecha.posicion.y,
 			flechaTex.width * escala,
-			flechaTex.height * escala
-		};
-		Vector2 origen{ dst.width / 2.0f, dst.height / 2.0f };
+			flechaTex.height * escala};
+		Vector2 origen{dst.width / 2.0f, dst.height / 2.0f};
 		DrawTexturePro(flechaTex, src, dst, origen, flecha.rotacion, color);
 	}
 
@@ -724,13 +734,13 @@ void Partida::Draw()
 	if (mensajeOleadaTimer > 0.0f)
 	{
 		const int fontSize = 48;
-		const char* mensaje = TextFormat("Oleada %d", oleadaActual);
+		const char *mensaje = TextFormat("Oleada %d", oleadaActual);
 		const int ancho = MeasureText(mensaje, fontSize);
 		DrawText(mensaje,
-			static_cast<int>((GetScreenWidth() - ancho) / 2.0f),
-			static_cast<int>(GetScreenHeight() * 0.15f),
-			fontSize,
-			YELLOW);
+				 static_cast<int>((GetScreenWidth() - ancho) / 2.0f),
+				 static_cast<int>(GetScreenHeight() * 0.15f),
+				 fontSize,
+				 YELLOW);
 	}
 
 	hud.Draw();
@@ -740,15 +750,15 @@ void Partida::Draw()
 		const float iconScale = 1.5f;
 		const float iconW = mateTex.width * iconScale;
 		const float iconH = mateTex.height * iconScale;
-		const Rectangle src{ 0,0,(float)mateTex.width,(float)mateTex.height };
-		const Rectangle dst{ 20.0f, 80.0f, iconW, iconH };
-		DrawTexturePro(mateTex, src, dst, Vector2{ 0.0f,0.0f }, 0.0f, WHITE);
-		const char* txt = TextFormat("x2 velocidad: %.1fs", mateTimer);
+		const Rectangle src{0, 0, (float)mateTex.width, (float)mateTex.height};
+		const Rectangle dst{20.0f, 80.0f, iconW, iconH};
+		DrawTexturePro(mateTex, src, dst, Vector2{0.0f, 0.0f}, 0.0f, WHITE);
+		const char *txt = TextFormat("x2 velocidad: %.1fs", mateTimer);
 		DrawText(txt,
-			static_cast<int>(dst.x + iconW + 10.0f),
-			static_cast<int>(dst.y + iconH * 0.5f - 10.0f),
-			20,
-			YELLOW);
+				 static_cast<int>(dst.x + iconW + 10.0f),
+				 static_cast<int>(dst.y + iconH * 0.5f - 10.0f),
+				 20,
+				 YELLOW);
 	}
 
 	// Iconos de arma (esquina inferior izquierda)
@@ -758,36 +768,36 @@ void Partida::Draw()
 	const float margen = 16.0f;
 	const float baseY = GetScreenHeight() - iconSizeArco - margen;
 
-	const Rectangle srcArco{ 0,0,(float)iconoArco.width,(float)iconoArco.height };
-	const Rectangle dstArco{ margen + iconSizeArco * 0.5f, baseY + iconSizeArco * 0.5f, iconSizeArco, iconSizeArco };
-	const Rectangle srcMachete{ 0,0,(float)iconoMachete.width,(float)iconoMachete.height };
-	const Rectangle dstMachete{ margen * 2.0f + iconSizeArco + iconSizeMachete * 0.5f, baseY + iconSizeMachete * 0.5f, iconSizeMachete, iconSizeMachete };
+	const Rectangle srcArco{0, 0, (float)iconoArco.width, (float)iconoArco.height};
+	const Rectangle dstArco{margen + iconSizeArco * 0.5f, baseY + iconSizeArco * 0.5f, iconSizeArco, iconSizeArco};
+	const Rectangle srcMachete{0, 0, (float)iconoMachete.width, (float)iconoMachete.height};
+	const Rectangle dstMachete{margen * 2.0f + iconSizeArco + iconSizeMachete * 0.5f, baseY + iconSizeMachete * 0.5f, iconSizeMachete, iconSizeMachete};
 
-	Color colorArco = (armaActual == ArmaSeleccionada::ARCO) ? WHITE : Color{ 255,255,255,120 };
-	Color colorMachete = (armaActual == ArmaSeleccionada::MACHETE) ? WHITE : Color{ 255,255,255,120 };
+	Color colorArco = (armaActual == ArmaSeleccionada::ARCO) ? WHITE : Color{255, 255, 255, 120};
+	Color colorMachete = (armaActual == ArmaSeleccionada::MACHETE) ? WHITE : Color{255, 255, 255, 120};
 
-	DrawTexturePro(iconoArco, srcArco, dstArco, { iconSizeArco * 0.5f, iconSizeArco * 0.5f }, 0.0f, colorArco);
-	DrawTexturePro(iconoMachete, srcMachete, dstMachete, { iconSizeMachete * 0.5f, iconSizeMachete * 0.5f }, 0.0f, colorMachete);
+	DrawTexturePro(iconoArco, srcArco, dstArco, {iconSizeArco * 0.5f, iconSizeArco * 0.5f}, 0.0f, colorArco);
+	DrawTexturePro(iconoMachete, srcMachete, dstMachete, {iconSizeMachete * 0.5f, iconSizeMachete * 0.5f}, 0.0f, colorMachete);
 
 	// Contador de flechas disponibles (junto al icono del arco)
 	const int fontSize = 24;
 	std::string contador = "x" + std::to_string(flechasDisponibles);
 	int anchoTexto = MeasureText(contador.c_str(), fontSize);
 	DrawText(contador.c_str(),
-		static_cast<int>(dstArco.x + dstArco.width * 0.5f + 12.0f),
-		static_cast<int>(dstArco.y + dstArco.height * 0.5f - fontSize),
-		fontSize,
-		WHITE);
+			 static_cast<int>(dstArco.x + dstArco.width * 0.5f + 12.0f),
+			 static_cast<int>(dstArco.y + dstArco.height * 0.5f - fontSize),
+			 fontSize,
+			 WHITE);
 
 	if (enPausa)
 	{
-		const char* msg = "PAUSADO";
+		const char *msg = "PAUSADO";
 		const int fontSizePause = 48;
 		const int ancho = MeasureText(msg, fontSizePause);
 		DrawText(msg,
-			(GetScreenWidth() - ancho) / 2,
-			(int)(GetScreenHeight() * 0.45f),
-			fontSizePause,
-			YELLOW);
+				 (GetScreenWidth() - ancho) / 2,
+				 (int)(GetScreenHeight() * 0.45f),
+				 fontSizePause,
+				 YELLOW);
 	}
 }

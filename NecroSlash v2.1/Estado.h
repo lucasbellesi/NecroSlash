@@ -1,6 +1,7 @@
 #pragma once
 
-enum class Estado{
+enum class Estado
+{
 	MENU,
 	JUGAR,
 	CONFIGURACION,
@@ -8,4 +9,4 @@ enum class Estado{
 	SCOREBOARD,
 	REINICIAR,
 	SALIR
-	};
+};

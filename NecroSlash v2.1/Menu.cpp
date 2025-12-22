@@ -19,22 +19,21 @@ void Menu::Inicializar()
 	tamanoLetra = MeasureTextEx(GetFontDefault(), titulo.c_str(), tamFuenteTitulo, 2.0f);
 	posicionTitulo = {
 		0,
-		0
-	};
+		0};
 
-	botonJugar.boton = { 0, 0, botonJugar.getAnchoBoton(), botonJugar.getAltoBoton() };
+	botonJugar.boton = {0, 0, botonJugar.getAnchoBoton(), botonJugar.getAltoBoton()};
 	botonJugar.texto = "JUGAR";
 
-	botonConfig.boton = { 0, 0, botonConfig.getAnchoBoton(), botonConfig.getAltoBoton() };
+	botonConfig.boton = {0, 0, botonConfig.getAnchoBoton(), botonConfig.getAltoBoton()};
 	botonConfig.texto = "CONFIGURACION";
 
-	botonInfo.boton = { 0, 0, botonInfo.getAnchoBoton(), botonInfo.getAltoBoton() };
+	botonInfo.boton = {0, 0, botonInfo.getAnchoBoton(), botonInfo.getAltoBoton()};
 	botonInfo.texto = "INFO";
 
-	botonScore.boton = { 0, 0, botonScore.getAnchoBoton(), botonScore.getAltoBoton() };
+	botonScore.boton = {0, 0, botonScore.getAnchoBoton(), botonScore.getAltoBoton()};
 	botonScore.texto = "SCOREBOARD";
 
-	botonSalir.boton = { 0, 0, botonSalir.getAnchoBoton(), botonSalir.getAltoBoton() };
+	botonSalir.boton = {0, 0, botonSalir.getAnchoBoton(), botonSalir.getAltoBoton()};
 	botonSalir.texto = "SALIR";
 }
 
@@ -61,12 +60,11 @@ void Menu::Draw()
 {
 	DrawTexturePro(
 		Fondo,
-		Rectangle{ 0, 0, (float)Fondo.width, (float)Fondo.height },
-		Rectangle{ 0, 0, (float)GetScreenWidth(), (float)GetScreenHeight() },
-		Vector2{ 0, 0 },
+		Rectangle{0, 0, (float)Fondo.width, (float)Fondo.height},
+		Rectangle{0, 0, (float)GetScreenWidth(), (float)GetScreenHeight()},
+		Vector2{0, 0},
 		0.0f,
-		WHITE
-	);
+		WHITE);
 
 	posicionTitulo.x = (GetScreenWidth() * 0.5f) - (tamanoLetra.x * 0.5f);
 	posicionTitulo.y = (GetScreenHeight() * 0.22f) - (tamanoLetra.y * 0.5f);
@@ -98,15 +96,19 @@ void Menu::Draw()
 
 void Menu::Actualizar(Estado &estadoActual)
 {
-	if (botonJugar.fuePresionado()) estadoActual = Estado::REINICIAR;
-	if (botonConfig.fuePresionado()) estadoActual = Estado::CONFIGURACION;
-	if (botonInfo.fuePresionado()) estadoActual = Estado::INFO;
-	if (botonScore.fuePresionado()) estadoActual = Estado::SCOREBOARD;
-	if (botonSalir.fuePresionado()) estadoActual = Estado::SALIR;
+	if (botonJugar.fuePresionado())
+		estadoActual = Estado::REINICIAR;
+	if (botonConfig.fuePresionado())
+		estadoActual = Estado::CONFIGURACION;
+	if (botonInfo.fuePresionado())
+		estadoActual = Estado::INFO;
+	if (botonScore.fuePresionado())
+		estadoActual = Estado::SCOREBOARD;
+	if (botonSalir.fuePresionado())
+		estadoActual = Estado::SALIR;
 }
 
-
-Music& Menu::getMusicaMenu()
+Music &Menu::getMusicaMenu()
 {
 	return musicaMenu;
 }

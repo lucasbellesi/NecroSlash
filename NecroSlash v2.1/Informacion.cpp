@@ -3,11 +3,10 @@
 void Informacion::Inicializar()
 {
 	botonVolver.boton = {
-	(GetScreenWidth() - botonVolver.getAnchoBoton()) / 2.0f,
-	(GetScreenHeight() / 2.0f) + (botonVolver.getAltoBoton() * 3.5f + botonVolver.getEspaciado() * 3.5f),
-	botonVolver.getAnchoBoton(),
-	botonVolver.getAltoBoton()
-	};
+		(GetScreenWidth() - botonVolver.getAnchoBoton()) / 2.0f,
+		(GetScreenHeight() / 2.0f) + (botonVolver.getAltoBoton() * 3.5f + botonVolver.getEspaciado() * 3.5f),
+		botonVolver.getAnchoBoton(),
+		botonVolver.getAltoBoton()};
 	botonVolver.texto = "VOLVER";
 
 	texto[0] = "NecroSlash fue programado";
