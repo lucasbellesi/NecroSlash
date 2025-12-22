@@ -30,6 +30,7 @@ private:
 	Texture2D flechaTex;
 	Texture2D rocaTex;
 	Texture2D cercaTex;
+	Texture2D cercaVertTex;
 	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
 	Music musicaFondo;
 	bool recursosCargados = false;
@@ -37,14 +38,17 @@ private:
 	Jugador jugador;
 	HUD hud;
 	std::vector<Rectangle> rocas;
-	std::vector<Rectangle> cercas;
+	std::vector<Rectangle> cercasHoriz;
+	std::vector<Rectangle> cercasVert;
 	std::vector<Rectangle> colisionObstaculos;
 	float mapaMinX = 0.0f;
 	float mapaMaxX = 0.0f;
 	float mapaMinY = 0.0f;
 	float mapaMaxY = 0.0f;
-	float tamCercaX = 0.0f;
-	float tamCercaY = 0.0f;
+	float tamCercaHorX = 0.0f;
+	float tamCercaHorY = 0.0f;
+	float tamCercaVertX = 0.0f;
+	float tamCercaVertY = 0.0f;
 
 	int puntosActual;
 	bool jugadorMurio;
