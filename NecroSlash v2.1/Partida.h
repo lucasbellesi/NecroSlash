@@ -44,6 +44,9 @@ private:
 	std::vector<Rectangle> cercasVert;
 	std::vector<Rectangle> colisionObstaculos;
 	Rectangle mateRect{};
+	struct Empanada { Rectangle rect; };
+	std::vector<Empanada> empanadas;
+	Texture2D empanadaTex;
 	float mapaMinX = 0.0f;
 	float mapaMaxX = 0.0f;
 	float mapaMinY = 0.0f;

@@ -6,8 +6,8 @@ HUD::HUD(Jugador& jugadorRef)
 	: jugador(jugadorRef)
 {
 	puntos = 0;
-	vidaMaxima = 5;
-	vidaActual = static_cast<float>(jugador.getVida()) / static_cast<float>(vidaMaxima);
+	vidaMaxima = jugador.getMaxVida();
+	vidaActual = vidaMaxima > 0 ? static_cast<float>(jugador.getVida()) / static_cast<float>(vidaMaxima) : 0.0f;
 	barraAncho = 200.0f;
 	barraAlto = 20.0f;
 	bordeAncho = 3;

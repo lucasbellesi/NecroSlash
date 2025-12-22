@@ -8,6 +8,7 @@ class Jugador
 {
 private:
 	int vida;
+	int vidaMaxima = 5;
 	int puntos;
 	float velocidad;
 	Vector2 movimiento;
@@ -40,6 +41,7 @@ public:
 	void Actualizar(const std::vector<Rectangle>& rocas);
 
 	int getVida();
+	int getMaxVida() const { return vidaMaxima; }
 	void setPuntos(const int);
 	int getPuntos();
 	float getVelocidad() const { return velocidad; }
@@ -60,4 +62,5 @@ public:
 	bool EstaAtacando();
 	bool ConsumirAtaqueRecienIniciado();
 	void setAtaqueHabilitado(bool habilitar);
+	void Curar(int cantidad);
 };

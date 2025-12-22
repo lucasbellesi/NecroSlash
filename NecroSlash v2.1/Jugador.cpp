@@ -7,7 +7,8 @@ void Jugador::load(Texture2D sheetJug, Texture2D sheetArma)
 	this->Espada = sheetArma;
 	this->Carlos = sheetJug;
 
-	vida = 5;
+	vidaMaxima = 5;
+	vida = vidaMaxima;
 	puntos = 0;
 	alias = "";
 	velocidad = 240.0f; // pixeles por segundo
@@ -316,4 +317,11 @@ Rectangle Jugador::getHitbox()
 void Jugador::setAtaqueHabilitado(bool habilitar)
 {
 	ataqueHabilitado = habilitar;
+}
+
+void Jugador::Curar(int cantidad)
+{
+	vida += cantidad;
+	if (vida > vidaMaxima) vida = vidaMaxima;
+	if (vida < 0) vida = 0;
 }

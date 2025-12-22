@@ -23,6 +23,7 @@ void Partida::Inicializar()
 	cercaTex = LoadTexture("Resources/Texturas/Obstaculos/cerca-alambrada.png");
 	cercaVertTex = LoadTexture("Resources/Texturas/Obstaculos/cerca-alambrada-vertical.png");
 	mateTex = LoadTexture("Resources/Texturas/Objetos/mate.png");
+	empanadaTex = LoadTexture("Resources/Texturas/Objetos/empanada.png");
 
 	zombieMuerto = LoadSound("Resources/Audios/Zombie/Zombie_Muerto.wav");
 	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
@@ -35,7 +36,7 @@ void Partida::Inicializar()
 	const bool texturasOk =
 		fondo.id != 0 && Carlos.id != 0 && Zombie.id != 0 &&
 		Espada.id != 0 && iconoArco.id != 0 && iconoMachete.id != 0 &&
-		flechaTex.id != 0 && rocaTex.id != 0 && cercaTex.id != 0 && cercaVertTex.id != 0 && mateTex.id != 0;
+		flechaTex.id != 0 && rocaTex.id != 0 && cercaTex.id != 0 && cercaVertTex.id != 0 && mateTex.id != 0 && empanadaTex.id != 0;
 	const bool sonidosOk =
 		zombieMuerto.frameCount > 0 && sonidoEspada.frameCount > 0 &&
 		sonidoDanoJugador.frameCount > 0 && sonidoMuerteJugador.frameCount > 0 &&
@@ -56,6 +57,7 @@ void Partida::Inicializar()
 	recursosCargados = true;
 	
 	enemigos.clear();
+	empanadas.clear();
 	
 	jugador.load(Carlos, Espada);
 	velocidadJugadorBase = jugador.getVelocidad();
@@ -134,6 +136,7 @@ void Partida::DescargarRecursos()
 	if (cercaTex.id) UnloadTexture(cercaTex);
 	if (cercaVertTex.id) UnloadTexture(cercaVertTex);
 	if (mateTex.id) UnloadTexture(mateTex);
+	if (empanadaTex.id) UnloadTexture(empanadaTex);
 
 	recursosCargados = false;
 }
@@ -453,6 +456,18 @@ void Partida::Actualizar(Estado &estadoVolver)
 	if (mateDisponible && CheckCollisionRecs(hitboxJugador, mateRect))
 		AplicarMate();
 
+	for (size_t i = 0; i < empanadas.size(); )
+	{
+		if (CheckCollisionRecs(hitboxJugador, empanadas[i].rect))
+		{
+			const int curacion = static_cast<int>(ceilf(jugador.getMaxVida() * 0.2f));
+			jugador.Curar(curacion);
+			empanadas.erase(empanadas.begin() + static_cast<long long>(i));
+			continue;
+		}
+		++i;
+	}
+
 	for (size_t i = 0; i < flechas.size(); )
 	{
 		if (!flechas[i].activa && flechasDisponibles < flechasMaximas &&
@@ -560,6 +575,15 @@ void Partida::Actualizar(Estado &estadoVolver)
 	{
 		if (!enemigos[i].EstaVivo())
 		{
+			// Drop de empanada 10%
+			if (GetRandomValue(1, 100) <= 10 && empanadaTex.id != 0)
+			{
+				const Vector2 pos = enemigos[i].posicion;
+				empanadas.push_back(Empanada{
+					Rectangle{ pos.x, pos.y, static_cast<float>(empanadaTex.width), static_cast<float>(empanadaTex.height) }
+				});
+			}
+
 			enemigos.erase(enemigos.begin() + static_cast<long long>(i));
 			PlaySound(zombieMuerto);
 
@@ -652,6 +676,19 @@ void Partida::Draw()
 			mateTex,
 			src,
 			mateRect,
+			Vector2{ 0.0f, 0.0f },
+			0.0f,
+			WHITE
+		);
+	}
+
+	for (const auto& empanada : empanadas)
+	{
+		const Rectangle src{ 0,0,(float)empanadaTex.width,(float)empanadaTex.height };
+		DrawTexturePro(
+			empanadaTex,
+			src,
+			empanada.rect,
 			Vector2{ 0.0f, 0.0f },
 			0.0f,
 			WHITE
