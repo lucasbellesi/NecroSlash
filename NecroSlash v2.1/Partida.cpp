@@ -225,7 +225,13 @@ void Partida::Actualizar(Estado &estadoVolver)
 	const float dt = GetFrameTime();
 
 	if (IsKeyPressed(KEY_P))
+	{
 		enPausa = !enPausa;
+		if (enPausa)
+			PauseMusicStream(musicaFondo);
+		else
+			ResumeMusicStream(musicaFondo);
+	}
 
 	UpdateMusicStream(musicaFondo);
 
