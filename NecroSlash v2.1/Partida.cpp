@@ -202,6 +202,7 @@ void Partida::RefrescarColisionObstaculos()
 
 void Partida::SpawnearMate()
 {
+	if (mateDisponible || mateActivo) return;
 	const float posX = (mapaMinX + mapaMaxX) * 0.5f - mateTex.width * 0.5f;
 	const float posY = (mapaMinY + mapaMaxY) * 0.5f - mateTex.height * 0.5f;
 	mateRect = { posX, posY, static_cast<float>(mateTex.width), static_cast<float>(mateTex.height) };
@@ -475,7 +476,6 @@ void Partida::Actualizar(Estado &estadoVolver)
 		timerEntreOleadas -= dt;
 		if (timerEntreOleadas <= 0.0f)
 		{
-			mateDisponible = false;
 			IniciarNuevaOleada();
 		}
 	}
