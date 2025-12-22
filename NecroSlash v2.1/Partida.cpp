@@ -156,7 +156,7 @@ void Partida::GenerarCercas()
 	tamCercaHorY = static_cast<float>(cercaTex.height);
 	tamCercaVertX = static_cast<float>(cercaVertTex.width);
 	tamCercaVertY = static_cast<float>(cercaVertTex.height);
-	const int tiles = 64;
+	const int tiles = 40;
 	const float totalAncho = tamCercaHorX * tiles;
 	const float totalAlto = tamCercaVertY * tiles;
 	const Rectangle recJug = jugador.getFrameRecJug();
