@@ -42,6 +42,8 @@ public:
 	int getVida();
 	void setPuntos(const int);
 	int getPuntos();
+	float getVelocidad() const { return velocidad; }
+	void setVelocidad(float nuevaVelocidad) { velocidad = nuevaVelocidad; }
 	void setAlias(const std::string);
 	std::string getAlias();
 	Vector2 getDireccionAtaque();

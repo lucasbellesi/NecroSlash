@@ -31,6 +31,7 @@ private:
 	Texture2D rocaTex;
 	Texture2D cercaTex;
 	Texture2D cercaVertTex;
+	Texture2D mateTex;
 	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
 	Music musicaFondo;
 	bool recursosCargados = false;
@@ -41,6 +42,7 @@ private:
 	std::vector<Rectangle> cercasHoriz;
 	std::vector<Rectangle> cercasVert;
 	std::vector<Rectangle> colisionObstaculos;
+	Rectangle mateRect{};
 	float mapaMinX = 0.0f;
 	float mapaMaxX = 0.0f;
 	float mapaMinY = 0.0f;
@@ -49,6 +51,7 @@ private:
 	float tamCercaHorY = 0.0f;
 	float tamCercaVertX = 0.0f;
 	float tamCercaVertY = 0.0f;
+	float velocidadJugadorBase = 0.0f;
 
 	int puntosActual;
 	bool jugadorMurio;
@@ -57,6 +60,9 @@ private:
 
 	ArmaSeleccionada armaActual;
 	bool enPausa = false;
+	bool mateDisponible = false;
+	bool mateActivo = false;
+	float mateTimer = 0.0f;
 
 	int oleadaActual;
 	int enemigosPorOleada;
@@ -90,6 +96,9 @@ private:
 	void GenerarCercas();
 	void RefrescarColisionObstaculos();
 	bool ColisionaConObstaculos(const Rectangle& rect) const;
+	void SpawnearMate();
+	void AplicarMate();
+	void ActualizarBuffMate(float dt);
 
 public:
 	int getPuntajeFinal() const { return puntajeFinal; }

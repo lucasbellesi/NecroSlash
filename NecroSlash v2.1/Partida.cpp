@@ -22,6 +22,7 @@ void Partida::Inicializar()
 	rocaTex = LoadTexture("Resources/Texturas/Obstaculos/roca.png");
 	cercaTex = LoadTexture("Resources/Texturas/Obstaculos/cerca-alambrada.png");
 	cercaVertTex = LoadTexture("Resources/Texturas/Obstaculos/cerca-alambrada-vertical.png");
+	mateTex = LoadTexture("Resources/Texturas/Objetos/mate.png");
 
 	zombieMuerto = LoadSound("Resources/Audios/Zombie/Zombie_Muerto.wav");
 	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
@@ -33,7 +34,7 @@ void Partida::Inicializar()
 	const bool texturasOk =
 		fondo.id != 0 && Carlos.id != 0 && Zombie.id != 0 &&
 		Espada.id != 0 && iconoArco.id != 0 && iconoMachete.id != 0 &&
-		flechaTex.id != 0 && rocaTex.id != 0 && cercaTex.id != 0 && cercaVertTex.id != 0;
+		flechaTex.id != 0 && rocaTex.id != 0 && cercaTex.id != 0 && cercaVertTex.id != 0 && mateTex.id != 0;
 	const bool sonidosOk =
 		zombieMuerto.frameCount > 0 && sonidoEspada.frameCount > 0 &&
 		sonidoDanoJugador.frameCount > 0 && sonidoMuerteJugador.frameCount > 0;
@@ -55,6 +56,7 @@ void Partida::Inicializar()
 	enemigos.clear();
 	
 	jugador.load(Carlos, Espada);
+	velocidadJugadorBase = jugador.getVelocidad();
 
 	camara.target = jugador.posicion;     // A dónde mira
 	camara.offset = { GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f };  // Centro de pantalla
@@ -88,6 +90,9 @@ void Partida::Inicializar()
 	GenerarRocas();
 	GenerarCercas();
 	RefrescarColisionObstaculos();
+	mateDisponible = false;
+	mateActivo = false;
+	mateTimer = 0.0f;
 
 	IniciarNuevaOleada();
 }
@@ -125,6 +130,7 @@ void Partida::DescargarRecursos()
 	if (rocaTex.id) UnloadTexture(rocaTex);
 	if (cercaTex.id) UnloadTexture(cercaTex);
 	if (cercaVertTex.id) UnloadTexture(cercaVertTex);
+	if (mateTex.id) UnloadTexture(mateTex);
 
 	recursosCargados = false;
 }
@@ -189,6 +195,34 @@ void Partida::RefrescarColisionObstaculos()
 	colisionObstaculos.insert(colisionObstaculos.end(), rocas.begin(), rocas.end());
 	colisionObstaculos.insert(colisionObstaculos.end(), cercasHoriz.begin(), cercasHoriz.end());
 	colisionObstaculos.insert(colisionObstaculos.end(), cercasVert.begin(), cercasVert.end());
+}
+
+void Partida::SpawnearMate()
+{
+	const float posX = (mapaMinX + mapaMaxX) * 0.5f - mateTex.width * 0.5f;
+	const float posY = (mapaMinY + mapaMaxY) * 0.5f - mateTex.height * 0.5f;
+	mateRect = { posX, posY, static_cast<float>(mateTex.width), static_cast<float>(mateTex.height) };
+	mateDisponible = true;
+}
+
+void Partida::AplicarMate()
+{
+	mateDisponible = false;
+	mateActivo = true;
+	mateTimer = 30.0f;
+	jugador.setVelocidad(velocidadJugadorBase * 2.0f);
+}
+
+void Partida::ActualizarBuffMate(float dt)
+{
+	if (!mateActivo) return;
+	mateTimer -= dt;
+	if (mateTimer <= 0.0f)
+	{
+		mateTimer = 0.0f;
+		mateActivo = false;
+		jugador.setVelocidad(velocidadJugadorBase);
+	}
 }
 
 bool Partida::ColisionaConObstaculos(const Rectangle& rect) const
@@ -410,6 +444,9 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	// Recoger flechas en el piso
 	Rectangle hitboxJugador = jugador.getHitbox();
+	if (mateDisponible && CheckCollisionRecs(hitboxJugador, mateRect))
+		AplicarMate();
+
 	for (size_t i = 0; i < flechas.size(); )
 	{
 		if (!flechas[i].activa && flechasDisponibles < flechasMaximas &&
@@ -433,9 +470,12 @@ void Partida::Actualizar(Estado &estadoVolver)
 		timerEntreOleadas -= dt;
 		if (timerEntreOleadas <= 0.0f)
 		{
+			mateDisponible = false;
 			IniciarNuevaOleada();
 		}
 	}
+
+	ActualizarBuffMate(dt);
 
 	if (jugador.EstaAtacando())
 	{
@@ -528,6 +568,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 	{
 		esperandoSiguienteOleada = true;
 		timerEntreOleadas = tiempoEntreOleadas;
+		SpawnearMate();
 	}
 
 	if (jugador.getVida() <= 0)
@@ -599,6 +640,19 @@ void Partida::Draw()
 		);
 	}
 
+	if (mateDisponible)
+	{
+		const Rectangle src{ 0,0,(float)mateTex.width,(float)mateTex.height };
+		DrawTexturePro(
+			mateTex,
+			src,
+			mateRect,
+			Vector2{ 0.0f, 0.0f },
+			0.0f,
+			WHITE
+		);
+	}
+
 	for (auto& enemigo : enemigos)
 		enemigo.Draw();
 
@@ -634,6 +688,22 @@ void Partida::Draw()
 	}
 
 	hud.Draw();
+
+	if (mateActivo)
+	{
+		const float iconScale = 1.5f;
+		const float iconW = mateTex.width * iconScale;
+		const float iconH = mateTex.height * iconScale;
+		const Rectangle src{ 0,0,(float)mateTex.width,(float)mateTex.height };
+		const Rectangle dst{ 20.0f, 80.0f, iconW, iconH };
+		DrawTexturePro(mateTex, src, dst, Vector2{ 0.0f,0.0f }, 0.0f, WHITE);
+		const char* txt = TextFormat("x2 velocidad: %.1fs", mateTimer);
+		DrawText(txt,
+			static_cast<int>(dst.x + iconW + 10.0f),
+			static_cast<int>(dst.y + iconH * 0.5f - 10.0f),
+			20,
+			YELLOW);
+	}
 
 	// Iconos de arma (esquina inferior izquierda)
 	const float iconScale = 2.0f;
