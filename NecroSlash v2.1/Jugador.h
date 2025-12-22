@@ -25,6 +25,7 @@ private:
 	bool ataqueRecienIniciado = false;
 	float timerVisualAtaque;
 	Vector2 direccionAtaque;
+	Vector2 ultimaDireccionAtaque;
 	Texture2D Espada;
 	bool ataqueHabilitado = true;
 

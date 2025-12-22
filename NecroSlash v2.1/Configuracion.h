@@ -32,6 +32,9 @@ private:
 	Rectangle botonToggle;
 	Color colorBordeBoton;
 	Color colorBotonSeleccionado;
+	int anchoVentanaPrevio = 0;
+	int altoVentanaPrevio = 0;
+	bool tieneVentanaPrevia = false;
 
 	Boton botonVolver;
 
