@@ -30,6 +30,7 @@ void Partida::Inicializar()
 	sonidoDanoJugador = LoadSound("Resources/Audios/Personajes/auch.wav");
 	sonidoMuerteJugador = LoadSound("Resources/Audios/Personajes/aaaaih.wav");
 	sonidoMate = LoadSound("Resources/Audios/Objetos/sonido-mate.wav");
+	sonidoEmpanada = LoadSound("Resources/Audios/Objetos/sonido-comer.wav");
 	musicaFondo = LoadMusicStream("Resources/Audios/Fondos/ambience-loop.wav");
 	musicaFondo.looping = true;
 
@@ -40,7 +41,7 @@ void Partida::Inicializar()
 	const bool sonidosOk =
 		zombieMuerto.frameCount > 0 && sonidoEspada.frameCount > 0 &&
 		sonidoDanoJugador.frameCount > 0 && sonidoMuerteJugador.frameCount > 0 &&
-		sonidoMate.frameCount > 0;
+		sonidoMate.frameCount > 0 && sonidoEmpanada.frameCount > 0;
 	const bool musicaOk = musicaFondo.ctxData != nullptr;
 
 	if (!texturasOk || !sonidosOk || !musicaOk)
@@ -123,6 +124,7 @@ void Partida::DescargarRecursos()
 		if (sonidoDanoJugador.frameCount > 0) UnloadSound(sonidoDanoJugador);
 		if (sonidoMuerteJugador.frameCount > 0) UnloadSound(sonidoMuerteJugador);
 		if (sonidoMate.frameCount > 0) UnloadSound(sonidoMate);
+		if (sonidoEmpanada.frameCount > 0) UnloadSound(sonidoEmpanada);
 	}
 
 	if (fondo.id) UnloadTexture(fondo);
@@ -462,6 +464,8 @@ void Partida::Actualizar(Estado &estadoVolver)
 		{
 			const int curacion = static_cast<int>(ceilf(jugador.getMaxVida() * 0.2f));
 			jugador.Curar(curacion);
+			if (IsAudioDeviceReady() && sonidoEmpanada.frameCount > 0)
+				PlaySound(sonidoEmpanada);
 			empanadas.erase(empanadas.begin() + static_cast<long long>(i));
 			continue;
 		}

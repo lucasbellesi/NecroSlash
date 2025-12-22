@@ -32,8 +32,10 @@ private:
 	Texture2D cercaTex;
 	Texture2D cercaVertTex;
 	Texture2D mateTex;
+	Texture2D empanadaTex;
 	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
 	Sound sonidoMate;
+	Sound sonidoEmpanada;
 	Music musicaFondo;
 	bool recursosCargados = false;
 	Camera2D camara;
@@ -46,7 +48,6 @@ private:
 	Rectangle mateRect{};
 	struct Empanada { Rectangle rect; };
 	std::vector<Empanada> empanadas;
-	Texture2D empanadaTex;
 	float mapaMinX = 0.0f;
 	float mapaMaxX = 0.0f;
 	float mapaMinY = 0.0f;
