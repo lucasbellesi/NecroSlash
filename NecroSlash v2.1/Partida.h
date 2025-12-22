@@ -25,6 +25,13 @@ public:
 private:
 	enum class ArmaSeleccionada { MACHETE, ARCO };
 
+	struct BalanceConfig {
+		int probEmpanada = 20;
+		float curacionEmpanadaPct = 0.20f;
+		float mateDuracionSeg = 30.0f;
+		float mateVelocidadMultiplicador = 2.0f;
+	};
+
 	Texture2D fondo, Carlos, Zombie, Espada;
 	Texture2D iconoArco, iconoMachete;
 	Texture2D flechaTex;
@@ -57,6 +64,7 @@ private:
 	float tamCercaVertX = 0.0f;
 	float tamCercaVertY = 0.0f;
 	float velocidadJugadorBase = 0.0f;
+	BalanceConfig config;
 
 	int puntosActual;
 	bool jugadorMurio;

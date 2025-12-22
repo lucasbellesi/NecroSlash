@@ -218,8 +218,8 @@ void Partida::AplicarMate()
 {
 	mateDisponible = false;
 	mateActivo = true;
-	mateTimer = 30.0f;
-	jugador.setVelocidad(velocidadJugadorBase * 2.0f);
+	mateTimer = config.mateDuracionSeg;
+	jugador.setVelocidad(velocidadJugadorBase * config.mateVelocidadMultiplicador);
 	if (IsAudioDeviceReady() && sonidoMate.frameCount > 0)
 		PlaySound(sonidoMate);
 }
@@ -462,7 +462,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 	{
 		if (CheckCollisionRecs(hitboxJugador, empanadas[i].rect))
 		{
-			const int curacion = static_cast<int>(ceilf(jugador.getMaxVida() * 0.2f));
+			const int curacion = static_cast<int>(ceilf(jugador.getMaxVida() * config.curacionEmpanadaPct));
 			jugador.Curar(curacion);
 			if (IsAudioDeviceReady() && sonidoEmpanada.frameCount > 0)
 				PlaySound(sonidoEmpanada);
@@ -579,8 +579,8 @@ void Partida::Actualizar(Estado &estadoVolver)
 	{
 		if (!enemigos[i].EstaVivo())
 		{
-			// Drop de empanada 20%
-			if (GetRandomValue(1, 100) <= 20 && empanadaTex.id != 0)
+		// Drop de empanada segun configuracion
+		if (GetRandomValue(1, 100) <= config.probEmpanada && empanadaTex.id != 0)
 			{
 				const Vector2 pos = enemigos[i].posicion;
 				empanadas.push_back(Empanada{
