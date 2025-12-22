@@ -1,5 +1,6 @@
 ﻿#include "Partida.h"
 #include <cmath>
+#include <algorithm>
 
 Partida::Partida()
 	: jugador(), hud(jugador)
@@ -19,6 +20,7 @@ void Partida::Inicializar()
 	iconoMachete = LoadTexture("Resources/Texturas/Armas/icono-machete.png");
 	flechaTex = LoadTexture("Resources/Texturas/Armas/daga-arrojadiza.png");
 	rocaTex = LoadTexture("Resources/Texturas/Obstaculos/roca.png");
+	cercaTex = LoadTexture("Resources/Texturas/Obstaculos/cerca-alambrada.png");
 
 	zombieMuerto = LoadSound("Resources/Audios/Zombie/Zombie_Muerto.wav");
 	sonidoEspada = LoadSound("Resources/Audios/Armas/Sonido_faka.wav");
@@ -30,7 +32,7 @@ void Partida::Inicializar()
 	const bool texturasOk =
 		fondo.id != 0 && Carlos.id != 0 && Zombie.id != 0 &&
 		Espada.id != 0 && iconoArco.id != 0 && iconoMachete.id != 0 &&
-		flechaTex.id != 0 && rocaTex.id != 0;
+		flechaTex.id != 0 && rocaTex.id != 0 && cercaTex.id != 0;
 	const bool sonidosOk =
 		zombieMuerto.frameCount > 0 && sonidoEspada.frameCount > 0 &&
 		sonidoDanoJugador.frameCount > 0 && sonidoMuerteJugador.frameCount > 0;
@@ -83,6 +85,8 @@ void Partida::Inicializar()
 	enPausa = false;
 	rocas.clear();
 	GenerarRocas();
+	GenerarCercas();
+	RefrescarColisionObstaculos();
 
 	IniciarNuevaOleada();
 }
@@ -118,6 +122,7 @@ void Partida::DescargarRecursos()
 	if (iconoMachete.id) UnloadTexture(iconoMachete);
 	if (flechaTex.id) UnloadTexture(flechaTex);
 	if (rocaTex.id) UnloadTexture(rocaTex);
+	if (cercaTex.id) UnloadTexture(cercaTex);
 
 	recursosCargados = false;
 }
@@ -143,9 +148,46 @@ void Partida::GenerarRocas()
 	}
 }
 
-bool Partida::ColisionaConRocas(const Rectangle& rect) const
+void Partida::GenerarCercas()
 {
-	for (const auto& roca : rocas)
+	tamCercaX = static_cast<float>(cercaTex.width);
+	tamCercaY = static_cast<float>(cercaTex.height);
+	const int tiles = 64;
+	const float totalAncho = tamCercaX * tiles;
+	const float totalAlto = tamCercaY * tiles;
+	const Rectangle recJug = jugador.getFrameRecJug();
+	const float centroX = jugador.posicion.x + recJug.width / 2.0f;
+	const float centroY = jugador.posicion.y + recJug.height / 2.0f;
+	mapaMinX = centroX - totalAncho / 2.0f;
+	mapaMaxX = centroX + totalAncho / 2.0f;
+	mapaMinY = centroY - totalAlto / 2.0f;
+	mapaMaxY = centroY + totalAlto / 2.0f;
+
+	cercas.clear();
+	for (int i = 0; i < tiles; ++i)
+	{
+		// Superior
+		cercas.push_back(Rectangle{ mapaMinX + i * tamCercaX, mapaMinY, tamCercaX, tamCercaY });
+		// Inferior
+		cercas.push_back(Rectangle{ mapaMinX + i * tamCercaX, mapaMaxY - tamCercaY, tamCercaX, tamCercaY });
+		// Izquierda
+		cercas.push_back(Rectangle{ mapaMinX, mapaMinY + i * tamCercaY, tamCercaX, tamCercaY });
+		// Derecha
+		cercas.push_back(Rectangle{ mapaMaxX - tamCercaX, mapaMinY + i * tamCercaY, tamCercaX, tamCercaY });
+	}
+}
+
+void Partida::RefrescarColisionObstaculos()
+{
+	colisionObstaculos.clear();
+	colisionObstaculos.reserve(rocas.size() + cercas.size());
+	colisionObstaculos.insert(colisionObstaculos.end(), rocas.begin(), rocas.end());
+	colisionObstaculos.insert(colisionObstaculos.end(), cercas.begin(), cercas.end());
+}
+
+bool Partida::ColisionaConObstaculos(const Rectangle& rect) const
+{
+	for (const auto& roca : colisionObstaculos)
 	{
 		if (CheckCollisionRecs(rect, roca))
 			return true;
@@ -177,7 +219,11 @@ void Partida::SpawnearEnemigo()
 			128.0f - 83.0f,
 			128.0f - 50.0f
 		};
-		if (!ColisionaConRocas(hb))
+		// Evitar spawn fuera de los limites; se recorta a un margen dentro de la cerca
+		spawnPos.x = std::max(mapaMinX + tamCercaX, std::min(spawnPos.x, mapaMaxX - tamCercaX * 2.0f));
+		spawnPos.y = std::max(mapaMinY + tamCercaY, std::min(spawnPos.y, mapaMaxY - tamCercaY * 2.0f));
+
+		if (!ColisionaConObstaculos(hb))
 		{
 			colocado = true;
 			break;
@@ -193,6 +239,8 @@ void Partida::SpawnearEnemigo()
 			jugador.posicion.x + cosf(angulo) * radio,
 			jugador.posicion.y + sinf(angulo) * radio
 		};
+		spawnPos.x = std::max(mapaMinX + tamCercaX, std::min(spawnPos.x, mapaMaxX - tamCercaX * 2.0f));
+		spawnPos.y = std::max(mapaMinY + tamCercaY, std::min(spawnPos.y, mapaMaxY - tamCercaY * 2.0f));
 	}
 
 	enemigos.push_back(Enemigo(spawnPos, Zombie));
@@ -273,7 +321,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	camara.target = centroJugador;
 
-	jugador.Actualizar(rocas);
+	jugador.Actualizar(colisionObstaculos);
 	if (jugador.ConsumirAtaqueRecienIniciado())
 		PlaySound(sonidoEspada);
 	hud.Actualizar();
@@ -321,12 +369,12 @@ void Partida::Actualizar(Estado &estadoVolver)
 		flecha.posicion.y += flecha.direccion.y * avance;
 		flecha.distanciaRecorrida += avance;
 
-		for (const auto& roca : rocas)
+	for (const auto& roca : colisionObstaculos)
+	{
+		if (CheckCollisionPointRec(flecha.posicion, roca))
 		{
-			if (CheckCollisionPointRec(flecha.posicion, roca))
-			{
-				flecha.activa = false;
-				break;
+			flecha.activa = false;
+			break;
 			}
 		}
 
@@ -408,7 +456,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 					const float dot = Vector2DotProduct(vectorAlEnemigoNorm, dirAtaque);
 
 					bool bloqueado = false;
-					for (const auto& roca : rocas)
+					for (const auto& roca : colisionObstaculos)
 					{
 						const Vector2 tl{ roca.x, roca.y };
 						const Vector2 tr{ roca.x + roca.width, roca.y };
@@ -434,7 +482,7 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 	for (auto& enemigo : enemigos)
 	{
-		enemigo.Actualizar(jugador.posicion, dt, rocas);
+		enemigo.Actualizar(jugador.posicion, dt, colisionObstaculos);
 
 		Rectangle hitboxEnemigo = enemigo.getHitbox();
 
@@ -510,6 +558,19 @@ void Partida::Draw()
 			rocaTex,
 			src,
 			Rectangle{ roca.x, roca.y, roca.width, roca.height },
+			Vector2{ 0.0f, 0.0f },
+			0.0f,
+			WHITE
+		);
+	}
+
+	for (const auto& cerca : cercas)
+	{
+		const Rectangle src{ 0,0,(float)cercaTex.width,(float)cercaTex.height };
+		DrawTexturePro(
+			cercaTex,
+			src,
+			cerca,
 			Vector2{ 0.0f, 0.0f },
 			0.0f,
 			WHITE

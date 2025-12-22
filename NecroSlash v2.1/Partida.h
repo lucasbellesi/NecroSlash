@@ -29,6 +29,7 @@ private:
 	Texture2D iconoArco, iconoMachete;
 	Texture2D flechaTex;
 	Texture2D rocaTex;
+	Texture2D cercaTex;
 	Sound zombieMuerto, sonidoEspada, sonidoDanoJugador, sonidoMuerteJugador;
 	Music musicaFondo;
 	bool recursosCargados = false;
@@ -36,6 +37,14 @@ private:
 	Jugador jugador;
 	HUD hud;
 	std::vector<Rectangle> rocas;
+	std::vector<Rectangle> cercas;
+	std::vector<Rectangle> colisionObstaculos;
+	float mapaMinX = 0.0f;
+	float mapaMaxX = 0.0f;
+	float mapaMinY = 0.0f;
+	float mapaMaxY = 0.0f;
+	float tamCercaX = 0.0f;
+	float tamCercaY = 0.0f;
 
 	int puntosActual;
 	bool jugadorMurio;
@@ -74,7 +83,9 @@ private:
 
 	void DispararFlecha(const Vector2& origen, const Vector2& direccion);
 	void GenerarRocas();
-	bool ColisionaConRocas(const Rectangle& rect) const;
+	void GenerarCercas();
+	void RefrescarColisionObstaculos();
+	bool ColisionaConObstaculos(const Rectangle& rect) const;
 
 public:
 	int getPuntajeFinal() const { return puntajeFinal; }
