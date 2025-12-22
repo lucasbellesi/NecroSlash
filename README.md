@@ -26,7 +26,7 @@ Juego rogue-lite top-down realizado como Trabajo Practico Integrador de Programa
 ## Ejecutar la build incluida
 
 1) Ubicacion: `src/x64/Debug/NecroSlash.exe`.
-2) Verifica que junto al exe esten las dll (`raylib.dll`, `glfw3.dll`) y la carpeta `Resources` con subcarpetas `Texturas` y `Audios` (ya provistas en esa ruta).
+2) Verifica que junto al exe esten las dll (`raylib.dll`, `glfw3.dll`) y la carpeta `Resources` con subcarpetas `Texturas` y `Audios` (se copian desde `src/Resources` al compilar).
 3) Ejecuta el exe; se abre en 1680x820. El boton de Configuracion permite alternar pantalla completa y ajustar volumen.
 
 ## Compilar desde el codigo fuente
@@ -34,7 +34,7 @@ Juego rogue-lite top-down realizado como Trabajo Practico Integrador de Programa
 1) Requisitos: Visual Studio 2022 (toolset v143), Windows 10+, y libreria raylib disponible en tu entorno (se usa la version con dll incluida en `x64/Debug`).
 2) Abre la solucion `src/NecroSlash.sln`.
 3) Selecciona plataforma `x64` y modo `Debug` o `Release`.
-4) Asegura que el ejecutable resultante tenga a su lado `raylib.dll`, `glfw3.dll` y la carpeta `Resources` (copiala desde `x64/Debug/Resources` si compilas a otra carpeta).
+4) Asegura que el ejecutable resultante tenga a su lado `raylib.dll`, `glfw3.dll` y la carpeta `Resources` (se copian automaticamente desde `src/Resources`; si compilas a otra carpeta, copiala desde ahi).
 5) Compila y ejecuta desde Visual Studio o lanzando el exe generado.
 
 ## Estructura relevante
