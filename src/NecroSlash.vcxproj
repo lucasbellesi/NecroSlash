@@ -82,7 +82,15 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <PostBuildEvent>
-      <Command>if exist "$(ProjectDir)Resources" ( robocopy "$(ProjectDir)Resources" "$(OutDir)Resources" /E /XO /NFL /NDL /NJH /NJS /NP &gt;nul &amp; if %ERRORLEVEL% LSS 8 exit /b 0 else exit /b %ERRORLEVEL% ) else (exit /b 0)</Command>
+      <Command>if exist "$(ProjectDir)Resources" (
+  robocopy "$(ProjectDir)Resources" "$(OutDir)Resources" /E /XO /NFL /NDL /NJH /NJS /NP &gt;nul
+  if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
+)
+if exist "$(ProjectDir)RuntimeDLLs" (
+  robocopy "$(ProjectDir)RuntimeDLLs" "$(OutDir)" *.dll /XO /NFL /NDL /NJH /NJS /NP &gt;nul
+  if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
+)
+exit /b 0</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -101,7 +109,15 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <PostBuildEvent>
-      <Command>if exist "$(ProjectDir)Resources" ( robocopy "$(ProjectDir)Resources" "$(OutDir)Resources" /E /XO /NFL /NDL /NJH /NJS /NP &gt;nul &amp; if %ERRORLEVEL% LSS 8 exit /b 0 else exit /b %ERRORLEVEL% ) else (exit /b 0)</Command>
+      <Command>if exist "$(ProjectDir)Resources" (
+  robocopy "$(ProjectDir)Resources" "$(OutDir)Resources" /E /XO /NFL /NDL /NJH /NJS /NP &gt;nul
+  if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
+)
+if exist "$(ProjectDir)RuntimeDLLs" (
+  robocopy "$(ProjectDir)RuntimeDLLs" "$(OutDir)" *.dll /XO /NFL /NDL /NJH /NJS /NP &gt;nul
+  if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
+)
+exit /b 0</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -116,7 +132,15 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <PostBuildEvent>
-      <Command>if exist "$(ProjectDir)Resources" ( robocopy "$(ProjectDir)Resources" "$(OutDir)Resources" /E /XO /NFL /NDL /NJH /NJS /NP &gt;nul &amp; if %ERRORLEVEL% LSS 8 exit /b 0 else exit /b %ERRORLEVEL% ) else (exit /b 0)</Command>
+      <Command>if exist "$(ProjectDir)Resources" (
+  robocopy "$(ProjectDir)Resources" "$(OutDir)Resources" /E /XO /NFL /NDL /NJH /NJS /NP &gt;nul
+  if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
+)
+if exist "$(ProjectDir)RuntimeDLLs" (
+  robocopy "$(ProjectDir)RuntimeDLLs" "$(OutDir)" *.dll /XO /NFL /NDL /NJH /NJS /NP &gt;nul
+  if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
+)
+exit /b 0</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -135,7 +159,15 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <PostBuildEvent>
-      <Command>if exist "$(ProjectDir)Resources" ( robocopy "$(ProjectDir)Resources" "$(OutDir)Resources" /E /XO /NFL /NDL /NJH /NJS /NP &gt;nul &amp; if %ERRORLEVEL% LSS 8 exit /b 0 else exit /b %ERRORLEVEL% ) else (exit /b 0)</Command>
+      <Command>if exist "$(ProjectDir)Resources" (
+  robocopy "$(ProjectDir)Resources" "$(OutDir)Resources" /E /XO /NFL /NDL /NJH /NJS /NP &gt;nul
+  if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
+)
+if exist "$(ProjectDir)RuntimeDLLs" (
+  robocopy "$(ProjectDir)RuntimeDLLs" "$(OutDir)" *.dll /XO /NFL /NDL /NJH /NJS /NP &gt;nul
+  if %ERRORLEVEL% GEQ 8 exit /b %ERRORLEVEL%
+)
+exit /b 0</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
