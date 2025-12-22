@@ -579,8 +579,8 @@ void Partida::Actualizar(Estado &estadoVolver)
 	{
 		if (!enemigos[i].EstaVivo())
 		{
-			// Drop de empanada 10%
-			if (GetRandomValue(1, 100) <= 10 && empanadaTex.id != 0)
+			// Drop de empanada 20%
+			if (GetRandomValue(1, 100) <= 20 && empanadaTex.id != 0)
 			{
 				const Vector2 pos = enemigos[i].posicion;
 				empanadas.push_back(Empanada{
