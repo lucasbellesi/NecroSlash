@@ -37,6 +37,9 @@ void Configuracion::Inicializar()
     colorBordeBoton = { 54, 27, 13, 255 };
     colorBotonSeleccionado = { 189, 147, 45, 255 };
 
+	anchoVentanaPrevio = GetScreenWidth();
+	altoVentanaPrevio = GetScreenHeight();
+	tieneVentanaPrevia = true;
 
 
     //BOTON PARA VOLVER AL MENU.
@@ -75,19 +78,27 @@ void Configuracion::Actualizar(Estado &estadoVolver)
 
     
     //BOTON DE CAMBIO A PANTALLA COMPLETA.
-    if (CheckCollisionPointRec(mousePos, botonToggle) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
-    {
-        if (!IsWindowFullscreen())
-        {
-            SetWindowSize(1920, 1080);
-            ToggleFullscreen();
-        }
-        else
-        {
-            ToggleFullscreen();
-            SetWindowSize(1680, 820);
-        }
-    }
+	if (CheckCollisionPointRec(mousePos, botonToggle) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+	{
+		if (!IsWindowFullscreen())
+		{
+			anchoVentanaPrevio = GetScreenWidth();
+			altoVentanaPrevio = GetScreenHeight();
+			tieneVentanaPrevia = true;
+
+			int monitor = GetCurrentMonitor();
+			int anchoMonitor = GetMonitorWidth(monitor);
+			int altoMonitor = GetMonitorHeight(monitor);
+			SetWindowSize(anchoMonitor, altoMonitor);
+			ToggleFullscreen();
+		}
+		else
+		{
+			ToggleFullscreen();
+			if (tieneVentanaPrevia && anchoVentanaPrevio > 0 && altoVentanaPrevio > 0)
+				SetWindowSize(anchoVentanaPrevio, altoVentanaPrevio);
+		}
+	}
 
 
     //BOTON PARA VOLVER AL MENU.
