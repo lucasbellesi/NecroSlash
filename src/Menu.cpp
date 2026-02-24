@@ -3,24 +3,6 @@
 
 void Menu::Inicializar()
 {
-	Fondo = LoadTexture("Resources/Texturas/Fondos/menu_background.png");
-	fondoCargado = Fondo.id != 0;
-
-	musicaMenu = LoadMusicStream("Resources/Audios/Fondos/Musica_menu.wav");
-	if (!musicaMenu.ctxData)
-	{
-		TraceLog(LOG_ERROR, "No se pudo cargar la musica de menu");
-		return;
-	}
-	musicaMenu.looping = true;
-	PlayMusicStream(musicaMenu);
-
-	const float tamFuenteTitulo = 65.0f; // 20% más grande que 54
-	tamanoLetra = MeasureTextEx(GetFontDefault(), titulo.c_str(), tamFuenteTitulo, 2.0f);
-	posicionTitulo = {
-		0,
-		0};
-
 	botonJugar.boton = {0, 0, botonJugar.getAnchoBoton(), botonJugar.getAltoBoton()};
 	botonJugar.texto = "JUGAR";
 
@@ -35,6 +17,25 @@ void Menu::Inicializar()
 
 	botonSalir.boton = {0, 0, botonSalir.getAnchoBoton(), botonSalir.getAltoBoton()};
 	botonSalir.texto = "SALIR";
+
+	Fondo = LoadTexture("Resources/Texturas/Fondos/menu_background.png");
+	fondoCargado = Fondo.id != 0;
+
+	musicaMenu = LoadMusicStream("Resources/Audios/Fondos/Musica_menu.wav");
+	if (!musicaMenu.ctxData)
+		TraceLog(LOG_ERROR, "No se pudo cargar la musica de menu");
+	else
+	{
+		musicaMenu.looping = true;
+		PlayMusicStream(musicaMenu);
+	}
+
+	const float tamFuenteTitulo = 65.0f; // 20% más grande que 54
+	tamanoLetra = MeasureTextEx(GetFontDefault(), titulo.c_str(), tamFuenteTitulo, 2.0f);
+	posicionTitulo = {
+		0,
+		0};
+
 }
 
 Menu::~Menu()
@@ -47,24 +48,29 @@ void Menu::DescargarRecursos()
 	if (fondoCargado && Fondo.id != 0)
 	{
 		UnloadTexture(Fondo);
+		Fondo = Texture2D{};
 		fondoCargado = false;
 	}
 	if (musicaMenu.ctxData)
 	{
 		StopMusicStream(musicaMenu);
 		UnloadMusicStream(musicaMenu);
+		musicaMenu = Music{};
 	}
 }
 
 void Menu::Draw()
 {
-	DrawTexturePro(
-		Fondo,
-		Rectangle{0, 0, (float)Fondo.width, (float)Fondo.height},
-		Rectangle{0, 0, (float)GetScreenWidth(), (float)GetScreenHeight()},
-		Vector2{0, 0},
-		0.0f,
-		WHITE);
+	if (fondoCargado && Fondo.id != 0)
+	{
+		DrawTexturePro(
+			Fondo,
+			Rectangle{0, 0, (float)Fondo.width, (float)Fondo.height},
+			Rectangle{0, 0, (float)GetScreenWidth(), (float)GetScreenHeight()},
+			Vector2{0, 0},
+			0.0f,
+			WHITE);
+	}
 
 	posicionTitulo.x = (GetScreenWidth() * 0.5f) - (tamanoLetra.x * 0.5f);
 	posicionTitulo.y = (GetScreenHeight() * 0.22f) - (tamanoLetra.y * 0.5f);
@@ -113,12 +119,19 @@ Music &Menu::getMusicaMenu()
 	return musicaMenu;
 }
 
+bool Menu::MusicaDisponible() const
+{
+	return musicaMenu.ctxData != nullptr;
+}
+
 void Menu::PausarMusica()
 {
-	PauseMusicStream(musicaMenu);
+	if (musicaMenu.ctxData)
+		PauseMusicStream(musicaMenu);
 }
 
 void Menu::ReanudarMusica()
 {
-	ResumeMusicStream(musicaMenu);
+	if (musicaMenu.ctxData)
+		ResumeMusicStream(musicaMenu);
 }

@@ -122,9 +122,10 @@ void Configuracion::Draw()
 
     DrawCircleV(Vector2{handle.x, handle.y}, handle.radio, handle.color);
 
+    const char *textoVolumenActual = TextFormat(textoVolumen.c_str(), static_cast<int>(valor * 100));
     DrawText(
-        TextFormat(textoVolumen.c_str(), static_cast<int>(valor * 100)),
-        static_cast<int>(barra.x + ((barra.width / 2) - (MeasureText(textoVolumen.c_str(), static_cast<int>(tamanioLetra)) / 2))),
+        textoVolumenActual,
+        static_cast<int>(barra.x + ((barra.width / 2) - (MeasureText(textoVolumenActual, static_cast<int>(tamanioLetra)) / 2))),
         static_cast<int>(barra.y + (barra.height * 2)),
         static_cast<int>(tamanioLetra),
         handle.color);

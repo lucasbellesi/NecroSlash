@@ -125,4 +125,5 @@ private:
 public:
 	int getPuntajeFinal() const { return puntajeFinal; }
 	bool EstaTerminada() const { return partidaTerminada; }
+	bool EstaLista() const { return recursosCargados; }
 };

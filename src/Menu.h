@@ -12,6 +12,7 @@ public:
 	void Draw();
 	void Inicializar();
 	void DescargarRecursos();
+	bool MusicaDisponible() const;
 
 	Music &getMusicaMenu();
 	void PausarMusica();

@@ -282,16 +282,16 @@ void Partida::SpawnearEnemigo()
 		spawnPos = {
 			jugador.posicion.x + cosf(angulo) * radio,
 			jugador.posicion.y + sinf(angulo) * radio};
-		Rectangle hb{
-			spawnPos.x + 40.0f,
-			spawnPos.y + 35.0f,
-			128.0f - 83.0f,
-			128.0f - 50.0f};
 		// Evitar spawn fuera de los limites; se recorta a un margen dentro de la cerca
 		const float margenX = std::max(tamCercaHorX, tamCercaVertX);
 		const float margenY = std::max(tamCercaHorY, tamCercaVertY);
 		spawnPos.x = std::max(mapaMinX + margenX, std::min(spawnPos.x, mapaMaxX - margenX * 2.0f));
 		spawnPos.y = std::max(mapaMinY + margenY, std::min(spawnPos.y, mapaMaxY - margenY * 2.0f));
+		Rectangle hb{
+			spawnPos.x + 40.0f,
+			spawnPos.y + 35.0f,
+			128.0f - 83.0f,
+			128.0f - 50.0f};
 
 		if (!ColisionaConObstaculos(hb))
 		{
@@ -363,6 +363,12 @@ void Partida::IniciarNuevaOleada()
 
 void Partida::Actualizar(Estado &estadoVolver)
 {
+	if (!recursosCargados)
+	{
+		estadoVolver = Estado::MENU;
+		return;
+	}
+
 	const float dt = GetFrameTime();
 
 	if (IsKeyPressed(KEY_P))
@@ -634,6 +640,16 @@ void Partida::Actualizar(Estado &estadoVolver)
 
 void Partida::Draw()
 {
+	if (!recursosCargados)
+	{
+		ClearBackground(BLACK);
+		const char *msg = "Error cargando recursos de partida";
+		const int fontSize = 36;
+		const int ancho = MeasureText(msg, fontSize);
+		DrawText(msg, (GetScreenWidth() - ancho) / 2, GetScreenHeight() / 2 - fontSize, fontSize, RED);
+		return;
+	}
+
 	Vector2 posicionFondo = {
 		fmodf(jugador.posicion.x, static_cast<float>(fondo.width)),
 		fmodf(jugador.posicion.y, static_cast<float>(fondo.height))};

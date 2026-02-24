@@ -37,7 +37,7 @@ void Juego::Actualizar()
 
 	case Estado::REINICIAR:
 		partida.Inicializar();
-		estadoActual = Estado::JUGAR;
+		estadoActual = partida.EstaLista() ? Estado::JUGAR : Estado::MENU;
 		break;
 	}
 
@@ -51,7 +51,8 @@ void Juego::Actualizar()
 
 	if (estaEnMenu)
 	{
-		UpdateMusicStream(menu.getMusicaMenu());
+		if (menu.MusicaDisponible())
+			UpdateMusicStream(menu.getMusicaMenu());
 		noMenu = true;
 	}
 
@@ -113,11 +114,6 @@ void Juego::Shutdown()
 	// Liberar recursos que dependen del dispositivo de audio antes de cerrarlo
 	partida.DescargarRecursos();
 	menu.DescargarRecursos();
-	if (IsAudioDeviceReady())
-	{
-		StopMusicStream(menu.getMusicaMenu());
-		UnloadMusicStream(menu.getMusicaMenu());
-	}
 
 	if (IsAudioDeviceReady())
 		CloseAudioDevice();
